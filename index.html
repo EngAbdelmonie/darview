@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<!-- TODO-NAME: لا اسم بيعي معتمد بعد — العنوان الوظيفي المؤقت: «خدمة التصميم المعماري والتصميم الداخلي». يُستبدل بالاسم البيعي عند اعتماده بقرار مالك مستقل. -->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خدمة التصميم المعماري والتصميم الداخلي — شوف وحدتك قبل ما تصرف عليها</title>
+<meta name="description" content="ابعت بيانات وحدتك بس، وحوّلها لمخطط وتصميم ثلاثي الأبعاد وصور واقعية وفيديو جولة، بمراجعة فنية على طبقتين.">
+<link rel="stylesheet" href="styles.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f6f6b">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+/* بوابة كلمة سر المالك — نفس نمط لوحة المكتب وتطبيقات المالك: المالك يضبطها على جهازه، تُحفظ تجزئة SHA-256 فقط */
+#lockGate{position:fixed;inset:0;z-index:9999;background:var(--teal-dark);color:#fff;display:none;align-items:center;justify-content:center;padding:20px}
+#lockGate.on{display:flex}
+#lockGate .box{max-width:340px;width:100%;text-align:center}
+#lockGate img{width:96px;height:96px;border-radius:24px;border:3px solid var(--gold);margin-bottom:10px;background:var(--teal)}
+#lockGate h2{margin:6px 0;font-size:24px;color:#fff;border-bottom:0;display:block}
+#lockGate p{font-size:17px;line-height:1.7;color:#e8f2ef}
+#lockGate input[type=password]{width:100%;box-sizing:border-box;font-size:22px;text-align:center;padding:12px;border-radius:12px;border:2px solid var(--gold);margin:10px 0;letter-spacing:4px;max-width:none}
+#lockGate button#lockBtn{width:100%;font-size:19px;padding:12px;border-radius:12px;border:0;background:var(--clay);color:#fff;cursor:pointer;margin-top:6px;font-weight:700}
+#lockGate .err{color:#ffd7c2;min-height:24px;font-size:16px}
+#lockGate .link{background:none;border:0;color:#ffe1cf;font-size:15px;text-decoration:underline;margin-top:14px;cursor:pointer}
+#lockGate label.remember{display:flex;gap:8px;align-items:center;justify-content:center;font-size:16px;margin-top:10px;color:#fff}
+#lockGate label.remember input{width:auto;margin:0}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">خدمة التصميم المعماري والتصميم الداخلي</div>
+  <div class="badge-internal">بيئة بناء داخلية — غير منشورة</div>
+</header>
+
+<main>
+<!-- ١) الترويسة -->
+<section class="hero">
+  <h1>شوف وحدتك قبل ما تصرف عليها جنيه واحد</h1>
+  <p class="hero-sub">ابعت بيانات وحدتك بس — من غير مخطط جاهز ومن غير ما تعرف أي برنامج — وحوّلها لمخطط وتصميم ثلاثي الأبعاد وصور واقعية وفيديو جولة، بمراجعة فنية على طبقتين قبل ما يوصلك أي ملف.</p>
+  <div class="hero-cta">
+    <a class="btn primary" href="#intake">ابدأ ببيانات وحدتك</a>
+    <a class="btn ghost" href="#tiers">شوف الدرجات الأربع</a>
+  </div>
+  <p class="hero-note">نحن مقدم خدمة تصميم داخلي وإظهار معماري رقمي.</p>
+</section>
+
+<!-- ٢) كيف يعمل -->
+<section class="how">
+  <h2>كيف يعمل؟</h2>
+  <div class="steps">
+    <div class="step"><span class="num">١</span><h3>اكتب اللي عندك</h3><p>نموذج قصير من ٧ أسئلة؛ اللي ناقص بنكمله معاك في مكالمة توضيح.</p></div>
+    <div class="step"><span class="num">٢</span><h3>نتفق على التصميم خطوة بخطوة</h3><p>بنعرض عليك التوزيع الأول وبعده شكل الفراغات بالصور، وموافقتك على كل مرحلة هي اللي بتحرّك اللي بعدها.</p></div>
+    <div class="step"><span class="num">٣</span><h3>استلم ملفك كامل</h3><p>مخططات وصور وفيديو وجداول بحسب درجتك، مع جولة تعديلات منظمة واحدة مشمولة في كل درجة.</p></div>
+  </div>
+</section>
+
+<!-- ٣) الدرجات الأربع -->
+<section class="tiers" id="tiers">
+  <h2>الدرجات الأربع</h2>
+  <p class="tiers-note">السعر يظهر في محضر الفهم قبل أي دفع — مكتوبًا ومحددًا لدرجتك وموعدك.</p>
+  <div class="tier-grid">
+    <article class="tier">
+      <h3>١ — المخطط</h3>
+      <p>مخطط توزيع وفرش ثنائي الأبعاد لوحدتك من بياناتك، ببديلين للتوزيع عند الحاجة — تشوف أفضل استغلال لمساحتك قبل أي قرار.</p>
+      <p class="eta">زمن التسليم: ٣–٤ أيام عمل</p>
+    </article>
+    <article class="tier">
+      <h3>٢ — التصميم</h3>
+      <p>كل ما في درجة المخطط + نموذج ثلاثي الأبعاد وصور واقعية للفراغات الرئيسية بخامات وإضاءة مدروسة.</p>
+      <p class="eta">زمن التسليم: ٧–٩ أيام عمل</p>
+    </article>
+    <article class="tier">
+      <h3>٣ — العرض الكامل</h3>
+      <p>كل ما في درجة التصميم + فيديو جولة داخل الوحدة وخارجها + جدول تشطيبات ومواد بمستوى ميزانيتك وبأسماء متاحة في سوقك.</p>
+      <p class="eta">زمن التسليم: ١٠–١٤ يوم عمل</p>
+    </article>
+    <article class="tier">
+      <h3>٤ — التفصيلية <span class="egypt-only">(لمصر فقط)</span></h3>
+      <p>كل ما في درجة العرض الكامل + مخططات تفصيلية لتنفيذ التصميم الداخلي (كهرباء – سباكة – أسقف – نجارة).</p>
+      <blockquote class="verbatim">«مخططات تفصيلية لتنفيذ التصميم الداخلي (كهرباء – سباكة – أسقف – نجارة) معدّة من واقع التصميم المعتمد بيننا وبينك، يستخدمها مقاول التنفيذ الذي تختاره مرجعًا لتنفيذ التصميم. هذه المخططات مخرجات تصميم داخلي وليست مخططات هندسية معتمدة ولا ترخيص بناء، ولا تحمل ختم مهندس أو مكتب هندسي مرخّص. قبل بدء التنفيذ يجب أن يراجعها ميدانيًا — على الطبيعة — مهندس مرخّص ومقاول التنفيذ، وأن تُستكمل أي موافقات أو تراخيص تطلبها الجهة الإدارية المختصة إن انطبقت على طبيعة الأعمال. وإذا احتاج مشروعك اعتمادًا رسميًا، نجهّز الملف كاملًا ليُعتمد عبر مهندس/مكتب هندسي مرخّص يعتمده المالك، باتفاق وأتعاب مستقلة تُعلن لك قبل البدء.»</blockquote>
+      <p class="eta">زمن التسليم: ١٥–١٩ يوم عمل</p>
+    </article>
+  </div>
+</section>
+
+<!-- ٤) مدخلات نقبلها -->
+<section class="inputs">
+  <h2>مدخلات نقبلها كلها</h2>
+  <p>عندك مخطط من المطوّر؟ ابعته. مقاسات مكتوبة بخط إيدك؟ تكفي. كروكي مرسوم على ورقة؟ صوّره وابعته. صور أو فيديو لوحدة قائمة؟ ممتاز. ما عندكش غير وصف؟ بنبدأ منه.</p>
+  <p class="warn">تنبيه ثابت: أي قياس مأخوذ من صورة أو كروكي يبقى مسودة أولية، ويُراجَع على الطبيعة قبل أي استخدام في التنفيذ.</p>
+</section>
+
+<!-- ٥) نموذج توضيحي -->
+<section class="demo">
+  <h2>نموذج توضيحي</h2>
+  <div class="demo-grid">
+    <div class="demo-card"><div class="demo-visual">نموذجًا توضيحيًا</div><p>درجة التصميم — صور إظهار للفراغات الرئيسية</p><span class="stamp">نموذجًا توضيحيًا</span></div>
+    <div class="demo-card"><div class="demo-visual">نموذجًا توضيحيًا</div><p>درجة العرض الكامل — فيديو جولة داخل الوحدة وخارجها</p><span class="stamp">نموذجًا توضيحيًا</span></div>
+  </div>
+  <p class="demo-note">هذا القسم مخصص لعرض نموذج توضيحي واحد بدرجتين عند إنتاجه داخليًا. لا يُعرض أي مشروع عميل إلا بإذن صريح مكتوب في اتفاقه.</p>
+</section>
+
+<!-- ٦) أسئلة سريعة -->
+<section class="faq">
+  <h2>أسئلة سريعة</h2>
+  <details><summary>لازم يكون عندي مخطط؟</summary><p>لا؛ أي مدخل من قسم «مدخلات نقبلها كلها» يكفي للبدء، والناقص بنكمله معاك في مكالمة التوضيح.</p></details>
+  <details><summary>إمتى يبدأ شغلي فعليًا؟</summary><p>من يوم اكتمال البيانات الأساسية واستلام الدفع المقدم، وبنقولك موعدك المحدد كتابيًا قبل الدفع لا بعده.</p></details>
+  <details><summary>ولو احتجت تعديل؟</summary><p>كل درجة فيها جولة تعديلات منظمة مشمولة؛ وتصحيح أي خطأ من عندنا مجاني دائمًا. تغيير التوزيع أو الأسلوب بعد موافقتك عليه بيكون عملًا جديدًا بنعرض سعره عليك قبل تنفيذه.</p></details>
+  <details><summary>مين بيراجع شغلي على الطبيعة قبل التنفيذ؟</summary><p>متخصص مرخّص ومقاول التنفيذ اللي بتختارهم؛ دورنا التصميم والإظهار وإعداد الملفات، وأي إجراء رسمي بيتم عبر متخصص مرخّص باتفاق وأتعاب مستقلة تُعلن لك قبل البدء.</p></details>
+</section>
+
+<!-- نموذج البيانات السباعي -->
+<section class="intake" id="intake">
+  <h2>نموذج بيانات وحدتك</h2>
+  <p class="intake-lead">اكتب البيانات اللي عندك بس — مش لازم مخطط جاهز ولا برنامج. الناقص بنكمله معاك في مكالمة التوضيح.</p>
+  <p class="draft-note">تُحفظ مسودتك تلقائيًا على جهازك أثناء الكتابة حتى لا تضيع تعبئتك.</p>
+
+  <div id="form-error" class="form-error" hidden></div>
+
+  <fieldset>
+    <legend>١) نوع الطلب</legend>
+    <label><input type="radio" name="reqType" value="مخطط هندسي (توزيع وفرش)"> مخطط هندسي (توزيع وفرش)</label>
+    <label><input type="radio" name="reqType" value="تصميم شقة/فيلا"> تصميم شقة/فيلا</label>
+    <label><input type="radio" name="reqType" value="ديكور فراغ واحد"> ديكور فراغ واحد — حدّد الفراغ: <input type="text" id="singleSpace" maxlength="60" placeholder="مثال: غرفة المعيشة"></label>
+    <label><input type="radio" name="reqType" value="تشطيبات"> تشطيبات</label>
+    <label><input type="radio" name="reqType" value="فيديو عرض لوحدة قائمة"> فيديو عرض لوحدة قائمة</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>٢) الوحدة</legend>
+    <label>نوع الوحدة
+      <select id="unitType">
+        <option value="">— اختر —</option><option>شقة</option><option>فيلا</option><option>دوبلكس</option><option>محل</option><option>عيادة</option><option>مكتب</option><option>أخرى</option>
+      </select></label>
+    <label>المساحة التقريبية (م²) <input type="number" id="area" min="10" max="10000" step="1"></label>
+    <label>عدد الغرف <input type="number" id="rooms" min="0" max="50" step="1"></label>
+    <label>عدد الحمامات <input type="number" id="baths" min="0" max="30" step="1"></label>
+    <label>المدينة <input type="text" id="city" maxlength="60"></label>
+    <label>الحي/الكمبوند <input type="text" id="district" maxlength="80"></label>
+    <label>الدور (للشقق) <input type="text" id="floor" maxlength="20"></label>
+    <label>حالة الوحدة
+      <select id="unitState"><option value="">— اختر —</option><option>على الطوب</option><option>نصف تشطيب</option><option>قائمة للتجديد</option></select></label>
+  </fieldset>
+
+  <fieldset>
+    <legend>٣) المدخلات المتاحة (إن وُجدت)</legend>
+    <label><input type="checkbox" class="inputKind" value="مخطط المطوّر"> مخطط المطوّر (PDF/صورة)</label>
+    <label><input type="checkbox" class="inputKind" value="مقاسات يدوية مكتوبة"> مقاسات يدوية مكتوبة</label>
+    <label><input type="checkbox" class="inputKind" value="كروكي مرسوم مصوّر"> كروكي مرسوم مصوّر</label>
+    <label><input type="checkbox" class="inputKind" value="صور/فيديو للوحدة القائمة"> صور/فيديو للوحدة القائمة</label>
+    <label><input type="checkbox" class="inputKind" value="لا شيء — وصف فقط" id="noInput"> لا شيء — وصف فقط</label>
+    <label>مقاسات أساسية أو وصف مكتوب <textarea id="measurements" rows="3" maxlength="2000" placeholder="اكتب أي مقاسات أساسية عندك أو وصفًا للوحدة"></textarea></label>
+    <label>ارفع ملفاتك (PDF أو صور أو فيديو — حد أقصى ٢٥ ميجابايت للملف الواحد)
+      <input type="file" id="files" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.mp4,.mov"></label>
+    <div id="file-list" class="file-list"></div>
+    <p class="fixed-note">غياب أي مخطط لا يمنع البدء — قسم التحويل يبني من الوصف والمقاسات الأساسية، وأي قياس من صورة أو كروكي يبقى مسودة أولية تُراجَع ميدانيًا قبل أي تنفيذ.</p>
+  </fieldset>
+
+  <fieldset>
+    <legend>٤) الذوق المستهدف</legend>
+    <label>النمط المفضل
+      <select id="style"><option value="">— اختر —</option><option>مودرن</option><option>نيوكلاسيك</option><option>كلاسيك</option><option>بوهيمي</option><option>صناعي</option><option>أخرى</option><option>ساعدوني أختار</option></select></label>
+    <label>صور مرجعية (اختيارية — حتى ٥ صور) <input type="file" id="refFiles" multiple accept=".png,.jpg,.jpeg,.webp"></label>
+    <label>ألوان تحبها/تكرهها <input type="text" id="colors" maxlength="200"></label>
+  </fieldset>
+
+  <fieldset>
+    <legend>٥) شريحة ميزانية التشطيب التقديرية</legend>
+    <label><input type="radio" name="budget" value="اقتصادي"> اقتصادي</label>
+    <label><input type="radio" name="budget" value="متوسط"> متوسط</label>
+    <label><input type="radio" name="budget" value="راقٍ"> راقٍ</label>
+    <label><input type="radio" name="budget" value="فاخر"> فاخر</label>
+    <p class="fixed-note">شريحة للضبط فقط، لا رقم ملزم — عشان نختار خامات على قدّها من أول يوم بدل تصميم ما يتنفذش.</p>
+  </fieldset>
+
+  <fieldset>
+    <legend>٦) الغرض</legend>
+    <label><input type="radio" name="purpose" value="سكن شخصي"> سكن شخصي</label>
+    <label><input type="radio" name="purpose" value="استثمار وإيجار"> استثمار وإيجار</label>
+    <label><input type="radio" name="purpose" value="بيع"> بيع</label>
+    <label><input type="radio" name="purpose" value="نشاط تجاري"> نشاط تجاري</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>٧) الموعد المستهدف ووسيلة التواصل</legend>
+    <label>الاسم <input type="text" id="clientName" maxlength="80"></label>
+    <label>بلد الإقامة <input type="text" id="country" maxlength="60" placeholder="مثال: مصر"></label>
+    <label>الموعد المستهدف (إن وُجد) <input type="date" id="targetDate"></label>
+    <label>وسيلة التواصل المفضلة
+      <select id="contactMethod"><option value="">— اختر —</option><option>واتساب</option><option>بريد إلكتروني</option><option>مكالمة هاتفية</option></select></label>
+    <label>بيان التواصل (رقم/بريد) <input type="text" id="contactValue" maxlength="120"></label>
+  </fieldset>
+
+  <button class="btn primary big" id="submitBtn" type="button">أرسل بيانات وحدتك</button>
+  <div id="submit-result" class="submit-result" hidden></div>
+</section>
+
+<!-- محضر الفهم والدفع (محاكاة داخلية) -->
+<section class="checkout" id="checkout" hidden>
+  <h2>محضر الفهم وخطوة الدفع المقدم <span class="mock-tag">محاكاة داخلية — لا دفع حقيقي</span></h2>
+  <div id="summary-box" class="summary-box"></div>
+  <div class="legal-links">
+    <p>قبل أي دفع، اقرأ الوثيقتين كاملتين:</p>
+    <a class="btn ghost" href="legal/agreement" target="_blank" rel="noopener">اتفاق الخدمة</a>
+    <a class="btn ghost" href="legal/refund" target="_blank" rel="noopener">سياسة الاسترداد المرحلية</a>
+    <a class="btn ghost" href="legal/data-protection" target="_blank" rel="noopener">سياسة حماية بيانات العملاء</a>
+  </div>
+  <label class="ack"><input type="checkbox" id="ackBox"> أقر بأنني قرأت اتفاق الخدمة وسياسة الاسترداد المرحلية وسياسة حماية بيانات العملاء وأوافق عليها.</label>
+  <p class="ack-time" id="ackTime" hidden></p>
+  <button class="btn primary big" id="payBtn" type="button" hidden>ادفع المقدم (محاكاة)</button>
+  <div id="receipt" class="receipt" hidden></div>
+</section>
+</main>
+
+<!-- ٧) تذييل قانوني -->
+<footer>
+  <p>نحن مقدم خدمة تصميم داخلي وإظهار معماري رقمي.</p>
+  <nav>
+    <a href="legal/agreement" target="_blank" rel="noopener">اتفاق الخدمة</a> ·
+    <a href="legal/refund" target="_blank" rel="noopener">سياسة الاسترداد المرحلية</a> ·
+    <a href="legal/data-protection" target="_blank" rel="noopener">سياسة حماية البيانات</a> ·
+    <span>تواصل الأعمال: عبر نموذج البيانات في هذه الصفحة</span>
+  </nav>
+  <p class="foot-small">بيئة بناء داخلية تجريبية ببيانات وهمية فقط — ليست صفحة منشورة ولا تستقبل طلبات حقيقية.</p>
+</footer>
+<script src="app.js"></script>
+<script src="pwa.js"></script>
+
+<div id="lockGate" class="on">
+  <div class="box">
+    <img src="icons/icon-192.png" alt="دار ڤيو | DarView">
+    <h2 id="lockTitle">دار ڤيو مقفولة 🔒</h2>
+    <p id="lockMsg">اكتب كلمة السر بتاعتك عشان تفتح.</p>
+    <input id="lockPin" type="password" inputmode="numeric" autocomplete="off" placeholder="كلمة السر">
+    <input id="lockPin2" type="password" inputmode="numeric" autocomplete="off" placeholder="اكتبها تاني للتأكيد" hidden>
+    <div class="err" id="lockErr"></div>
+    <button type="button" id="lockBtn">افتح</button>
+    <label class="remember"><input type="checkbox" id="lockRemember" checked> فكّر الجهاز ده</label>
+    <button type="button" class="link" id="lockForgot" hidden>نسيت كلمة السر؟ إعادة ضبط قفل الجهاز</button>
+  </div>
+</div>
+<script>
+/* بوابة جهاز نسخة الاستقبال المنشورة: كلمة سر يضبطها المالك نفسه على جهازه — تُحفظ تجزئتها SHA-256 فقط في localStorage.
+   نفس نمط لوحة المكتب (admin.js) وتطبيقات المالك المرجعية. لا كلمة سر في أي ملف. */
+(function(){
+  var HKEY='dv_intake_hash_v1', UKEY='dv_intake_unlocked_v1';
+  var gate=document.getElementById('lockGate');
+  function sha(t){
+    if(window.crypto&&crypto.subtle&&crypto.subtle.digest){
+      return crypto.subtle.digest('SHA-256',new TextEncoder().encode('dv:'+t)).then(function(b){
+        return Array.prototype.map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2)}).join('');
+      });
+    }
+    var h=0; for(var i=0;i<t.length;i++){ h=(h*31 + t.charCodeAt(i))>>>0; } return Promise.resolve('w'+h);
+  }
+  function unlocked(){
+    gate.classList.remove('on'); document.body.style.overflow='';
+  }
+  function lock(mode){
+    gate.classList.add('on'); document.body.style.overflow='hidden';
+    var pin=document.getElementById('lockPin'), pin2=document.getElementById('lockPin2'),
+        btn=document.getElementById('lockBtn'), err=document.getElementById('lockErr'),
+        title=document.getElementById('lockTitle'), msg=document.getElementById('lockMsg'),
+        forgot=document.getElementById('lockForgot');
+    pin.value=''; pin2.value=''; err.textContent='';
+    if(mode==='setup'){
+      title.textContent='أهلًا بيك في دار ڤيو 👋';
+      msg.textContent='أول مرة بس: اختر كلمة سر (أرقام) تقفل بيها النسخة دي على الجهاز ده — انت اللي بتختارها، ومحدش غيرك يعرفها.';
+      pin2.hidden=false; forgot.hidden=true; btn.textContent='احفظ وافتح';
+    } else {
+      title.textContent='دار ڤيو مقفولة 🔒';
+      msg.textContent='اكتب كلمة السر بتاعتك عشان تفتح.';
+      pin2.hidden=true; forgot.hidden=false; btn.textContent='افتح';
+    }
+    btn.onclick=function(){
+      var v=pin.value.trim();
+      if(v.length<4){ err.textContent='كلمة السر لازم تكون ٤ أرقام على الأقل.'; return; }
+      if(mode==='setup'){
+        if(v!==pin2.value.trim()){ err.textContent='الكلمتين مش زي بعض — اكتبهم تاني.'; return; }
+        sha(v).then(function(h){ try{ localStorage.setItem(HKEY,h); localStorage.setItem(UKEY,'1'); }catch(e){} unlocked(); });
+      } else {
+        sha(v).then(function(h){
+          var saved=null; try{ saved=localStorage.getItem(HKEY); }catch(e){}
+          if(h===saved){
+            try{
+              if(document.getElementById('lockRemember').checked){ localStorage.setItem(UKEY,'1'); }
+              else { localStorage.removeItem(UKEY); sessionStorage.setItem(UKEY,'1'); }
+            }catch(e){}
+            unlocked();
+          } else { err.textContent='كلمة السر مش صح — حاول تاني.'; }
+        });
+      }
+    };
+    forgot.onclick=function(){
+      if(confirm('إعادة الضبط هتمسح قفل الجهاز ده بس (كلمة سر النسخة دي). متأكد؟')){
+        try{ localStorage.removeItem(HKEY); localStorage.removeItem(UKEY); sessionStorage.removeItem(UKEY); }catch(e){}
+        lock('setup');
+      }
+    };
+    pin.onkeydown=function(e){ if(e.key==='Enter'){ btn.click(); } };
+  }
+  var remembered=false, hasHash=false;
+  try{
+    remembered = localStorage.getItem(UKEY)==='1' || sessionStorage.getItem(UKEY)==='1';
+    hasHash = !!localStorage.getItem(HKEY);
+  }catch(e){}
+  if(remembered && hasHash){ unlocked(); }
+  else { lock(hasHash ? 'unlock' : 'setup'); }
+})();
+</script>
+</body>
+</html>

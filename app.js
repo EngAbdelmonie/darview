@@ -11,7 +11,9 @@ const CONFIG = { WHATSAPP: '', EMAIL: '' };
 const MAX_FILE = 25 * 1024 * 1024;
 const ALLOWED = ['pdf','png','jpg','jpeg','webp','mp4','mov'];
 const REF_ALLOWED = ['png','jpg','jpeg','webp'];
-const TIERS = {
+/* الأسعار تُقرأ من مصدر الأسعار الواحد DV_DATA (data.js — يُحمَّل قبل هذا الملف)؛
+   وإن غاب لأي سبب تُستخدم القيم الاحتياطية التالية وهي نفس أسعار مصر المعتمدة حرفيًا. */
+const TIERS = (window.DV_DATA && window.DV_DATA.prices && window.DV_DATA.prices.EG && window.DV_DATA.prices.EG.tiers) || {
   'مخطط هندسي (توزيع وفرش)': {tier:'الدرجة الأولى — المخطط', price:5400, eta:'٣–٤ أيام عمل'},
   'تصميم شقة/فيلا': {tier:'الدرجة الثانية — التصميم', price:18900, eta:'٧–٩ أيام عمل'},
   'ديكور فراغ واحد': {tier:'الدرجة الثانية — التصميم (درجة مقترحة)', price:18900, eta:'٧–٩ أيام عمل', note:'سعر الفراغ الواحد يُحسم بمنطقه في محضر الفهم الفعلي قبل أي دفع.'},

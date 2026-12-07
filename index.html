@@ -63,6 +63,7 @@
     <a class="brand" href="./" aria-label="دار ڤيو — الصفحة الرئيسية">دار ڤيو <span class="brand-en">| DarView</span></a>
     <nav class="main-nav" aria-label="التنقل الرئيسي">
       <a href="#tiers">الدرجات</a>
+      <a href="#calc">الحاسبة</a>
       <a href="#intake">النموذج</a>
       <a href="#faq">الأسئلة</a>
       <a href="legal/agreement.html">الوثائق القانونية</a>
@@ -122,14 +123,52 @@
   </div>
 </section>
 
-<!-- ٤) مدخلات نقبلها -->
+<!-- ٤) حاسبة سعر التصميم (المرحلة ٢) -->
+<section class="calc" id="calc">
+  <h2>احسب سعر تصميمك فورًا</h2>
+  <p class="warn">تنبيه نطاق: الحاسبة تسعّر <strong>خدمة التصميم والإظهار فقط</strong> — لا تكلفة التشطيب والتنفيذ.</p>
+  <div id="calcMarketSwitch" class="calc-market" hidden></div>
+  <div class="calc-grid">
+    <div class="calc-inputs">
+      <label>نوع الطلب
+        <select id="calcReqType">
+          <option value="مخطط هندسي (توزيع وفرش)">مخطط هندسي (توزيع وفرش)</option>
+          <option value="تصميم شقة/فيلا" selected>تصميم شقة/فيلا</option>
+          <option value="ديكور فراغ واحد">ديكور فراغ واحد</option>
+          <option value="تشطيبات">تشطيبات</option>
+          <option value="فيديو عرض لوحدة قائمة">فيديو عرض لوحدة قائمة</option>
+        </select></label>
+      <label>نوع الوحدة
+        <select id="calcUnitType">
+          <option>شقة</option><option>فيلا</option><option>دوبلكس</option><option>محل</option><option>عيادة</option><option>مكتب</option><option>أخرى</option>
+        </select></label>
+      <label>المساحة التقريبية (م²)
+        <span class="calc-area-row">
+          <input type="range" id="calcAreaRange" min="30" max="1000" step="10" value="120">
+          <input type="number" id="calcAreaNum" min="30" max="1000" step="1" value="120">
+        </span></label>
+      <p class="fixed-note">المساحة لتجهيز بيانات طلبك بس — سعر الدرجة عندنا ثابت للوحدة ولا يتغير بالمساحة.</p>
+    </div>
+    <div class="calc-out summary-box">
+      <p class="calc-tier-line">الدرجة المقترحة: <strong id="calcTier"></strong></p>
+      <p class="calc-price" id="calcPrice"></p>
+      <p class="calc-fixed">سعر ثابت لوحدتك بهذه الدرجة مهما كانت المساحة ضمن النطاق المعتاد — والسعر النهائي يُثبَّت في محضر الفهم قبل أي دفع.</p>
+      <p class="calc-eta">زمن التسليم: <span id="calcEta"></span></p>
+      <p class="calc-note" id="calcNote" hidden></p>
+      <p class="calc-note" id="calcTier4" hidden>الدرجة الرابعة — التفصيلية (لمصر فقط): متاحة ترقيةً فوق العرض الكامل، ويُحدَّد سعرها وموعدها في محضر الفهم المعتمد قبل أي دفع.</p>
+      <button class="btn primary big" id="calcStartBtn" type="button">ابدأ طلبك بهذه البيانات</button>
+    </div>
+  </div>
+</section>
+
+<!-- ٥) مدخلات نقبلها -->
 <section class="inputs">
   <h2>مدخلات نقبلها كلها</h2>
   <p>عندك مخطط من المطوّر؟ ابعته. مقاسات مكتوبة بخط إيدك؟ تكفي. كروكي مرسوم على ورقة؟ صوّره وابعته. صور أو فيديو لوحدة قائمة؟ ممتاز. ما عندكش غير وصف؟ بنبدأ منه.</p>
   <p class="warn">تنبيه ثابت: أي قياس مأخوذ من صورة أو كروكي يبقى مسودة أولية، ويُراجَع على الطبيعة قبل أي استخدام في التنفيذ.</p>
 </section>
 
-<!-- ٥) نموذج توضيحي -->
+<!-- ٦) نموذج توضيحي -->
 <section class="demo">
   <h2>نموذج توضيحي</h2>
   <div class="demo-grid">
@@ -139,7 +178,7 @@
   <p class="demo-note">هذا القسم مخصص لعرض نموذج توضيحي واحد بدرجتين عند إنتاجه داخليًا. لا يُعرض أي مشروع عميل إلا بإذن صريح مكتوب في اتفاقه.</p>
 </section>
 
-<!-- ٦) أسئلة سريعة -->
+<!-- ٧) أسئلة سريعة -->
 <section class="faq" id="faq">
   <h2>أسئلة سريعة</h2>
   <details><summary>لازم يكون عندي مخطط؟</summary><p>لا؛ أي مدخل من قسم «مدخلات نقبلها كلها» يكفي للبدء، والناقص بنكمله معاك في مكالمة التوضيح.</p></details>
@@ -284,7 +323,7 @@
 </section>
 </main>
 
-<!-- ٧) تذييل قانوني -->
+<!-- ٨) تذييل قانوني -->
 <footer>
   <p>نحن مقدم خدمة تصميم داخلي وإظهار معماري رقمي.</p>
   <nav>
@@ -303,8 +342,10 @@
   <a id="waBarBtn" class="btn primary" href="#" target="_blank" rel="noopener">واتساب</a>
   <a class="btn ghost" href="#intake">ابدأ طلبك</a>
 </div>
+<script src="data.js"></script>
 <script src="app.js"></script>
 <script src="form-steps.js"></script>
+<script src="calc.js" defer></script>
 <script src="pwa.js"></script>
 <script src="motion.js"></script>
 

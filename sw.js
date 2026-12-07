@@ -1,7 +1,7 @@
-// Service Worker — دار ڤيو | DarView (قناة الاستقبال الأولى — بيئة بناء داخلية غير منشورة)
+// Service Worker — دار ڤيو | DarView (قناة الاستقبال)
 // نفس نمط تطبيقي «إنجليزي تخصصي» و«برنامج عبدالمنعم الاحترافي»: تخزين هيكل التطبيق + تحديث بزر «تحديث الآن».
 // حدود صارمة: طلبات /api/ والوثائق /legal/ لا تُخزَّن ولا تُعترض أبدًا — شبكة مباشرة دائمًا (بيانات حية وطلبات عملاء).
-var CACHE = 'darview-intake-v1';
+var CACHE = 'darview-intake-v2';
 var CORE = [
   './',
   './index.html',
@@ -35,7 +35,7 @@ self.addEventListener('fetch', function (e) {
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   // بيانات حية ووثائق قانونية: لا تخزين ولا اعتراض — تمر مباشرة للشبكة
-  if (url.pathname.indexOf('/api/') === 0 || url.pathname.indexOf('/legal/') === 0) return;
+  if (url.pathname.indexOf('/api/') !== -1 || url.pathname.indexOf('/legal/') !== -1) return;
 
   // تنقّل الصفحات: الشبكة أولًا (أحدث نسخة دائمًا)، وعند انقطاعها النسخة المخزنة من نفس الصفحة
   if (req.mode === 'navigate') {

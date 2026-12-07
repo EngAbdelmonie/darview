@@ -1,10 +1,15 @@
 <!DOCTYPE html>
-<!-- TODO-NAME: لا اسم بيعي معتمد بعد — العنوان الوظيفي المؤقت: «خدمة التصميم المعماري والتصميم الداخلي». يُستبدل بالاسم البيعي عند اعتماده بقرار مالك مستقل. -->
+<!-- دار ڤيو | DarView — خدمة التصميم المعماري والتصميم الداخلي -->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://engabdelmonie.github.io/darview/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="دار ڤيو | DarView — شوف وحدتك قبل ما تصرف عليها">
+<meta property="og:description" content="ابعت بيانات وحدتك بس، وحوّلها لمخطط وتصميم ثلاثي الأبعاد وصور واقعية وفيديو جولة، بمراجعة فنية على طبقتين.">
+<meta property="og:url" content="https://engabdelmonie.github.io/darview/">
+<meta property="og:image" content="https://engabdelmonie.github.io/darview/icons/icon-512.png">
 <title>خدمة التصميم المعماري والتصميم الداخلي — شوف وحدتك قبل ما تصرف عليها</title>
 <meta name="description" content="ابعت بيانات وحدتك بس، وحوّلها لمخطط وتصميم ثلاثي الأبعاد وصور واقعية وفيديو جولة، بمراجعة فنية على طبقتين.">
 <link rel="stylesheet" href="styles.css">
@@ -14,26 +19,11 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<style>
-/* بوابة كلمة سر المالك — نفس نمط لوحة المكتب وتطبيقات المالك: المالك يضبطها على جهازه، تُحفظ تجزئة SHA-256 فقط */
-#lockGate{position:fixed;inset:0;z-index:9999;background:var(--teal-dark);color:#fff;display:none;align-items:center;justify-content:center;padding:20px}
-#lockGate.on{display:flex}
-#lockGate .box{max-width:340px;width:100%;text-align:center}
-#lockGate img{width:96px;height:96px;border-radius:24px;border:3px solid var(--gold);margin-bottom:10px;background:var(--teal)}
-#lockGate h2{margin:6px 0;font-size:24px;color:#fff;border-bottom:0;display:block}
-#lockGate p{font-size:17px;line-height:1.7;color:#e8f2ef}
-#lockGate input[type=password]{width:100%;box-sizing:border-box;font-size:22px;text-align:center;padding:12px;border-radius:12px;border:2px solid var(--gold);margin:10px 0;letter-spacing:4px;max-width:none}
-#lockGate button#lockBtn{width:100%;font-size:19px;padding:12px;border-radius:12px;border:0;background:var(--clay);color:#fff;cursor:pointer;margin-top:6px;font-weight:700}
-#lockGate .err{color:#ffd7c2;min-height:24px;font-size:16px}
-#lockGate .link{background:none;border:0;color:#ffe1cf;font-size:15px;text-decoration:underline;margin-top:14px;cursor:pointer}
-#lockGate label.remember{display:flex;gap:8px;align-items:center;justify-content:center;font-size:16px;margin-top:10px;color:#fff}
-#lockGate label.remember input{width:auto;margin:0}
-</style>
 </head>
 <body>
 <header class="topbar">
   <div class="brand">خدمة التصميم المعماري والتصميم الداخلي</div>
-  <div class="badge-internal">بيئة بناء داخلية — غير منشورة</div>
+  <div class="badge-internal">خدمة أونلاين بالكامل</div>
 </header>
 
 <main>
@@ -197,21 +187,28 @@
 
   <button class="btn primary big" id="submitBtn" type="button">أرسل بيانات وحدتك</button>
   <div id="submit-result" class="submit-result" hidden></div>
+  <div id="send-actions" class="send-actions" hidden>
+    <p class="send-note">عشان طلبك يوصّلنا فورًا، أرسله بإحدى الوسائل دي — والملفات نفسها هنطلبها منك في مكالمة التوضيح:</p>
+    <button class="btn primary" id="waBtn" type="button" hidden>أرسل عبر واتساب</button>
+    <button class="btn ghost" id="mailBtn" type="button" hidden>أرسل بالبريد الإلكتروني</button>
+    <button class="btn ghost" id="dlBtn" type="button">حمّل ملف الطلب</button>
+    <button class="btn ghost" id="copyBtn" type="button">انسخ نص الطلب</button>
+  </div>
 </section>
 
-<!-- محضر الفهم والدفع (محاكاة داخلية) -->
+<!-- محضر الفهم وتأكيد الطلب -->
 <section class="checkout" id="checkout" hidden>
-  <h2>محضر الفهم وخطوة الدفع المقدم <span class="mock-tag">محاكاة داخلية — لا دفع حقيقي</span></h2>
+  <h2>محضر الفهم وتأكيد الطلب <span class="mock-tag">لا دفع أونلاين هنا — الدفع باتفاق مكتوب فقط</span></h2>
   <div id="summary-box" class="summary-box"></div>
   <div class="legal-links">
     <p>قبل أي دفع، اقرأ الوثيقتين كاملتين:</p>
-    <a class="btn ghost" href="legal/agreement" target="_blank" rel="noopener">اتفاق الخدمة</a>
-    <a class="btn ghost" href="legal/refund" target="_blank" rel="noopener">سياسة الاسترداد المرحلية</a>
-    <a class="btn ghost" href="legal/data-protection" target="_blank" rel="noopener">سياسة حماية بيانات العملاء</a>
+    <a class="btn ghost" href="legal/agreement.html" target="_blank" rel="noopener">اتفاق الخدمة</a>
+    <a class="btn ghost" href="legal/refund.html" target="_blank" rel="noopener">سياسة الاسترداد المرحلية</a>
+    <a class="btn ghost" href="legal/data-protection.html" target="_blank" rel="noopener">سياسة حماية بيانات العملاء</a>
   </div>
   <label class="ack"><input type="checkbox" id="ackBox"> أقر بأنني قرأت اتفاق الخدمة وسياسة الاسترداد المرحلية وسياسة حماية بيانات العملاء وأوافق عليها.</label>
   <p class="ack-time" id="ackTime" hidden></p>
-  <button class="btn primary big" id="payBtn" type="button" hidden>ادفع المقدم (محاكاة)</button>
+  <button class="btn primary big" id="payBtn" type="button" hidden>أكّد استلام الطلب</button>
   <div id="receipt" class="receipt" hidden></div>
 </section>
 </main>
@@ -220,97 +217,15 @@
 <footer>
   <p>نحن مقدم خدمة تصميم داخلي وإظهار معماري رقمي.</p>
   <nav>
-    <a href="legal/agreement" target="_blank" rel="noopener">اتفاق الخدمة</a> ·
-    <a href="legal/refund" target="_blank" rel="noopener">سياسة الاسترداد المرحلية</a> ·
-    <a href="legal/data-protection" target="_blank" rel="noopener">سياسة حماية البيانات</a> ·
+    <a href="legal/agreement.html" target="_blank" rel="noopener">اتفاق الخدمة</a> ·
+    <a href="legal/refund.html" target="_blank" rel="noopener">سياسة الاسترداد المرحلية</a> ·
+    <a href="legal/data-protection.html" target="_blank" rel="noopener">سياسة حماية البيانات</a> ·
     <span>تواصل الأعمال: عبر نموذج البيانات في هذه الصفحة</span>
   </nav>
-  <p class="foot-small">بيئة بناء داخلية تجريبية ببيانات وهمية فقط — ليست صفحة منشورة ولا تستقبل طلبات حقيقية.</p>
+  <p class="foot-small">دار ڤيو — خدمة تصميم داخلي وإظهار معماري رقمي. تُستقبل الطلبات عبر نموذج البيانات في هذه الصفحة، ولا يتم أي دفع إلا بمحضر فهم مكتوب متفق عليه.</p>
 </footer>
 <script src="app.js"></script>
 <script src="pwa.js"></script>
 
-<div id="lockGate" class="on">
-  <div class="box">
-    <img src="icons/icon-192.png" alt="دار ڤيو | DarView">
-    <h2 id="lockTitle">دار ڤيو مقفولة 🔒</h2>
-    <p id="lockMsg">اكتب كلمة السر بتاعتك عشان تفتح.</p>
-    <input id="lockPin" type="password" inputmode="numeric" autocomplete="off" placeholder="كلمة السر">
-    <input id="lockPin2" type="password" inputmode="numeric" autocomplete="off" placeholder="اكتبها تاني للتأكيد" hidden>
-    <div class="err" id="lockErr"></div>
-    <button type="button" id="lockBtn">افتح</button>
-    <label class="remember"><input type="checkbox" id="lockRemember" checked> فكّر الجهاز ده</label>
-    <button type="button" class="link" id="lockForgot" hidden>نسيت كلمة السر؟ إعادة ضبط قفل الجهاز</button>
-  </div>
-</div>
-<script>
-/* بوابة جهاز نسخة الاستقبال المنشورة: كلمة سر يضبطها المالك نفسه على جهازه — تُحفظ تجزئتها SHA-256 فقط في localStorage.
-   نفس نمط لوحة المكتب (admin.js) وتطبيقات المالك المرجعية. لا كلمة سر في أي ملف. */
-(function(){
-  var HKEY='dv_intake_hash_v1', UKEY='dv_intake_unlocked_v1';
-  var gate=document.getElementById('lockGate');
-  function sha(t){
-    if(window.crypto&&crypto.subtle&&crypto.subtle.digest){
-      return crypto.subtle.digest('SHA-256',new TextEncoder().encode('dv:'+t)).then(function(b){
-        return Array.prototype.map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2)}).join('');
-      });
-    }
-    var h=0; for(var i=0;i<t.length;i++){ h=(h*31 + t.charCodeAt(i))>>>0; } return Promise.resolve('w'+h);
-  }
-  function unlocked(){
-    gate.classList.remove('on'); document.body.style.overflow='';
-  }
-  function lock(mode){
-    gate.classList.add('on'); document.body.style.overflow='hidden';
-    var pin=document.getElementById('lockPin'), pin2=document.getElementById('lockPin2'),
-        btn=document.getElementById('lockBtn'), err=document.getElementById('lockErr'),
-        title=document.getElementById('lockTitle'), msg=document.getElementById('lockMsg'),
-        forgot=document.getElementById('lockForgot');
-    pin.value=''; pin2.value=''; err.textContent='';
-    if(mode==='setup'){
-      title.textContent='أهلًا بيك في دار ڤيو 👋';
-      msg.textContent='أول مرة بس: اختر كلمة سر (أرقام) تقفل بيها النسخة دي على الجهاز ده — انت اللي بتختارها، ومحدش غيرك يعرفها.';
-      pin2.hidden=false; forgot.hidden=true; btn.textContent='احفظ وافتح';
-    } else {
-      title.textContent='دار ڤيو مقفولة 🔒';
-      msg.textContent='اكتب كلمة السر بتاعتك عشان تفتح.';
-      pin2.hidden=true; forgot.hidden=false; btn.textContent='افتح';
-    }
-    btn.onclick=function(){
-      var v=pin.value.trim();
-      if(v.length<4){ err.textContent='كلمة السر لازم تكون ٤ أرقام على الأقل.'; return; }
-      if(mode==='setup'){
-        if(v!==pin2.value.trim()){ err.textContent='الكلمتين مش زي بعض — اكتبهم تاني.'; return; }
-        sha(v).then(function(h){ try{ localStorage.setItem(HKEY,h); localStorage.setItem(UKEY,'1'); }catch(e){} unlocked(); });
-      } else {
-        sha(v).then(function(h){
-          var saved=null; try{ saved=localStorage.getItem(HKEY); }catch(e){}
-          if(h===saved){
-            try{
-              if(document.getElementById('lockRemember').checked){ localStorage.setItem(UKEY,'1'); }
-              else { localStorage.removeItem(UKEY); sessionStorage.setItem(UKEY,'1'); }
-            }catch(e){}
-            unlocked();
-          } else { err.textContent='كلمة السر مش صح — حاول تاني.'; }
-        });
-      }
-    };
-    forgot.onclick=function(){
-      if(confirm('إعادة الضبط هتمسح قفل الجهاز ده بس (كلمة سر النسخة دي). متأكد؟')){
-        try{ localStorage.removeItem(HKEY); localStorage.removeItem(UKEY); sessionStorage.removeItem(UKEY); }catch(e){}
-        lock('setup');
-      }
-    };
-    pin.onkeydown=function(e){ if(e.key==='Enter'){ btn.click(); } };
-  }
-  var remembered=false, hasHash=false;
-  try{
-    remembered = localStorage.getItem(UKEY)==='1' || sessionStorage.getItem(UKEY)==='1';
-    hasHash = !!localStorage.getItem(HKEY);
-  }catch(e){}
-  if(remembered && hasHash){ unlocked(); }
-  else { lock(hasHash ? 'unlock' : 'setup'); }
-})();
-</script>
 </body>
 </html>

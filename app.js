@@ -1,5 +1,13 @@
 'use strict';
-/* بيئة بناء داخلية — محاكاة فقط. لا بوابة دفع حقيقية، لا بيانات بطاقات. */
+/* دار ڤيو — قناة استقبال طلبات تعمل بالكامل على موقع ثابت (GitHub Pages) بدون خادم خلفي وبدون أي تكلفة.
+   الطلب يُبنى ويُحفظ على جهاز العميل، ويصل للمالك عبر وسيلة الإرسال التي يضبطها المالك هنا مرة واحدة. */
+
+/* ===== إعدادات المالك — تُضبط مرة واحدة فقط هنا =====
+   WHATSAPP: رقم واتساب استقبال الطلبات بصيغة دولية بدون + أو مسافات (مثال: 2010xxxxxxxx). اتركه فارغًا لإخفاء زر واتساب.
+   EMAIL: بريد استقبال الطلبات. اتركه فارغًا لإخفاء زر البريد.
+   زرّا «تنزيل ملف الطلب» و«نسخ الطلب» يعملان دائمًا حتى قبل ضبط الرقم والبريد. */
+const CONFIG = { WHATSAPP: '', EMAIL: '' };
+
 const MAX_FILE = 25 * 1024 * 1024;
 const ALLOWED = ['pdf','png','jpg','jpeg','webp','mp4','mov'];
 const REF_ALLOWED = ['png','jpg','jpeg','webp'];
@@ -12,6 +20,7 @@ const TIERS = {
 };
 const $ = id => document.getElementById(id);
 const DRAFT_KEY = 'archi-intake-draft-v1';
+const ORDERS_KEY = 'dv_orders_v1';
 let currentOrder = null, ackTimestamp = null;
 
 function radioVal(name){ const el = document.querySelector(`input[name="${name}"]:checked`); return el ? el.value : ''; }
@@ -28,6 +37,19 @@ function collect(){
     clientName: $('clientName').value.trim(), country: $('country').value.trim(),
     targetDate: $('targetDate').value, contactMethod: $('contactMethod').value, contactValue: $('contactValue').value.trim()
   };
+}
+/* البيانات الأساسية التي لا يبدأ العمل قبل اكتمالها — قائمة واحدة كما في وعد الصفحة */
+function missingBasic(d){
+  const m = [];
+  if(!d.reqType) m.push('نوع الطلب');
+  if(d.reqType === 'ديكور فراغ واحد' && !d.singleSpace) m.push('تحديد الفراغ المطلوب تصميمه');
+  if(!d.unitType) m.push('نوع الوحدة');
+  if(!d.area) m.push('المساحة التقريبية');
+  if(!d.city) m.push('المدينة');
+  if(!d.clientName) m.push('الاسم');
+  if(!d.contactMethod) m.push('وسيلة التواصل المفضلة');
+  if(!d.contactValue) m.push('بيان التواصل (رقم/بريد)');
+  return m;
 }
 /* حفظ تلقائي مرحلي على جهاز العميل */
 function saveDraft(){ try{ localStorage.setItem(DRAFT_KEY, JSON.stringify(collect())); }catch(e){} }
@@ -49,6 +71,8 @@ function restoreDraft(){
 document.addEventListener('input', saveDraft);
 document.addEventListener('change', saveDraft);
 restoreDraft();
+/* الموعد المستهدف لا يكون في الماضي */
+try{ $('targetDate').min = new Date().toISOString().split('T')[0]; }catch(e){}
 
 function validateFiles(input, allowed){
   const errors = [];
@@ -68,49 +92,120 @@ $('refFiles').addEventListener('change', ()=>{
   if($('refFiles').files.length > 5) alert('الصور المرجعية بحد أقصى ٥ صور.');
 });
 
-function fileToPayload(input){
-  return Promise.all([...input.files].map(f => new Promise((res, rej)=>{
-    const r = new FileReader();
-    r.onload = ()=> res({name:f.name, size:f.size, type:f.type, data:String(r.result).split(',')[1]});
-    r.onerror = rej; r.readAsDataURL(f);
-  })));
+/* نأخذ بيانات الملفات الوصفية فقط (الاسم والحجم) — الملفات نفسها تُرسل عبر وسيلة التواصل المتفق عليها في مكالمة التوضيح،
+   فلا تُضخَّم في الذاكرة ولا تضيع مع غياب خادم. */
+function fileMeta(input){
+  return [...input.files].map(f => ({name:f.name, size:f.size, type:f.type}));
+}
+function fmtSize(n){ return n >= 1048576 ? (n/1048576).toFixed(1) + ' ميجابايت' : Math.max(1, Math.round(n/1024)) + ' كيلوبايت'; }
+function newOrderId(){
+  const d = new Date(), p = n => String(n).padStart(2,'0');
+  return `DV-${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${Math.floor(1000 + Math.random()*9000)}`;
+}
+/* نص الطلب الكامل — يُستخدم في واتساب والبريد والتنزيل والنسخ */
+function orderText(o){
+  const d = o.data, L = [];
+  L.push(`طلب خدمة تصميم — دار ڤيو`);
+  L.push(`رقم الطلب: ${o.orderId}`);
+  L.push(`التاريخ: ${new Date(o.createdAt).toLocaleString('ar-EG')}`);
+  L.push(`الحالة: ${o.status}`);
+  L.push('— بيانات الطلب —');
+  L.push(`نوع الطلب: ${d.reqType || '—'}${d.singleSpace ? ' — الفراغ: ' + d.singleSpace : ''}`);
+  L.push(`الوحدة: ${d.unitType || '—'} — المساحة: ${d.area || '—'} م² — الغرف: ${d.rooms || '—'} — الحمامات: ${d.baths || '—'}`);
+  L.push(`المكان: ${d.city || '—'}${d.district ? ' — ' + d.district : ''}${d.floor ? ' — الدور: ' + d.floor : ''} — حالة الوحدة: ${d.unitState || '—'}`);
+  L.push(`المدخلات المتاحة: ${(d.inputKinds||[]).join('، ') || '—'}`);
+  if(d.measurements) L.push(`مقاسات/وصف: ${d.measurements}`);
+  L.push(`النمط المفضل: ${d.style || '—'}${d.colors ? ' — ألوان: ' + d.colors : ''}`);
+  L.push(`شريحة الميزانية: ${d.budget || '—'} — الغرض: ${d.purpose || '—'}`);
+  L.push(`الاسم: ${d.clientName || '—'} — بلد الإقامة: ${d.country || '—'} — الموعد المستهدف: ${d.targetDate || '—'}`);
+  L.push(`التواصل المفضل: ${d.contactMethod || '—'} — ${d.contactValue || '—'}`);
+  const allFiles = [...(o.files||[]), ...(o.refFiles||[])];
+  if(allFiles.length) L.push(`ملفات أرفقها العميل (تُسلَّم عبر وسيلة التواصل): ${allFiles.map(f=>`${f.name} (${fmtSize(f.size)})`).join('، ')}`);
+  if(o.missing && o.missing.length) L.push(`بيانات أساسية ناقصة: ${o.missing.join('، ')}`);
+  return L.join('\n');
+}
+function saveOrder(o){
+  try{
+    const arr = JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]');
+    arr.push(o); localStorage.setItem(ORDERS_KEY, JSON.stringify(arr));
+  }catch(e){}
+}
+function setupSendActions(o){
+  const wrap = $('send-actions'); if(!wrap) return;
+  wrap.hidden = false;
+  const text = orderText(o);
+  const wa = $('waBtn'), mail = $('mailBtn');
+  if(wa){
+    if(CONFIG.WHATSAPP){ wa.hidden = false; wa.onclick = ()=> window.open('https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent(text), '_blank'); }
+    else wa.hidden = true;
+  }
+  if(mail){
+    if(CONFIG.EMAIL){ mail.hidden = false; mail.onclick = ()=> { location.href = 'mailto:' + CONFIG.EMAIL + '?subject=' + encodeURIComponent('طلب دار ڤيو ' + o.orderId) + '&body=' + encodeURIComponent(text); }; }
+    else mail.hidden = true;
+  }
+  $('dlBtn').onclick = ()=>{
+    const blob = new Blob([text], {type:'text/plain;charset=utf-8'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'darview-order-' + o.orderId + '.txt';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=> URL.revokeObjectURL(a.href), 4000);
+  };
+  $('copyBtn').onclick = async ()=>{
+    try{ await navigator.clipboard.writeText(text); $('copyBtn').textContent = 'تم النسخ ✓'; }
+    catch(e){
+      const ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); $('copyBtn').textContent = 'تم النسخ ✓'; }catch(_){ $('copyBtn').textContent = 'تعذّر النسخ — حمّل الملف'; }
+      ta.remove();
+    }
+    setTimeout(()=>{ $('copyBtn').textContent = 'انسخ نص الطلب'; }, 2600);
+  };
 }
 
-$('submitBtn').addEventListener('click', async ()=>{
+$('submitBtn').addEventListener('click', ()=>{
   const errBox = $('form-error'); errBox.hidden = true;
-  const ferrs = [...validateFiles($('files'), ALLOWED), ...validateFiles($('refFiles'), REF_ALLOWED)];
-  if($('refFiles').files.length > 5) ferrs.push('الصور المرجعية بحد أقصى ٥ صور.');
-  if(ferrs.length){ errBox.textContent = ferrs.join('\n'); errBox.hidden = false; return; }
-  const data = collect();
-  data.files = await fileToPayload($('files'));
-  data.refFiles = await fileToPayload($('refFiles'));
-  const res = await fetch('/api/orders', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data)});
-  const out = await res.json().catch(()=>({}));
-  if(!res.ok){ errBox.textContent = out.error || 'حدث خطأ في الإرسال.'; errBox.hidden = false; return; }
-  currentOrder = out;
-  const box = $('submit-result'); box.hidden = false;
-  if(out.status === 'قيد الاستكمال'){
-    box.textContent = `تم استلام طلبك برقم: ${out.orderId}\nحالة الطلب: قيد الاستكمال — البيانات الأساسية الناقصة (قائمة واحدة):\n${out.missing.map((m,i)=>`${i+1}. ${m}`).join('\n')}\nلا يبدأ زمن التسليم المعلن قبل اكتمال البيانات الأساسية، وبنكمل الناقص معاك في مكالمة التوضيح.`;
-  } else {
-    box.textContent = `تم استلام طلبك برقم: ${out.orderId}\nحالة الطلب: بيانات أساسية مكتملة.\nالخطوة التالية: مكالمة توضيح ومحضر فهم تُحدد فيه الدرجة وسعرها وموعدك كتابيًا قبل أي دفع.`;
-    showCheckout(out);
+  try{
+    const ferrs = [...validateFiles($('files'), ALLOWED), ...validateFiles($('refFiles'), REF_ALLOWED)];
+    if($('refFiles').files.length > 5) ferrs.push('الصور المرجعية بحد أقصى ٥ صور.');
+    if(ferrs.length){ errBox.textContent = ferrs.join('\n'); errBox.hidden = false; errBox.scrollIntoView({behavior:'smooth'}); return; }
+    const data = collect();
+    const missing = missingBasic(data);
+    const order = {
+      orderId: newOrderId(), createdAt: new Date().toISOString(),
+      status: missing.length ? 'قيد الاستكمال' : 'بيانات أساسية مكتملة',
+      missing, data, files: fileMeta($('files')), refFiles: fileMeta($('refFiles')),
+      reqType: data.reqType
+    };
+    currentOrder = order; saveOrder(order);
+    const box = $('submit-result'); box.hidden = false;
+    if(missing.length){
+      box.textContent = `تم استلام طلبك برقم: ${order.orderId}\nحالة الطلب: قيد الاستكمال — البيانات الأساسية الناقصة (قائمة واحدة):\n${missing.map((m,i)=>`${i+1}. ${m}`).join('\n')}\nلا يبدأ زمن التسليم المعلن قبل اكتمال البيانات الأساسية، وبنكمل الناقص معاك في مكالمة التوضيح.\nأرسل الطلب الآن بإحدى الوسائل بالأسفل عشان يوصّلنا فورًا، أو أكمل الناقص وعدّل الإرسال.`;
+    } else {
+      box.textContent = `تم استلام طلبك برقم: ${order.orderId}\nحالة الطلب: بيانات أساسية مكتملة.\nالخطوة التالية: أرسل الطلب بإحدى الوسائل بالأسفل، وبعدها مكالمة توضيح ومحضر فهم تُحدد فيه الدرجة وسعرها وموعدك كتابيًا قبل أي دفع.`;
+      showCheckout(order);
+    }
+    setupSendActions(order);
+    box.scrollIntoView({behavior:'smooth'});
+  }catch(e){
+    errBox.textContent = 'حدث خطأ غير متوقع أثناء تجهيز الطلب — بياناتك محفوظة كمسودة على جهازك، حدّث الصفحة وحاول مرة أخرى.';
+    errBox.hidden = false;
   }
-  box.scrollIntoView({behavior:'smooth'});
 });
 
 function fmt(n){ return n.toLocaleString('ar-EG'); }
 function showCheckout(order){
   const t = TIERS[order.reqType] || TIERS['تصميم شقة/فيلا'];
   $('summary-box').textContent =
-`محضر فهم (محاكاة داخلية لبيئة البناء — في التشغيل الفعلي يصدر بعد مكالمة التوضيح):
+`محضر فهم (يُعتمد نهائيًا بعد مكالمة التوضيح):
 رقم الطلب: ${order.orderId}
 الدرجة المقترحة: ${t.tier}
 سعر الدرجة (مصر): ${fmt(t.price)} جنيه
 موعد التسليم: ${t.eta} من اكتمال البيانات الأساسية واستلام الدفع المقدم${t.note ? '\nتنبيه: ' + t.note : ''}
-الدفع مقدم قبل بدء الإنتاج، ويُحرَّر باعتماد كل مرحلة وفق سياسة الاسترداد المرحلية.`;
+الدرجة الرابعة — التفصيلية (لمصر فقط): متاحة ترقيةً فوق العرض الكامل، ويُحدَّد سعرها وموعدها في محضر الفهم المعتمد قبل أي دفع.
+الدفع مقدم قبل بدء الإنتاج، ويُحرَّر باعتماد كل مرحلة وفق سياسة الاسترداد المرحلية. لا يوجد دفع أونلاين داخل هذه الصفحة — أي دفع يكون فقط وفق محضر الفهم المكتوب المتفق عليه معك.`;
   $('checkout').hidden = false;
 }
-/* التسلسل الملزم: لا زر دفع قبل الإقرار غير المفعّل مسبقًا + ختم زمني */
+/* التسلسل الملزم: لا زر تأكيد قبل الإقرار غير المفعّل مسبقًا + ختم زمني */
 $('ackBox').addEventListener('change', ()=>{
   if($('ackBox').checked){
     ackTimestamp = new Date().toISOString();
@@ -121,22 +216,18 @@ $('ackBox').addEventListener('change', ()=>{
     ackTimestamp = null; $('ackTime').hidden = true; $('payBtn').hidden = true;
   }
 });
-$('payBtn').addEventListener('click', async ()=>{
+$('payBtn').addEventListener('click', ()=>{
   if(!currentOrder || !ackTimestamp) return;
-  const res = await fetch('/api/orders/' + currentOrder.orderId + '/mock-pay', {
-    method:'POST', headers:{'Content-Type':'application/json'},
-    body: JSON.stringify({ackTimestamp})
-  });
-  const out = await res.json().catch(()=>({}));
   const box = $('receipt');
-  if(!res.ok){ box.hidden = false; box.textContent = out.error || 'تعذرت المحاكاة.'; return; }
   box.hidden = false;
   box.textContent =
-`إيصال دفع مقدم — محاكاة داخلية (لم يتم أي دفع حقيقي ولم تُطلب أي بيانات بطاقات):
-رقم الطلب: ${out.orderId}
-الحالة: ${out.paymentStatus}
-زمن إقرار القراءة المسجل: ${new Date(out.ackTimestamp).toLocaleString('ar-EG')}
-يُرسل مع الإيصال في التشغيل الفعلي: نسخة PDF من اتفاق الخدمة وسياسة الاسترداد المرحلية.
+`تأكيد استلام طلب — دار ڤيو (لم يتم أي دفع داخل هذه الصفحة ولم تُطلب أي بيانات بطاقات):
+رقم الطلب: ${currentOrder.orderId}
+الحالة: تم تأكيد الإقرار واستلام الطلب
+زمن إقرار القراءة المسجل: ${new Date(ackTimestamp).toLocaleString('ar-EG')}
+الخطوة التالية: مكالمة توضيح ثم محضر فهم مكتوب بالدرجة والسعر والموعد قبل أي دفع.
+يُرسل مع التأكيد في التشغيل الفعلي: نسخة PDF من اتفاق الخدمة وسياسة الاسترداد المرحلية.
 ملخص الاسترداد المرحلي يُطبع أيضًا على غلاف ملف التسليم.`;
   try{ localStorage.removeItem(DRAFT_KEY); }catch(e){}
+  box.scrollIntoView({behavior:'smooth'});
 });

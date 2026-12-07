@@ -141,8 +141,8 @@ html.motion-on .rv-in{opacity:1;transform:none}
 .ba-after{position:absolute;inset:0;clip-path:inset(0 0 0 var(--pos,55%))}
 .ba-after .ba-img{position:absolute;inset:0}
 .ba-tag{position:absolute;top:.7rem;z-index:3;background:rgba(21,84,80,.85);color:#fff;border-radius:999px;padding:.05rem .7rem;font-size:.85rem;font-weight:700}
-.tag-before{inset-inline-end:.7rem}
-.tag-after{inset-inline-start:.7rem;background:rgba(201,111,59,.9)}
+.tag-before{left:.7rem}
+.tag-after{right:.7rem;background:rgba(201,111,59,.9)}
 .ba-handle{position:absolute;top:0;bottom:0;left:var(--pos,55%);width:3px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.15);z-index:2;transform:translateX(-50%)}
 .ba-handle::after{content:"⇔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;color:var(--teal-dark);border-radius:50%;width:2.3rem;height:2.3rem;display:flex;align-items:center;justify-content:center;font-size:1.05rem;box-shadow:0 3px 10px rgba(0,0,0,.25)}
 .ba-wrap input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:4;margin:0}
@@ -188,9 +188,9 @@ html.motion-on .rv-in{opacity:1;transform:none}
 @media (max-width:560px){.quiz-opts{grid-template-columns:1fr}}
 
 /* ===== مبدّل اللغة (المرحلة ٥) + إصلاحات الاتجاه الإنجليزي ===== */
-.lang-toggle{margin:0;padding:.42rem 1rem;white-space:nowrap;color:#fff;border-color:rgba(255,255,255,.65)}
-.lang-toggle:hover{background:rgba(255,255,255,.14)}
-html[dir="ltr"] .tag-before{inset-inline-start:auto;inset-inline-end:auto;left:.7rem}
-html[dir="ltr"] .tag-after{inset-inline-start:auto;inset-inline-end:auto;right:.7rem}
+.btn.lang-toggle{margin:0;padding:.42rem 1rem;white-space:nowrap;color:#fff;background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.65)}
+.btn.lang-toggle:hover{background:rgba(255,255,255,.22)}
 html[dir="ltr"] .verbatim{border-right:0;border-left:4px solid var(--gold)}
+html[dir="ltr"] .main-nav{gap:1rem}
+html[dir="ltr"] .main-nav a{white-space:nowrap}
 .en-summary{direction:ltr;text-align:left;background:#eef5f1;border:1px solid var(--teal);border-radius:10px;padding:.8rem 1rem;margin:1rem 0;font-size:.95rem}

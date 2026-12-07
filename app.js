@@ -51,11 +51,12 @@ function missingBasic(d){
   if(!d.contactValue) m.push('بيان التواصل (رقم/بريد)');
   return m;
 }
-/* حفظ تلقائي مرحلي على جهاز العميل */
-function saveDraft(){ try{ localStorage.setItem(DRAFT_KEY, JSON.stringify(collect())); }catch(e){} }
+/* حفظ تلقائي مرحلي على جهاز العميل — يشمل رقم خطوة النموذج الحالية (المرحلة ١) لتُستأنف منها */
+function saveDraft(){ try{ const d = collect(); d._step = window.__dvStep || 1; localStorage.setItem(DRAFT_KEY, JSON.stringify(d)); }catch(e){} }
 function restoreDraft(){
   try{
     const d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); if(!d) return;
+    window.__dvRestoredStep = d._step || 1;
     const set=(id,v)=>{ if(v) $(id).value=v; };
     set('singleSpace',d.singleSpace); set('unitType',d.unitType); set('area',d.area); set('rooms',d.rooms); set('baths',d.baths);
     set('city',d.city); set('district',d.district); set('floor',d.floor); set('unitState',d.unitState);

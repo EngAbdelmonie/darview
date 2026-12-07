@@ -23,8 +23,12 @@
 /* قواعد الترويسة الإنجليزية مضمّنة هنا عمدًا: وثيقة التنقل تصل طازجة دائمًا (network-first) فلا تنتظر تحديث كاش ملف الأنماط */
 html[dir="ltr"] .header-in{max-width:1380px}
 html[dir="ltr"] .main-nav{gap:.6rem;flex-wrap:wrap;overflow-x:visible}
-html[dir="ltr"] .main-nav a{font-size:.93rem;padding:.32rem .6rem}
+html[dir="ltr"] .main-nav a{font-size:.9rem;padding:.3rem .5rem}
 html[dir="ltr"] .site-header .brand{font-size:1.18rem}
+html[dir="ltr"] .brand-ar{display:none}
+html[dir="ltr"] .brand-en{font-size:1.3rem;color:#fff}
+html[dir="ltr"] .header-cta{font-size:.95rem;padding:.5rem .9rem}
+html[dir="ltr"] .lang-toggle{padding:.4rem .8rem}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1f6f6b">
@@ -70,7 +74,7 @@ html[dir="ltr"] .site-header .brand{font-size:1.18rem}
 <body>
 <header class="site-header">
   <div class="header-in">
-    <a class="brand" href="./" aria-label="دار ڤيو — الصفحة الرئيسية">دار ڤيو <span class="brand-en">| DarView</span></a>
+    <a class="brand" href="./" aria-label="دار ڤيو — الصفحة الرئيسية"><span class="brand-ar">دار ڤيو | </span><span class="brand-en">DarView</span></a>
     <nav class="main-nav" aria-label="التنقل الرئيسي">
       <a href="#tiers">الدرجات</a>
       <a href="#calc">الحاسبة</a>

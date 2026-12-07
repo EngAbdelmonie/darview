@@ -7,7 +7,7 @@
    اختيار اللغة يُحفظ على الجهاز (dv_lang) ويُستعاد عند الزيارة التالية. */
 (function(){
   var EN = {
-    'مصر':'Egypt','السعودية':'Saudi Arabia','الدرجات':'Tiers','الحاسبة':'Calculator','أعمالنا':'Our Work','اختبار الذوق':'Style Quiz','النموذج':'Order Form','الأسئلة':'FAQ','الوثائق القانونية':'Legal Documents','ابدأ طلبك':'Start Your Order','واتساب':'WhatsApp',
+    'مصر':'Egypt','السعودية':'Saudi Arabia','الدرجات':'Tiers','الحاسبة':'Calculator','أعمالنا':'Our Work','اختبار الذوق':'Style Quiz','النموذج':'Order Form','الأسئلة':'FAQ','الوثائق القانونية':'Legal Docs','ابدأ طلبك':'Start Your Order','واتساب':'WhatsApp',
     'شوف وحدتك قبل ما تصرف عليها جنيه واحد':'See your unit before you spend a single pound on it',
     'ابعت بيانات وحدتك بس — من غير مخطط جاهز ومن غير ما تعرف أي برنامج — وحوّلها لمخطط وتصميم ثلاثي الأبعاد وصور واقعية وفيديو جولة، بمراجعة فنية على طبقتين قبل ما يوصلك أي ملف.':'Send us your unit\u2019s details only \u2014 no ready plan and no software skills needed \u2014 and turn it into a layout plan, a 3D design, realistic images and a video tour, with a two-layer technical review before any file reaches you.',
     'ابدأ ببيانات وحدتك':'Start with your unit\u2019s details','شوف الدرجات الأربع':'See the four tiers',

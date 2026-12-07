@@ -33,13 +33,16 @@
   "url": "https://engabdelmonie.github.io/darview/",
   "image": "https://engabdelmonie.github.io/darview/icons/og.jpg",
   "description": "خدمة تصميم داخلي وإظهار معماري رقمي: مخططات توزيع وفرش، تصميم ثلاثي الأبعاد، صور واقعية، فيديو جولة، ومخططات تفصيلية لتنفيذ التصميم الداخلي.",
-  "areaServed": { "@type": "Country", "name": "Egypt" },
+  "areaServed": [ { "@type": "Country", "name": "Egypt" }, { "@type": "Country", "name": "Saudi Arabia" } ],
   "address": { "@type": "PostalAddress", "addressCountry": "EG" },
-  "priceRange": "٥٤٠٠ – ٢٤٩٠٠ جنيه",
+  "priceRange": "٥٤٠٠ – ٢٤٩٠٠ جنيه / ٩٥٠ – ٣٩٠٠ ريال",
   "makesOffer": [
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "الدرجة الأولى — المخطط: مخطط توزيع وفرش ثنائي الأبعاد" } },
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "الدرجة الثانية — التصميم: نموذج ثلاثي الأبعاد وصور واقعية" } },
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "الدرجة الثالثة — العرض الكامل: فيديو جولة وجدول تشطيبات ومواد" } },
+    { "@type": "Offer", "price": "950", "priceCurrency": "SAR", "itemOffered": { "@type": "Service", "name": "السعودية — الدرجة الأولى (المخطط)، شامل الضريبة، حتى ٢٠٠ م²" } },
+    { "@type": "Offer", "price": "2900", "priceCurrency": "SAR", "itemOffered": { "@type": "Service", "name": "السعودية — الدرجة الثانية (التصميم)، شامل الضريبة، حتى ٢٠٠ م²" } },
+    { "@type": "Offer", "price": "3900", "priceCurrency": "SAR", "itemOffered": { "@type": "Service", "name": "السعودية — الدرجة الثالثة (العرض الكامل)، شامل الضريبة، حتى ٢٥٠ م²" } },
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "الدرجة الرابعة — التفصيلية (مصر فقط): مخططات تفصيلية لتنفيذ التصميم الداخلي" } }
   ]
 }
@@ -163,13 +166,14 @@
           <input type="range" id="calcAreaRange" min="30" max="1000" step="10" value="120">
           <input type="number" id="calcAreaNum" min="30" max="1000" step="1" value="120">
         </span></label>
-      <p class="fixed-note">المساحة لتجهيز بيانات طلبك بس — سعر الدرجة عندنا ثابت للوحدة ولا يتغير بالمساحة.</p>
+      <p class="fixed-note" id="calcAreaNote">المساحة لتجهيز بيانات طلبك بس — سعر الدرجة عندنا ثابت للوحدة ولا يتغير بالمساحة.</p>
     </div>
     <div class="calc-out summary-box">
       <p class="calc-tier-line">الدرجة المقترحة: <strong id="calcTier"></strong></p>
       <p class="calc-price" id="calcPrice"></p>
-      <p class="calc-fixed">سعر ثابت لوحدتك بهذه الدرجة مهما كانت المساحة ضمن النطاق المعتاد — والسعر النهائي يُثبَّت في محضر الفهم قبل أي دفع.</p>
+      <p class="calc-fixed" id="calcFixedLine">سعر ثابت لوحدتك بهذه الدرجة مهما كانت المساحة ضمن النطاق المعتاد — والسعر النهائي يُثبَّت في محضر الفهم قبل أي دفع.</p>
       <p class="calc-eta">زمن التسليم: <span id="calcEta"></span></p>
+      <p class="calc-note" id="calcCap" hidden></p>
       <p class="calc-note" id="calcNote" hidden></p>
       <p class="calc-note" id="calcTier4" hidden>الدرجة الرابعة — التفصيلية (لمصر فقط): متاحة ترقيةً فوق العرض الكامل، ويُحدَّد سعرها وموعدها في محضر الفهم المعتمد قبل أي دفع.</p>
       <button class="btn primary big" id="calcStartBtn" type="button">ابدأ طلبك بهذه البيانات</button>

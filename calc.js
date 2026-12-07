@@ -2,9 +2,9 @@
 /* دار ڤيو — حاسبة سعر التصميم الفورية + آلية تبديل السوق (المرحلة ٢).
    الأسعار تُقرأ من DV_DATA (data.js) — مصدر الأسعار الواحد الذي يقرأ منه محضر الفهم أيضًا.
    أسعار مصر ثابتة للوحدة الواحدة في كل درجة: لا تتغير بالمساحة إطلاقًا، والمنزلق لتجهيز بيانات الطلب فقط.
-   تبديل السوق: ما دام DV_DATA.prices.SA فارغًا (null) لا تُبنى أي أزرار تبديل ولا يظهر أي سعر بعملة أخرى
-   في أي مكان؛ وعند ضبطه مستقبلًا بنفس البنية تُبنى أزرار مصر/السعودية هنا تلقائيًا وتتبدل الأسعار
-   والعملة بصيغ Intl.NumberFormat الخاصة بكل سوق، دون أي تعديل في هذا الملف. */
+   تبديل السوق: تُبنى أزرار مصر/السعودية تلقائيًا لأن DV_DATA.prices.SA مضبوطة بالأسعار المعتمدة
+   (٢٠٢٦-١٢-٠٧)؛ أسعار السعودية شاملة الضريبة وثابتة حتى سقف مساحة لكل درجة (cap) وما زاد يُحسب
+   بسعر المتر (perM) — وتتبدل الأسعار والعملة بصيغ Intl.NumberFormat الخاصة بكل سوق. */
 (function(){
   var prices = window.DV_DATA && window.DV_DATA.prices;
   if(!prices || !prices.EG) return;
@@ -16,6 +16,9 @@
       priceEl = document.getElementById('calcPrice'),
       etaEl = document.getElementById('calcEta'),
       noteEl = document.getElementById('calcNote'),
+      capEl = document.getElementById('calcCap'),
+      fixedEl = document.getElementById('calcFixedLine'),
+      areaNoteEl = document.getElementById('calcAreaNote'),
       tier4El = document.getElementById('calcTier4'),
       startBtn = document.getElementById('calcStartBtn'),
       switchBox = document.getElementById('calcMarketSwitch');
@@ -24,16 +27,41 @@
   var market = 'EG';
   function locale(){ return market === 'SA' ? 'ar-SA' : 'ar-EG'; }
   function fmtPrice(n){ return new Intl.NumberFormat(locale()).format(n); }
+  function areaVal(){
+    var v = parseInt(numEl && numEl.value, 10);
+    return isNaN(v) ? 120 : v;
+  }
 
   function render(){
     var tiers = prices[market].tiers;
     var t = tiers[reqSel.value] || tiers['تصميم شقة/فيلا'];
     if(!t) return;
     tierEl.textContent = t.tier;
-    priceEl.textContent = fmtPrice(t.price) + ' ' + prices[market].currency;
+    /* سقف المساحة (السعودية): السعر ثابت حتى السقف، وما زاد يُحسب بسعر المتر — مصر بلا سقف إطلاقًا */
+    var total = t.price, area = areaVal(), over = 0;
+    if(t.cap && area > t.cap){ over = area - t.cap; total = t.price + over * t.perM; }
+    priceEl.textContent = fmtPrice(total) + ' ' + prices[market].currency + (market === 'SA' ? ' — شامل الضريبة' : '');
     etaEl.textContent = t.eta;
     if(t.note){ noteEl.textContent = 'تنبيه: ' + t.note; noteEl.hidden = false; }
     else { noteEl.textContent = ''; noteEl.hidden = true; }
+    if(capEl){
+      if(t.cap){
+        capEl.hidden = false;
+        capEl.textContent = over > 0
+          ? 'حساب المساحة: السعر الثابت ' + fmtPrice(t.price) + ' ' + prices[market].currency + ' حتى ' + fmtPrice(t.cap) + ' م²، ومساحتك ' + fmtPrice(area) + ' م² — الزيادة ' + fmtPrice(over) + ' م² × ' + fmtPrice(t.perM) + ' ' + prices[market].currency + '/م² = ' + fmtPrice(over * t.perM) + ' ' + prices[market].currency + ' مضافة.'
+          : 'السعر الثابت لهذه الدرجة يسري لمساحة حتى ' + fmtPrice(t.cap) + ' م² — وما زاد عنها يُحسب بـ ' + fmtPrice(t.perM) + ' ' + prices[market].currency + ' للمتر.';
+      } else { capEl.textContent = ''; capEl.hidden = true; }
+    }
+    if(fixedEl){
+      fixedEl.textContent = market === 'SA'
+        ? 'السعر شامل الضريبة، والدفع على ٣ مراحل مرتبطة بالاعتماد: ٥٠٪ عند البدء، و٣٠٪ عند اعتماد التصميم، و٢٠٪ عند تسليم الملفات — والسعر النهائي يُثبَّت في محضر فهم مكتوب بالريال قبل أي دفع.'
+        : 'سعر ثابت لوحدتك بهذه الدرجة مهما كانت المساحة ضمن النطاق المعتاد — والسعر النهائي يُثبَّت في محضر الفهم قبل أي دفع.';
+    }
+    if(areaNoteEl){
+      areaNoteEl.textContent = market === 'SA'
+        ? 'المساحة لا تغيّر السعر حتى سقف الدرجة الموضح في النتيجة — وما زاد عن السقف يُحسب بسعر المتر المعلن.'
+        : 'المساحة لتجهيز بيانات طلبك بس — سعر الدرجة عندنا ثابت للوحدة ولا يتغير بالمساحة.';
+    }
     /* تنبيه الدرجة الرابعة يظهر فقط حين تنطبق: فوق الدرجة الثالثة (العرض الكامل) وفي سوق مصر */
     tier4El.hidden = !(market === 'EG' && t.tier.indexOf('الدرجة الثالثة') === 0);
   }
@@ -61,10 +89,11 @@
   reqSel.addEventListener('change', render);
   reqSel.addEventListener('input', render);
   if(rangeEl && numEl){
-    rangeEl.addEventListener('input', function(){ numEl.value = rangeEl.value; });
+    rangeEl.addEventListener('input', function(){ numEl.value = rangeEl.value; render(); });
     numEl.addEventListener('input', function(){
       var v = parseInt(numEl.value, 10);
       if(!isNaN(v)) rangeEl.value = Math.min(1000, Math.max(30, v));
+      render();
     });
     numEl.addEventListener('change', function(){
       var v = parseInt(numEl.value, 10);

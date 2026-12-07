@@ -64,6 +64,7 @@
     <nav class="main-nav" aria-label="التنقل الرئيسي">
       <a href="#tiers">الدرجات</a>
       <a href="#calc">الحاسبة</a>
+      <a href="#work">أعمالنا</a>
       <a href="#intake">النموذج</a>
       <a href="#faq">الأسئلة</a>
       <a href="legal/agreement.html">الوثائق القانونية</a>
@@ -82,6 +83,20 @@
     <a class="btn ghost" href="#tiers">شوف الدرجات الأربع</a>
   </div>
   <p class="hero-note">نحن مقدم خدمة تصميم داخلي وإظهار معماري رقمي.</p>
+</section>
+
+<!-- ١ب) قبل / بعد (المرحلة ٣) -->
+<section class="showcase" id="showcase">
+  <h2>من على الطوب… إلى فراغ جاهز تعيش فيه</h2>
+  <p class="demo-badge">نموذج توضيحي — صور مولّدة لعرض أسلوب العمل، وليست مشروع عميل</p>
+  <div class="ba-wrap" id="baWrap" style="--pos:55%">
+    <img class="ba-img" src="images/demo/living-before.webp" alt="غرفة معيشة قبل التشطيب: جدران على الطوب وأرضية خرسانية" width="1600" height="900">
+    <div class="ba-after" id="baAfter"><img class="ba-img" src="images/demo/living-after.webp" alt="الغرفة نفسها بعد التصميم: أسلوب مودرن دافئ بإضاءة مخفية وحائط تلفاز خشبي" width="1600" height="900"></div>
+    <span class="ba-tag tag-before">قبل</span><span class="ba-tag tag-after">بعد</span>
+    <div class="ba-handle" aria-hidden="true"></div>
+    <input type="range" id="baRange" min="0" max="100" value="55" aria-label="حرّك المقبض لمقارنة قبل وبعد">
+  </div>
+  <p class="showcase-note">اسحب المقبض يمينًا ويسارًا وشوف الفرق بنفسك — ده مستوى الإظهار اللي هتستلمه لفراغاتك قبل التنفيذ.</p>
 </section>
 
 <!-- ٢) كيف يعمل -->
@@ -162,6 +177,51 @@
 </section>
 
 <!-- ٥) مدخلات نقبلها -->
+<!-- ٤ب) معرض الأساليب + جولة بانورامية (المرحلة ٣) -->
+<section class="work" id="work">
+  <h2>أساليب بنشتغل بيها</h2>
+  <p class="demo-badge">كل ما يلي نماذج توضيحية مولّدة لعرض الأساليب الممكنة — ليست مشاريع عملاء، وستُستبدل بمشاريع حقيقية بإذن كتابي من أصحابها تباعًا</p>
+  <div class="work-filters" role="group" aria-label="تصفية الأساليب">
+    <button class="chip active" type="button" data-filter="all">الكل</button>
+    <button class="chip" type="button" data-filter="apart">شقق</button>
+    <button class="chip" type="button" data-filter="villa">فلل</button>
+    <button class="chip" type="button" data-filter="commercial">تجاري</button>
+  </div>
+  <div class="work-grid">
+    <figure class="work-card" data-cat="apart" tabindex="0">
+      <img loading="lazy" src="images/demo/living-after.webp" alt="غرفة معيشة بأسلوب مودرن دافئ: كنبة بيج وحائط تلفاز خشبي وإضاءة مخفية" width="1600" height="900">
+      <figcaption>مودرن دافئ — غرفة معيشة <span class="demo-badge small">نموذج توضيحي</span></figcaption>
+    </figure>
+    <figure class="work-card" data-cat="apart" tabindex="0">
+      <img loading="lazy" src="images/demo/apartment-modern.webp" alt="مطبخ وركن طعام بأسلوب مودرن بسيط: خزائن أخضر مريمي وبلوط فاتح وجزيرة بيضاء" width="1600" height="900">
+      <figcaption>مودرن بسيط — مطبخ وركن طعام <span class="demo-badge small">نموذج توضيحي</span></figcaption>
+    </figure>
+    <figure class="work-card" data-cat="villa" tabindex="0">
+      <img loading="lazy" src="images/demo/villa-neoclassic.webp" alt="غرفة نوم رئيسية بأسلوب نيوكلاسيك: بيج وذهبي وإضاءة دافئة مخفية" width="1600" height="900">
+      <figcaption>نيوكلاسيك — غرفة نوم رئيسية لفيلا <span class="demo-badge small">نموذج توضيحي</span></figcaption>
+    </figure>
+    <figure class="work-card" data-cat="commercial" tabindex="0">
+      <img loading="lazy" src="images/demo/cafe-commercial.webp" alt="مقهى تجاري: كاونتر خشبي دافئ ولمسات نحاسية وإضاءة معلّقة" width="1600" height="900">
+      <figcaption>تجاري دافئ — مقهى <span class="demo-badge small">نموذج توضيحي</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="tour" id="tour360">
+  <h2>اتجوّل بنفسك قبل ما تدفع</h2>
+  <p class="demo-badge">نموذج توضيحي — بانوراما مولّدة لعرض تجربة الجولة، وليست مشروع عميل</p>
+  <div id="pano" class="pano">
+    <img id="panoImg" src="images/demo/pano-living.jpg" alt="بانوراما غرفة معيشة بأسلوب مودرن دافئ" draggable="false">
+  </div>
+  <p class="tour-note" id="tourNote">اسحب يمينًا ويسارًا للتجول داخل الفراغ.</p>
+</section>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-label="عرض مكبّر للصورة">
+  <button class="lb-close" id="lbClose" type="button" aria-label="إغلاق">✕</button>
+  <img id="lbImg" src="" alt="">
+  <p class="lb-cap" id="lbCap"></p>
+</div>
+
 <section class="inputs">
   <h2>مدخلات نقبلها كلها</h2>
   <p>عندك مخطط من المطوّر؟ ابعته. مقاسات مكتوبة بخط إيدك؟ تكفي. كروكي مرسوم على ورقة؟ صوّره وابعته. صور أو فيديو لوحدة قائمة؟ ممتاز. ما عندكش غير وصف؟ بنبدأ منه.</p>
@@ -346,6 +406,7 @@
 <script src="app.js"></script>
 <script src="form-steps.js"></script>
 <script src="calc.js" defer></script>
+<script src="gallery.js" defer></script>
 <script src="pwa.js"></script>
 <script src="motion.js"></script>
 

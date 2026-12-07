@@ -1,0 +1,164 @@
+'use strict';
+/* دار ڤيو — مبدّل اللغة داخل الصفحة (المرحلة ٥): عربي ⇄ إنجليزي.
+   الآلية: استبدال نصوص العقد النصية الثابتة في الصفحة بقاموس حرفي (عربي → إنجليزي) دون لمس
+   بنية الصفحة أو الحقول أو القيم. النصوص المولّدة برمجيًا أثناء الاستخدام (ناتج الحاسبة
+   الديناميكي، أسئلة اختبار الذوق، نص الطلب ومحضر الفهم) تبقى بالعربية — وهي النسخة الملزمة —
+   والوثائق القانونية عربية أصلًا ولها ملخص إنجليزي موسوم «غير ملزم» داخل كل وثيقة.
+   اختيار اللغة يُحفظ على الجهاز (dv_lang) ويُستعاد عند الزيارة التالية. */
+(function(){
+  var EN = {
+    'الدرجات':'Tiers','الحاسبة':'Calculator','أعمالنا':'Our Work','اختبار الذوق':'Style Quiz','النموذج':'Order Form','الأسئلة':'FAQ','الوثائق القانونية':'Legal Documents','ابدأ طلبك':'Start Your Order','واتساب':'WhatsApp',
+    'شوف وحدتك قبل ما تصرف عليها جنيه واحد':'See your unit before you spend a single pound on it',
+    'ابعت بيانات وحدتك بس — من غير مخطط جاهز ومن غير ما تعرف أي برنامج — وحوّلها لمخطط وتصميم ثلاثي الأبعاد وصور واقعية وفيديو جولة، بمراجعة فنية على طبقتين قبل ما يوصلك أي ملف.':'Send us your unit\u2019s details only \u2014 no ready plan and no software skills needed \u2014 and turn it into a layout plan, a 3D design, realistic images and a video tour, with a two-layer technical review before any file reaches you.',
+    'ابدأ ببيانات وحدتك':'Start with your unit\u2019s details','شوف الدرجات الأربع':'See the four tiers',
+    'نحن مقدم خدمة تصميم داخلي وإظهار معماري رقمي.':'We are a digital interior-design and architectural-visualization service provider.',
+    'من على الطوب… إلى فراغ جاهز تعيش فيه':'From bare brick\u2026 to a space ready to live in',
+    'نموذج توضيحي — صور مولّدة لعرض أسلوب العمل، وليست مشروع عميل':'Illustrative demo \u2014 AI-generated images showing our work style, not a client project',
+    'قبل':'Before','بعد':'After',
+    'اسحب المقبض يمينًا ويسارًا وشوف الفرق بنفسك — ده مستوى الإظهار اللي هتستلمه لفراغاتك قبل التنفيذ.':'Drag the handle left and right and see the difference yourself \u2014 this is the visualization level you will receive for your spaces before execution.',
+    'كيف يعمل؟':'How does it work?','اكتب اللي عندك':'Tell us what you have',
+    'نموذج قصير من ٧ أسئلة؛ اللي ناقص بنكمله معاك في مكالمة توضيح.':'A short 7-question form; anything missing we complete with you on a clarification call.',
+    'نتفق على التصميم خطوة بخطوة':'We agree on the design step by step',
+    'بنعرض عليك التوزيع الأول وبعده شكل الفراغات بالصور، وموافقتك على كل مرحلة هي اللي بتحرّك اللي بعدها.':'We show you the first layout, then the spaces in images \u2014 your approval of each stage is what moves the next one forward.',
+    'استلم ملفك كامل':'Receive your complete file',
+    'مخططات وصور وفيديو وجداول بحسب درجتك، مع جولة تعديلات منظمة واحدة مشمولة في كل درجة.':'Plans, images, video and schedules according to your tier, with one organized revision round included in every tier.',
+    'الدرجات الأربع':'The Four Tiers',
+    'السعر يظهر في محضر الفهم قبل أي دفع — مكتوبًا ومحددًا لدرجتك وموعدك.':'Your price appears in the understanding record before any payment \u2014 written and fixed for your tier and your delivery date.',
+    '١ — المخطط':'1 \u2014 The Layout',
+    'مخطط توزيع وفرش ثنائي الأبعاد لوحدتك من بياناتك، ببديلين للتوزيع عند الحاجة — تشوف أفضل استغلال لمساحتك قبل أي قرار.':'A 2D layout and furniture-distribution plan for your unit from your own data, with two layout alternatives when needed \u2014 see the best use of your space before any decision.',
+    'زمن التسليم: ٣–٤ أيام عمل':'Delivery time: 3\u20134 business days',
+    '٢ — التصميم':'2 \u2014 The Design',
+    'كل ما في درجة المخطط + نموذج ثلاثي الأبعاد وصور واقعية للفراغات الرئيسية بخامات وإضاءة مدروسة.':'Everything in the Layout tier + a 3D model and realistic images of the main spaces, with carefully studied materials and lighting.',
+    'زمن التسليم: ٧–٩ أيام عمل':'Delivery time: 7\u20139 business days',
+    '٣ — العرض الكامل':'3 \u2014 The Full Presentation',
+    'كل ما في درجة التصميم + فيديو جولة داخل الوحدة وخارجها + جدول تشطيبات ومواد بمستوى ميزانيتك وبأسماء متاحة في سوقك.':'Everything in the Design tier + a video tour inside and outside the unit + a finishing-and-materials schedule matched to your budget level, with names available in your market.',
+    'زمن التسليم: ١٠–١٤ يوم عمل':'Delivery time: 10\u201314 business days',
+    '٤ — التفصيلية':'4 \u2014 The Detailed','(لمصر فقط)':'(Egypt only)',
+    'كل ما في درجة العرض الكامل + مخططات تفصيلية لتنفيذ التصميم الداخلي (كهرباء – سباكة – أسقف – نجارة).':'Everything in the Full Presentation tier + detailed drawings for executing the interior design (electrical \u2013 plumbing \u2013 ceilings \u2013 carpentry).',
+    '«مخططات تفصيلية لتنفيذ التصميم الداخلي (كهرباء – سباكة – أسقف – نجارة) معدّة من واقع التصميم المعتمد بيننا وبينك، يستخدمها مقاول التنفيذ الذي تختاره مرجعًا لتنفيذ التصميم. هذه المخططات مخرجات تصميم داخلي وليست مخططات هندسية معتمدة ولا ترخيص بناء، ولا تحمل ختم مهندس أو مكتب هندسي مرخّص. قبل بدء التنفيذ يجب أن يراجعها ميدانيًا — على الطبيعة — مهندس مرخّص ومقاول التنفيذ، وأن تُستكمل أي موافقات أو تراخيص تطلبها الجهة الإدارية المختصة إن انطبقت على طبيعة الأعمال. وإذا احتاج مشروعك اعتمادًا رسميًا، نجهّز الملف كاملًا ليُعتمد عبر مهندس/مكتب هندسي مرخّص يعتمده المالك، باتفاق وأتعاب مستقلة تُعلن لك قبل البدء.»':'\u201CDetailed drawings for executing the interior design (electrical \u2013 plumbing \u2013 ceilings \u2013 carpentry), prepared from the design approved between us and you, to be used by the execution contractor you choose as a reference for implementing the design. These drawings are interior-design outputs; they are not certified engineering drawings nor a building permit, and they bear no stamp of a licensed engineer or engineering office. Before execution begins, a licensed engineer and the execution contractor must review them on site, and any approvals or permits required by the competent administrative authority must be completed if applicable to the nature of the works. If your project needs official certification, we prepare the complete file for certification through a licensed engineer/engineering office appointed by the owner, under a separate agreement and fees disclosed to you before starting.\u201D',
+    'زمن التسليم: ١٥–١٩ يوم عمل':'Delivery time: 15\u201319 business days',
+    'احسب سعر تصميمك فورًا':'Calculate your design price instantly',
+    'تنبيه نطاق: الحاسبة تسعّر':'Scope note: the calculator prices','خدمة التصميم والإظهار فقط':'the design and visualization service only','— لا تكلفة التشطيب والتنفيذ.':'\u2014 not finishing or execution costs.',
+    'نوع الطلب':'Request type','مخطط هندسي (توزيع وفرش)':'Engineering layout (distribution & furnishing)','تصميم شقة/فيلا':'Apartment/villa design','ديكور فراغ واحد':'Single-space decor','تشطيبات':'Finishing design','فيديو عرض لوحدة قائمة':'Video presentation of an existing unit',
+    'نوع الوحدة':'Unit type','شقة':'Apartment','فيلا':'Villa','دوبلكس':'Duplex','محل':'Shop','عيادة':'Clinic','مكتب':'Office','أخرى':'Other',
+    'المساحة التقريبية (م²)':'Approximate area (m\u00B2)',
+    'المساحة لتجهيز بيانات طلبك بس — سعر الدرجة عندنا ثابت للوحدة ولا يتغير بالمساحة.':'Area is only for preparing your order details \u2014 our tier price is flat per unit and never changes with area.',
+    'الدرجة المقترحة:':'Suggested tier:','زمن التسليم:':'Delivery time:',
+    'سعر ثابت لوحدتك بهذه الدرجة مهما كانت المساحة ضمن النطاق المعتاد — والسعر النهائي يُثبَّت في محضر الفهم قبل أي دفع.':'A flat price for your unit at this tier, whatever its area within the usual range \u2014 the final price is fixed in the understanding record before any payment.',
+    'الدرجة الرابعة — التفصيلية (لمصر فقط): متاحة ترقيةً فوق العرض الكامل، ويُحدَّد سعرها وموعدها في محضر الفهم المعتمد قبل أي دفع.':'Tier 4 \u2014 The Detailed (Egypt only): available as an upgrade above the Full Presentation; its price and date are set in the approved understanding record before any payment.',
+    'ابدأ طلبك بهذه البيانات':'Start your order with these details',
+    'مش عارف ذوقك؟ اكتشفه في دقيقة':'Not sure of your style? Discover it in a minute',
+    'خمسة أسئلة بالصور — اختر الأقرب لقلبك، وهنقولك أسلوبك ونجهّز طلبك بيه.':'Five questions with pictures \u2014 pick what appeals to you most, and we\u2019ll name your style and prepare your order with it.',
+    'أسلوبك الأقرب:':'Your closest style:','ابدأ طلبك بهذا الذوق':'Start your order with this style','أعد الاختبار':'Retake the quiz','الصور نماذج توضيحية لعرض الأساليب':'Images are illustrative demos of the styles','السابق':'Back',
+    'أساليب بنشتغل بيها':'Styles we work with',
+    'كل ما يلي نماذج توضيحية مولّدة لعرض الأساليب الممكنة — ليست مشاريع عملاء، وستُستبدل بمشاريع حقيقية بإذن كتابي من أصحابها تباعًا':'Everything below is AI-generated illustrative demos of possible styles \u2014 not client projects; they will be replaced by real projects with their owners\u2019 written permission over time',
+    'الكل':'All','فلل':'Villas','تجاري':'Commercial','نموذج توضيحي':'Illustrative demo',
+    'مودرن دافئ — غرفة معيشة':'Warm modern \u2014 living room','مودرن بسيط — مطبخ وركن طعام':'Simple modern \u2014 kitchen & dining corner','نيوكلاسيك — غرفة نوم رئيسية لفيلا':'Neoclassic \u2014 villa master bedroom','تجاري دافئ — مقهى':'Warm commercial \u2014 caf\u00E9',
+    'اتجوّل بنفسك قبل ما تدفع':'Tour it yourself before you pay',
+    'نموذج توضيحي — بانوراما مولّدة لعرض تجربة الجولة، وليست مشروع عميل':'Illustrative demo \u2014 an AI-generated panorama showing the tour experience, not a client project',
+    'اسحب يمينًا ويسارًا للتجول داخل الفراغ.':'Drag left and right to tour the space.',
+    'مدخلات نقبلها كلها':'Inputs we accept \u2014 all of them',
+    'عندك مخطط من المطوّر؟ ابعته. مقاسات مكتوبة بخط إيدك؟ تكفي. كروكي مرسوم على ورقة؟ صوّره وابعته. صور أو فيديو لوحدة قائمة؟ ممتاز. ما عندكش غير وصف؟ بنبدأ منه.':'Have a plan from the developer? Send it. Hand-written measurements? Enough. A sketch drawn on paper? Photograph it and send it. Photos or video of an existing unit? Excellent. Nothing but a description? We start from it.',
+    'تنبيه ثابت: أي قياس مأخوذ من صورة أو كروكي يبقى مسودة أولية، ويُراجَع على الطبيعة قبل أي استخدام في التنفيذ.':'Standing note: any measurement taken from a photo or sketch remains a preliminary draft and is reviewed on site before any use in execution.',
+    'نموذجًا توضيحيًا':'Illustrative demo',
+    'درجة التصميم — صور إظهار للفراغات الرئيسية':'Design tier \u2014 visualization images of the main spaces',
+    'درجة العرض الكامل — فيديو جولة داخل الوحدة وخارجها':'Full Presentation tier \u2014 video tour inside and outside the unit',
+    'هذا القسم مخصص لعرض نموذج توضيحي واحد بدرجتين عند إنتاجه داخليًا. لا يُعرض أي مشروع عميل إلا بإذن صريح مكتوب في اتفاقه.':'This section is reserved for one illustrative demo in two tiers when produced internally. No client project is ever shown without explicit written permission in their agreement.',
+    'أسئلة سريعة':'Quick Questions',
+    'لازم يكون عندي مخطط؟':'Do I need to have a plan?','لا؛ أي مدخل من قسم «مدخلات نقبلها كلها» يكفي للبدء، والناقص بنكمله معاك في مكالمة التوضيح.':'No; any input from the \u201CInputs we accept\u201D section is enough to start, and anything missing we complete with you on the clarification call.',
+    'إمتى يبدأ شغلي فعليًا؟':'When does my work actually start?','من يوم اكتمال البيانات الأساسية واستلام الدفع المقدم، وبنقولك موعدك المحدد كتابيًا قبل الدفع لا بعده.':'From the day your basic details are complete and the advance payment is received \u2014 and we tell you your exact date in writing before payment, not after.',
+    'ولو احتجت تعديل؟':'What if I need a revision?','كل درجة فيها جولة تعديلات منظمة مشمولة؛ وتصحيح أي خطأ من عندنا مجاني دائمًا. تغيير التوزيع أو الأسلوب بعد موافقتك عليه بيكون عملًا جديدًا بنعرض سعره عليك قبل تنفيذه.':'Every tier includes one organized revision round; correcting any error of ours is always free. Changing the layout or style after you approved it is new work, priced and shown to you before we do it.',
+    'مين بيراجع شغلي على الطبيعة قبل التنفيذ؟':'Who reviews my work on site before execution?','متخصص مرخّص ومقاول التنفيذ اللي بتختارهم؛ دورنا التصميم والإظهار وإعداد الملفات، وأي إجراء رسمي بيتم عبر متخصص مرخّص باتفاق وأتعاب مستقلة تُعلن لك قبل البدء.':'A licensed specialist and the execution contractor you choose; our role is design, visualization and file preparation, and any official procedure is done through a licensed specialist under a separate agreement and fees disclosed to you before starting.',
+    'ضماناتنا مكتوبة — مش وعود كلامية':'Our guarantees are written \u2014 not verbal promises',
+    'سعر مكتوب قبل أي دفع':'A written price before any payment','سعرك النهائي لدرجتك وموعد تسليمك بيظهر مكتوبًا في محضر الفهم قبل ما تدفع أي مبلغ — مفيش مفاجآت بعد البدء.':'Your final price for your tier and your delivery date appear in writing in the understanding record before you pay anything \u2014 no surprises after starting.',
+    'استرداد مرحلي منشور':'A published staged refund','نسب الاسترداد حسب مرحلة التنفيذ منشورة بنصها في':'Refund percentages by execution stage are published verbatim in the','وثيقة الاسترداد':'Refund Policy','قبل ما تطلب أصلًا — اقرأها على مهلك.':'before you even order \u2014 read it at your leisure.',
+    'جولة تعديلات مشمولة':'A revision round included','كل درجة فيها جولة تعديلات منظمة مشمولة في سعرها، وتصحيح أي خطأ من عندنا مجاني دائمًا بلا سقف زمني.':'Every tier includes one organized revision round in its price, and correcting any error of ours is always free, with no time limit.',
+    'مراجعة على طبقتين':'A two-layer review','كل ملف يوصلك بيمر بمراجعة فنية على طبقتين قبل التسليم — توزيعًا وإظهارًا — عشان اللي يوصلك يكون جاهزًا للتنفيذ لا مسودة أولى.':'Every file you receive passes a two-layer technical review before delivery \u2014 layout and visualization \u2014 so what reaches you is execution-ready, not a first draft.',
+    'تعاقد مكتوب أولًا':'A written contract first','لا دفع داخل هذا الموقع إطلاقًا. التعاقد يبدأ بمحضر فهم مكتوب بعد مكالمة توضيح، وبنوده في':'No payment is ever taken inside this website. Contracting starts with a written understanding record after a clarification call; its terms are in the','وثيقة الاتفاق':'Service Agreement',
+    'بياناتك لا تُباع':'Your data is never sold','بياناتك وملفات وحدتك لا تُباع ولا تُشارك مع أي طرف ثالث، وتفاصيل الحماية والحذف في':'Your data and unit files are never sold or shared with any third party; protection and deletion details are in the','وثيقة حماية البيانات':'Data Protection Policy',
+    'نموذج بيانات وحدتك':'Your Unit\u2019s Details Form',
+    'اكتب البيانات اللي عندك بس — مش لازم مخطط جاهز ولا برنامج. الناقص بنكمله معاك في مكالمة التوضيح.':'Write only the details you have \u2014 no ready plan or software needed. Anything missing we complete with you on the clarification call.',
+    'تُحفظ مسودتك تلقائيًا على جهازك أثناء الكتابة حتى لا تضيع تعبئتك.':'Your draft is auto-saved on your device as you type, so your work is never lost.',
+    '١) نوع الطلب':'1) Request type','ديكور فراغ واحد — حدّد الفراغ:':'Single-space decor \u2014 name the space:',
+    '٢) الوحدة':'2) The unit','— اختر —':'\u2014 Select \u2014','عدد الغرف':'Number of rooms','عدد الحمامات':'Number of bathrooms','المدينة':'City','الحي/الكمبوند':'District/compound','الدور (للشقق)':'Floor (for apartments)','حالة الوحدة':'Unit condition','على الطوب':'Bare brick (unfinished)','نصف تشطيب':'Semi-finished','قائمة للتجديد':'Existing, for renovation',
+    '٣) المدخلات المتاحة (إن وُجدت)':'3) Available inputs (if any)','مخطط المطوّر (PDF/صورة)':'Developer\u2019s plan (PDF/image)','مقاسات يدوية مكتوبة':'Hand-written measurements','كروكي مرسوم مصوّر':'Photographed hand sketch','صور/فيديو للوحدة القائمة':'Photos/video of the existing unit','لا شيء — وصف فقط':'Nothing \u2014 description only',
+    'مقاسات أساسية أو وصف مكتوب':'Basic measurements or a written description',
+    'ارفع ملفاتك (PDF أو صور أو فيديو — حد أقصى ٢٥ ميجابايت للملف الواحد)':'Upload your files (PDF, images or video \u2014 max 25 MB per file)',
+    'غياب أي مخطط لا يمنع البدء — قسم التحويل يبني من الوصف والمقاسات الأساسية، وأي قياس من صورة أو كروكي يبقى مسودة أولية تُراجَع ميدانيًا قبل أي تنفيذ.':'Having no plan does not prevent starting \u2014 the conversion team builds from your description and basic measurements, and any measurement from a photo or sketch stays a preliminary draft reviewed on site before any execution.',
+    '٤) الذوق المستهدف':'4) Target style','النمط المفضل':'Preferred style','مودرن':'Modern','نيوكلاسيك':'Neoclassic','كلاسيك':'Classic','بوهيمي':'Bohemian','صناعي':'Industrial','ساعدوني أختار':'Help me choose',
+    'صور مرجعية (اختيارية — حتى ٥ صور)':'Reference images (optional \u2014 up to 5)','ألوان تحبها/تكرهها':'Colors you love/hate',
+    '٥) شريحة ميزانية التشطيب التقديرية':'5) Estimated finishing budget band','اقتصادي':'Economical','متوسط':'Mid-range','راقٍ':'Upscale','فاخر':'Luxury',
+    'شريحة للضبط فقط، لا رقم ملزم — عشان نختار خامات على قدّها من أول يوم بدل تصميم ما يتنفذش.':'A band for calibration only, not a binding figure \u2014 so we choose materials within it from day one, instead of designing something unbuildable.',
+    '٦) الغرض':'6) Purpose','سكن شخصي':'Personal residence','استثمار وإيجار':'Investment & rental','بيع':'For sale','نشاط تجاري':'Commercial activity',
+    '٧) الموعد المستهدف ووسيلة التواصل':'7) Target date & contact','الاسم':'Name','بلد الإقامة':'Country of residence','الموعد المستهدف (إن وُجد)':'Target date (if any)','وسيلة التواصل المفضلة':'Preferred contact method','بريد إلكتروني':'Email','مكالمة هاتفية':'Phone call','بيان التواصل (رقم/بريد)':'Contact detail (number/email)',
+    'مراجعة بياناتك قبل الإرسال':'Review your details before sending',
+    'راجع البيانات كويس — لما تضغط «أرسل بيانات وحدتك» هيتولّد رقم طلب رسمي، وتقدر تبعته لنا فورًا بوسائل الإرسال اللي هتظهر لك.':'Review carefully \u2014 when you press \u201CSend your unit\u2019s details\u201D, an official order number is generated, and you can send it to us immediately with the sending options that will appear.',
+    'أرسل بيانات وحدتك':'Send your unit\u2019s details',
+    'عشان طلبك يوصّلنا فورًا، أرسله بإحدى الوسائل دي — والملفات نفسها هنطلبها منك في مكالمة التوضيح:':'For your order to reach us instantly, send it by one of these means \u2014 the files themselves we will request from you on the clarification call:',
+    'أرسل عبر واتساب':'Send via WhatsApp','أرسل بالبريد الإلكتروني':'Send by email','حمّل ملف الطلب':'Download the order file','انسخ نص الطلب':'Copy the order text','التالي':'Next',
+    'محضر الفهم وتأكيد الطلب':'Understanding Record & Order Confirmation','لا دفع أونلاين هنا — الدفع باتفاق مكتوب فقط':'No online payment here \u2014 payment by written agreement only',
+    'قبل أي دفع، اقرأ الوثيقتين كاملتين:':'Before any payment, read both documents in full:',
+    'اتفاق الخدمة':'Service Agreement','سياسة الاسترداد المرحلية':'Staged Refund Policy','سياسة حماية بيانات العملاء':'Client Data Protection Policy','سياسة حماية البيانات':'Data Protection Policy',
+    'أقر بأنني قرأت اتفاق الخدمة وسياسة الاسترداد المرحلية وسياسة حماية بيانات العملاء وأوافق عليها.':'I acknowledge that I have read and agree to the Service Agreement, the Staged Refund Policy and the Client Data Protection Policy.',
+    'أكّد استلام الطلب':'Confirm order receipt',
+    'تواصل الأعمال: عبر نموذج البيانات في هذه الصفحة':'Business contact: via the details form on this page',
+    'دار ڤيو — خدمة تصميم داخلي وإظهار معماري رقمي. تُستقبل الطلبات عبر نموذج البيانات في هذه الصفحة، ولا يتم أي دفع إلا بمحضر فهم مكتوب متفق عليه.':'DarView \u2014 a digital interior-design and architectural-visualization service. Orders are received via the details form on this page, and no payment is made except under an agreed written understanding record.'
+  };
+  var PH = { singleSpace:'e.g. Living room', measurements:'Write any basic measurements you have, or a description of the unit', country:'e.g. Egypt' };
+  var PH_AR = {};
+  var KEY = 'dv_lang';
+  var btn = document.getElementById('langToggle');
+
+  function swap(dict){
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function(node){
+        if(!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        var p = node.parentNode;
+        if(!p || p.nodeName === 'SCRIPT' || p.nodeName === 'STYLE') return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [], n;
+    while((n = walker.nextNode())) nodes.push(n);
+    nodes.forEach(function(node){
+      var raw = node.nodeValue, key = raw.trim();
+      if(Object.prototype.hasOwnProperty.call(dict, key)){
+        node.nodeValue = raw.replace(key, dict[key]);
+      }
+    });
+  }
+  function reverse(){
+    var r = {};
+    Object.keys(EN).forEach(function(k){ r[EN[k]] = k; });
+    return r;
+  }
+  function apply(lang){
+    var html = document.documentElement;
+    if(lang === 'en'){
+      swap(EN);
+      Object.keys(PH).forEach(function(id){
+        var el = document.getElementById(id);
+        if(el){ if(!(id in PH_AR)) PH_AR[id] = el.getAttribute('placeholder') || ''; el.setAttribute('placeholder', PH[id]); }
+      });
+      html.setAttribute('lang', 'en'); html.setAttribute('dir', 'ltr');
+      if(btn) btn.textContent = 'العربية';
+    } else {
+      swap(reverse());
+      Object.keys(PH_AR).forEach(function(id){
+        var el = document.getElementById(id);
+        if(el) el.setAttribute('placeholder', PH_AR[id]);
+      });
+      html.setAttribute('lang', 'ar'); html.setAttribute('dir', 'rtl');
+      if(btn) btn.textContent = 'English';
+    }
+    try{ localStorage.setItem(KEY, lang); }catch(e){}
+  }
+  var saved = 'ar';
+  try{ saved = localStorage.getItem(KEY) || 'ar'; }catch(e){}
+  if(saved === 'en') apply('en');
+  if(btn){
+    btn.addEventListener('click', function(){
+      apply(document.documentElement.getAttribute('lang') === 'en' ? 'ar' : 'en');
+    });
+  }
+})();

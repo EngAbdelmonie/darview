@@ -282,7 +282,7 @@
     });
     var reset = panel.querySelector('#demoReset');
     if (reset) reset.addEventListener('click', function () {
-      ['dv_demo_orders_v1', 'dv-demo-draft-v1', 'dv_demo_quiz_v1', 'dv_demo_lang'].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+      ['dv_demo_orders_v1', 'dv-demo-draft-v1', 'dv_demo_quiz_v1', 'dv_demo_lang', 'dv_demo_market_v1'].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
       location.reload();
     });
 

@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /darview/demo/
 
 Sitemap: https://engabdelmonie.github.io/darview/sitemap.xml

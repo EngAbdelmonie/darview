@@ -7,9 +7,9 @@
    اختيار اللغة يُحفظ على الجهاز (dv_lang) ويُستعاد عند الزيارة التالية. */
 (function(){
   var EN = {
-    'مصر':'Egypt','السعودية':'Saudi Arabia','الدرجات':'Tiers','الحاسبة':'Calculator','أعمالنا':'Work','اختبار الذوق':'Quiz','النموذج':'Order','الأسئلة':'FAQ','الوثائق القانونية':'Legal','ابدأ طلبك':'Start Your Order','واتساب':'WhatsApp',
+    'مصر':'Egypt','الخليج':'Gulf','السعودية':'Saudi Arabia','الدرجات':'Tiers','الحاسبة':'Calculator','أعمالنا':'Work','اختبار الذوق':'Quiz','النموذج':'Order','الأسئلة':'FAQ','الوثائق القانونية':'Legal','ابدأ طلبك':'Start Your Order','واتساب':'WhatsApp',
     'للمطورين':'For Developers','قصة مشروع':'Project Story',
-    'تصميم داخلي وإظهار معماري — مصر والسعودية':'Interior design & architectural visualization — Egypt & Saudi Arabia',
+    'تصميم داخلي وإظهار معماري — مصر والخليج':'Interior design & architectural visualization — Egypt & the Gulf',
     'بيتك… كما تخيّلته':'Your home… exactly as you imagined it','بالضبط':'exactly',
     'شوف وحدتك مخططًا وصورًا واقعية وفيديو جولة قبل ما تصرف عليها — بسعر معلن ثابت ومحضر فهم مكتوب قبل أي دفع، وبمراجعة فنية على طبقتين قبل ما يوصلك أي ملف.':'See your unit as a plan, realistic images and a video tour before you spend on it — at a fixed announced price, a written understanding record before any payment, and a two-layer technical review before any file reaches you.',
     'أيام عمل فقط… ويصلك مخطط التوزيع والفرش الأول':'business days only… and your first layout & furniture plan arrives',
@@ -19,7 +19,7 @@
     'أربع درجات — سعر واحد معلن لكل درجة':'Four tiers — one announced price per tier',
     'اختار درجتك… والسعر قدامك من أول ثانية':'Pick your tier… the price is in front of you from the first second',
     'لا «اتصل لمعرفة السعر» ولا مفاجآت بعد البدء — السعر يُثبَّت كتابيًا في محضر الفهم قبل أي دفع. الأسعار المعروضة لسوقك المختار فقط:':'No "call for pricing" and no surprises after starting — the price is fixed in writing in the understanding record before any payment. Prices shown are for your selected market only:',
-    'مصر — جنيه':'Egypt — EGP','السعودية — ريال':'Saudi Arabia — SAR',
+    'مصر — جنيه':'Egypt — EGP','الخليج — ريال':'Gulf — SAR',
     'الدرجة الأولى — المخطط':'Tier 1 — The Layout','الدرجة الثانية — التصميم':'Tier 2 — The Design','الدرجة الثالثة — العرض الكامل':'Tier 3 — The Full Presentation','الدرجة الرابعة — التفصيلية':'Tier 4 — The Detailed',
     'التسليم: ٣–٤ أيام عمل':'Delivery: 3–4 business days','التسليم: ٧–٩ أيام عمل':'Delivery: 7–9 business days','التسليم: ١٠–١٤ يوم عمل':'Delivery: 10–14 business days','التسليم: ١٥–١٩ يوم عمل':'Delivery: 15–19 business days',
     'مخطط توزيع وفرش مدروس لوحدتك من بياناتك، ببديلين للتوزيع عند الحاجة — تشوف أفضل استغلال لمساحتك قبل أي قرار.':'A studied layout & furniture plan for your unit from your own data, with two alternatives when needed — see the best use of your space before any decision.',

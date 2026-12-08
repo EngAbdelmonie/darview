@@ -87,7 +87,7 @@
   /* آلية تبديل السوق — خاملة تمامًا الآن لأن prices.SA فارغة؛ تُبنى الأزرار فقط عند توفر أسعار معتمدة */
   if(prices.SA && switchBox){
     switchBox.hidden = false;
-    [['EG','مصر'],['SA','السعودية']].forEach(function(pair){
+    [['EG','مصر'],['SA','الخليج']].forEach(function(pair){
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'btn ghost calc-market-btn' + (pair[0] === market ? ' active' : '');

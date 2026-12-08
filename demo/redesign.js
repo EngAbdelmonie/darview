@@ -27,7 +27,7 @@
     if(t4){
       t4.textContent = market === 'EG'
         ? 'ترقية فوق العرض الكامل (لمصر) — يُحدَّد سعرها في محضر الفهم'
-        : 'غير متاحة في السعودية حاليًا — متاحة لمصر ترقيةً فوق العرض الكامل';
+        : 'غير متاحة في الخليج حاليًا — متاحة لمصر ترقيةً فوق العرض الكامل';
     }
     Array.prototype.forEach.call(document.querySelectorAll('#tiersMarketSwitch button'), function(b){
       b.classList.toggle('on', b.getAttribute('data-market') === market);

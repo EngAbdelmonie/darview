@@ -57,3 +57,21 @@
     render();
   }
 })();
+
+/* تنقّل الجوال المدمج: زر «المزيد» يفتح/يغلق اللوحة المنسدلة */
+(function () {
+  var btn = document.getElementById('navMore');
+  var drop = document.getElementById('navDrop');
+  if (!btn || !drop) return;
+  btn.addEventListener('click', function () {
+    var open = drop.hidden;
+    drop.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  drop.addEventListener('click', function (e) {
+    if (e.target.closest('a')) { drop.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+  });
+  document.addEventListener('click', function (e) {
+    if (!drop.hidden && !e.target.closest('.site-header')) { drop.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+  });
+})();

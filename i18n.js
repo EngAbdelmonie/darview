@@ -7,7 +7,7 @@
    اختيار اللغة يُحفظ على الجهاز (dv_lang) ويُستعاد عند الزيارة التالية. */
 (function(){
   var EN = {
-    'مصر':'Egypt','الخليج':'Gulf','السعودية':'Saudi Arabia','الدرجات':'Tiers','الحاسبة':'Calculator','أعمالنا':'Work','اختبار الذوق':'Quiz','النموذج':'Order','الأسئلة':'FAQ','الوثائق القانونية':'Legal','ابدأ طلبك':'Start Your Order','واتساب':'WhatsApp',
+    'مصر':'Egypt','الخليج':'Gulf','السعودية':'Saudi Arabia','المزيد':'More','الدرجات':'Tiers','الحاسبة':'Calculator','أعمالنا':'Work','اختبار الذوق':'Quiz','النموذج':'Order','الأسئلة':'FAQ','الوثائق القانونية':'Legal','ابدأ طلبك':'Start Your Order','واتساب':'WhatsApp',
     'للمطورين':'For Developers','قصة مشروع':'Project Story',
     'تصميم داخلي وإظهار معماري — مصر والخليج':'Interior design & architectural visualization — Egypt & the Gulf',
     'بيتك… كما تخيّلته':'Your home… exactly as you imagined it','بالضبط':'exactly',

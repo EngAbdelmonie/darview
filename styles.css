@@ -318,3 +318,22 @@ body{overflow-x:clip}
   .hero-cine-bg img{animation:none;transform:none}
   .lcard,.dev-card{transition:none}
 }
+
+/* ===== قانون «التطبيق مش صفحة هبوط»: تنقّل جوال مدمج (مالك ٢٠٢٦-١٢-٠٩) ===== */
+.site-header{position:sticky}
+.nav-more{display:none;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:.3rem .7rem;font:inherit;font-size:.92rem;cursor:pointer;white-space:nowrap}
+.nav-drop{background:var(--teal-dark);border-top:1px solid rgba(255,255,255,.15);padding:.4rem .8rem .7rem;display:flex;flex-direction:column}
+.nav-drop[hidden]{display:none}
+.nav-drop a{color:#e8f2ef;text-decoration:none;padding:.55rem .4rem;border-bottom:1px solid rgba(255,255,255,.08);font-size:1rem}
+.nav-drop a:last-child{border-bottom:none}
+@media (max-width:720px){
+  .header-in{flex-wrap:nowrap;padding:.45rem .6rem;gap:.35rem}
+  .site-header .brand{font-size:1.12rem}
+  .site-header .brand-en{display:none}
+  .main-nav{overflow:visible;flex-wrap:nowrap;gap:.05rem;flex:0 1 auto}
+  .main-nav a{padding:.28rem .45rem;font-size:.9rem}
+  .main-nav a.nav-x{display:none}
+  .nav-more{display:inline-block}
+  .header-cta{padding:.45rem .65rem;font-size:.88rem}
+  .lang-toggle{padding:.35rem .5rem;font-size:.8rem}
+}

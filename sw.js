@@ -1,7 +1,7 @@
 // Service Worker — دار ڤيو | DarView (قناة الاستقبال)
 // نفس نمط تطبيقي «إنجليزي تخصصي» و«برنامج عبدالمنعم الاحترافي»: تخزين هيكل التطبيق + تحديث بزر «تحديث الآن».
 // حدود صارمة: طلبات /api/ والوثائق /legal/ لا تُخزَّن ولا تُعترض أبدًا — شبكة مباشرة دائمًا (بيانات حية وطلبات عملاء).
-var CACHE = 'darview-intake-v14';
+var CACHE = 'darview-intake-v15';
 var CORE = [
   './',
   './index.html',
@@ -10,6 +10,14 @@ var CORE = [
   './app.js',
   './form-steps.js',
   './calc.js',
+  './redesign.js',
+  './images/hero-villa.jpg',
+  './images/dev-compound.jpg',
+  './images/story-living.jpg',
+  './images/tier-plan.jpg',
+  './images/tier-full.jpg',
+  './images/tier-draw.jpg',
+  './images/youssef.jpg',
   './gallery.js',
   './quiz.js',
   './i18n.js',

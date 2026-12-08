@@ -25,7 +25,25 @@
   if(!reqSel || !priceEl || !startBtn) return;
 
   var market = 'EG';
+  try { var savedMarket = localStorage.getItem('dv_market_v1'); if(savedMarket === 'SA' || savedMarket === 'EG') market = savedMarket; } catch(e){}
   function locale(){ return market === 'SA' ? 'ar-SA' : 'ar-EG'; }
+  /* جسر السوق المشترك (إعادة التصميم): بطاقات الدرجات في redesign.js تتبع سوق الحاسبة وتقوده أيضًا */
+  function applyMarket(m, silent){
+    if(m !== 'EG' && m !== 'SA') return;
+    market = m;
+    try { localStorage.setItem('dv_market_v1', m); } catch(e){}
+    if(switchBox){
+      Array.prototype.forEach.call(switchBox.querySelectorAll('.calc-market-btn'), function(x){
+        x.classList.toggle('active', x.getAttribute('data-market') === market);
+      });
+    }
+    render();
+    if(!silent){
+      try { document.dispatchEvent(new CustomEvent('dv-market', {detail: market})); } catch(e){}
+    }
+  }
+  window.DV_getMarket = function(){ return market; };
+  window.DV_setMarket = function(m){ applyMarket(m, true); };
   function fmtPrice(n){ return new Intl.NumberFormat(locale()).format(n); }
   function areaVal(){
     var v = parseInt(numEl && numEl.value, 10);
@@ -75,13 +93,7 @@
       b.className = 'btn ghost calc-market-btn' + (pair[0] === market ? ' active' : '');
       b.textContent = pair[1];
       b.setAttribute('data-market', pair[0]);
-      b.addEventListener('click', function(){
-        market = pair[0];
-        Array.prototype.forEach.call(switchBox.querySelectorAll('.calc-market-btn'), function(x){
-          x.classList.toggle('active', x.getAttribute('data-market') === market);
-        });
-        render();
-      });
+      b.addEventListener('click', function(){ applyMarket(pair[0], false); });
       switchBox.appendChild(b);
     });
   }

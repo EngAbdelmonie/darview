@@ -1,0 +1,59 @@
+'use strict';
+/* دار ڤيو — طبقة إعادة التصميم (٢٠٢٦-١٢-٠٨): أسعار بطاقات الدرجات من مصدر الأسعار الواحد DV_DATA،
+   متزامنة مع سوق الحاسبة عبر جسر calc.js (window.DV_setMarket / حدث dv-market).
+   قاعدة العرض: تُعرض أسعار السوق المختار فقط في كل لحظة — لا تظهر أسعار السوقين معًا أبدًا. */
+(function(){
+  var prices = window.DV_DATA && window.DV_DATA.prices;
+  if(!prices || !prices.EG) return;
+  var TIER_REQ = { '1':'مخطط هندسي (توزيع وفرش)', '2':'تصميم شقة/فيلا', '3':'تشطيبات' };
+  var market = 'EG';
+  try { var saved = localStorage.getItem('dv_market_v1'); if(saved === 'SA' || saved === 'EG') market = saved; } catch(e){}
+
+  function fmt(n, m){
+    return new Intl.NumberFormat(m === 'SA' ? 'ar-SA' : 'ar-EG').format(n);
+  }
+  function render(){
+    var data = prices[market];
+    if(!data) return;
+    Object.keys(TIER_REQ).forEach(function(k){
+      var t = data.tiers[TIER_REQ[k]];
+      var amt = document.querySelector('[data-tier-amt="' + k + '"]');
+      if(amt && t) amt.textContent = fmt(t.price, market);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-tier-cur]'), function(c){
+      c.textContent = data.currency + (market === 'SA' ? ' — شامل الضريبة' : '');
+    });
+    var t4 = document.querySelector('[data-tier4-line]');
+    if(t4){
+      t4.textContent = market === 'EG'
+        ? 'ترقية فوق العرض الكامل (لمصر) — يُحدَّد سعرها في محضر الفهم'
+        : 'غير متاحة في السعودية حاليًا — متاحة لمصر ترقيةً فوق العرض الكامل';
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('#tiersMarketSwitch button'), function(b){
+      b.classList.toggle('on', b.getAttribute('data-market') === market);
+    });
+  }
+  function setMarket(m, fromCalc){
+    if(m !== 'EG' && m !== 'SA') return;
+    market = m;
+    try { localStorage.setItem('dv_market_v1', m); } catch(e){}
+    render();
+    if(!fromCalc && typeof window.DV_setMarket === 'function') window.DV_setMarket(m);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#tiersMarketSwitch button'), function(b){
+    b.addEventListener('click', function(){ setMarket(b.getAttribute('data-market'), false); });
+  });
+  document.addEventListener('dv-market', function(ev){
+    if(ev && ev.detail && ev.detail !== market) setMarket(ev.detail, true);
+  });
+  /* مزامنة أولية: إن كانت الحاسبة قد فعّلت سوقًا محفوظًا، نتبعه؛ وإلا نفرض سوقنا المحفوظ عليها */
+  if(typeof window.DV_getMarket === 'function'){
+    var cm = window.DV_getMarket();
+    if(cm && cm !== market){ market = cm; }
+    else if(cm !== market){ /* لا شيء */ }
+    render();
+    if(window.DV_getMarket() !== market && typeof window.DV_setMarket === 'function') window.DV_setMarket(market);
+  } else {
+    render();
+  }
+})();

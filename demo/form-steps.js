@@ -9,7 +9,9 @@
       fill = document.getElementById('progressFill'),
       prevBtn = document.getElementById('prevStepBtn'),
       nextBtn = document.getElementById('nextStepBtn');
+  var T = function(ar,en){ return window.DV_T ? window.DV_T(ar,en) : ar; };
   var NAMES = ['نوع الطلب والوحدة','المدخلات والملفات','الذوق والميزانية والغرض','الموعد والتواصل','مراجعة وتأكيد'];
+  var NAMES_EN = ['Request type & unit','Inputs & files','Style, budget & purpose','Date & contact','Review & confirm'];
   var AR = ['١','٢','٣','٤','٥'];
   var current = 1;
   var restored = window.__dvRestoredStep || 1;
@@ -19,16 +21,16 @@
   function stepMissing(step, d){
     var m = [];
     if(step === 1){
-      if(!d.reqType) m.push({label:'نوع الطلب', id:null});
-      if(d.reqType === 'ديكور فراغ واحد' && !d.singleSpace) m.push({label:'تحديد الفراغ المطلوب تصميمه', id:'singleSpace'});
-      if(!d.unitType) m.push({label:'نوع الوحدة', id:'unitType'});
-      if(!d.area) m.push({label:'المساحة التقريبية', id:'area'});
-      if(!d.city) m.push({label:'المدينة', id:'city'});
+      if(!d.reqType) m.push({label:'نوع الطلب', labelEn:'Request type', id:null});
+      if(d.reqType === 'ديكور فراغ واحد' && !d.singleSpace) m.push({label:'تحديد الفراغ المطلوب تصميمه', labelEn:'Name the space to design', id:'singleSpace'});
+      if(!d.unitType) m.push({label:'نوع الوحدة', labelEn:'Unit type', id:'unitType'});
+      if(!d.area) m.push({label:'المساحة التقريبية', labelEn:'Approximate area', id:'area'});
+      if(!d.city) m.push({label:'المدينة', labelEn:'City', id:'city'});
     }
     if(step === 4){
-      if(!d.clientName) m.push({label:'الاسم', id:'clientName'});
-      if(!d.contactMethod) m.push({label:'وسيلة التواصل المفضلة', id:'contactMethod'});
-      if(!d.contactValue) m.push({label:'بيان التواصل (رقم/بريد)', id:'contactValue'});
+      if(!d.clientName) m.push({label:'الاسم', labelEn:'Name', id:'clientName'});
+      if(!d.contactMethod) m.push({label:'وسيلة التواصل المفضلة', labelEn:'Preferred contact method', id:'contactMethod'});
+      if(!d.contactValue) m.push({label:'بيان التواصل (رقم/بريد)', labelEn:'Contact detail (number/email)', id:'contactValue'});
     }
     return m;
   }
@@ -49,7 +51,8 @@
     });
     var err = stepEl.querySelector('.step-error');
     if(err){
-      err.textContent = 'لسه ناقص: ' + miss.map(function(x){ return x.label; }).join('، ') + ' — كمّلهم عشان نكمل للخطوة اللي بعدها.';
+      err.textContent = T('لسه ناقص: ' + miss.map(function(x){ return x.label; }).join('، ') + ' — كمّلهم عشان نكمل للخطوة اللي بعدها.',
+        'Still missing: ' + miss.map(function(x){ return x.labelEn || x.label; }).join(', ') + ' — complete them to continue to the next step.');
       err.hidden = false;
     }
     var first = stepEl.querySelector('.missing-field');
@@ -73,8 +76,8 @@
     current = step;
     window.__dvStep = step;
     steps.forEach(function(el, i){ el.hidden = (i !== step - 1); });
-    if(label) label.textContent = 'خطوة ' + AR[step - 1] + ' من ٥';
-    if(nameEl) nameEl.textContent = NAMES[step - 1];
+    if(label) label.textContent = T('خطوة ' + AR[step - 1] + ' من ٥', 'Step ' + step + ' of 5');
+    if(nameEl) nameEl.textContent = T(NAMES[step - 1], NAMES_EN[step - 1]);
     if(fill) fill.style.width = (step / 5 * 100) + '%';
     if(prevBtn) prevBtn.disabled = (step === 1);
     if(nextBtn) nextBtn.hidden = (step === 5);
@@ -101,10 +104,19 @@
     stepEl.addEventListener('change', wipe);
   });
   show(current, false);
+  document.addEventListener('dv-lang', function(){
+    show(current, false);
+    if(typeof CONFIG !== 'undefined' && CONFIG.WHATSAPP){
+      var l = 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent(T('عندي وحدة وعايز أعرف خطوات التصميم','I have a unit and want to know the design steps'));
+      var fl2 = document.getElementById('waFloat'), wb2 = document.getElementById('waBarBtn');
+      if(fl2) fl2.href = l; if(wb2) wb2.href = l;
+    }
+  });
 
   /* زر واتساب العائم + شريط إجراء الهاتف — لا يظهران إطلاقًا قبل ضبط رقم الاستقبال في CONFIG (app.js) */
   if(typeof CONFIG !== 'undefined' && CONFIG.WHATSAPP){
-    var link = 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent('عندي وحدة وعايز أعرف خطوات التصميم');
+    var waLink = function(){ return 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent(T('عندي وحدة وعايز أعرف خطوات التصميم','I have a unit and want to know the design steps')); };
+    var link = waLink();
     var fl = document.getElementById('waFloat'),
         bar = document.getElementById('mobileBar'),
         wb = document.getElementById('waBarBtn');

@@ -1,8 +1,7 @@
 'use strict';
 /* دار ڤيو — مبدّل اللغة داخل الصفحة (المرحلة ٥): عربي ⇄ إنجليزي.
    الآلية: استبدال نصوص العقد النصية الثابتة في الصفحة بقاموس حرفي (عربي → إنجليزي) دون لمس
-   بنية الصفحة أو الحقول أو القيم. النصوص المولّدة برمجيًا أثناء الاستخدام (ناتج الحاسبة
-   الديناميكي، أسئلة اختبار الذوق، نص الطلب ومحضر الفهم) تبقى بالعربية — وهي النسخة الملزمة —
+   بنية الصفحة أو الحقول أو القيم. النصوص المولّدة برمجيًا تُترجم عبر DV_T/DV_TR بحسب اللغة الحالية، وتُعاد صياغتها عند تبديل اللغة بحدث dv-lang — قانون المالك ٢٠٢٦-١٢-١٠: الإنجليزية كاملة بلا أي كلمة عربية —
    والوثائق القانونية عربية أصلًا ولها ملخص إنجليزي موسوم «غير ملزم» داخل كل وثيقة.
    اختيار اللغة يُحفظ على الجهاز (dv_lang) ويُستعاد عند الزيارة التالية. */
 (function(){
@@ -124,14 +123,96 @@
     'أقر بأنني قرأت اتفاق الخدمة وسياسة الاسترداد المرحلية وسياسة حماية بيانات العملاء وأوافق عليها.':'I acknowledge that I have read and agree to the Service Agreement, the Staged Refund Policy and the Client Data Protection Policy.',
     'أكّد استلام الطلب':'Confirm order receipt',
     'تواصل الأعمال: عبر نموذج البيانات في هذه الصفحة':'Business contact: via the details form on this page',
-    'دار ڤيو — خدمة تصميم داخلي وإظهار معماري رقمي. تُستقبل الطلبات عبر نموذج البيانات في هذه الصفحة، ولا يتم أي دفع إلا بمحضر فهم مكتوب متفق عليه.':'DarView \u2014 a digital interior-design and architectural-visualization service. Orders are received via the details form on this page, and no payment is made except under an agreed written understanding record.'
+    'دار ڤيو — خدمة تصميم داخلي وإظهار معماري رقمي. تُستقبل الطلبات عبر نموذج البيانات في هذه الصفحة، ولا يتم أي دفع إلا بمحضر فهم مكتوب متفق عليه.':'DarView \u2014 a digital interior-design and architectural-visualization service. Orders are received via the details form on this page, and no payment is made except under an agreed written understanding record.',
+    /* إكمال ٢٠٢٦-١٢-١٠ — قانون المالك: الإنجليزية كاملة بلا أي كلمة عربية */
+    'دار ڤيو |':'','المزيد ▾':'More ▾','١':'1','٢':'2','٣':'3',
+    'خدمة التصميم المعماري والتصميم الداخلي — شوف وحدتك قبل ما تصرف عليها':'Architectural & Interior Design Service — See Your Unit Before You Spend on It',
+    'يبدأ من':'Starting at','جنيه':'EGP','ريال':'SAR','سعر دخول معلن ثابت بعملة سوقك':'Fixed announced entry price in your market\u2019s currency',
+    '٣–٤ أيام عمل':'3–4 business days','ويصلك مخطط التوزيع والفرش الأول':'to receive your first layout & furniture plan',
+    'دفع مرحلي ٥٠/٣٠/٢٠':'Staged payment 50/30/20','بمحضر فهم مكتوب قبل أي دفع':'under a written understanding record before any payment',
+    'من أول خطوة لآخر ملف':'from the first step to the last file',
+    'دقائق — ومكالمة توضيح قبل أي التزام':'Minutes — and a clarification call before any commitment',
+    'المخطط الأول في ٣–٤ أيام عمل':'First layout in 3–4 business days',
+    'حسب درجتك: حتى ١٠–١٤ يوم عمل للعرض الكامل':'By your tier: up to 10–14 business days for the Full Presentation',
+    'نفس لغة العرض التي تبيع بها كبرى شركات التطوير مشروعاتها — تصوّر فيلات ومخططات كمبوند وجولات فيديو، بفريق تصميم وإظهار لا بمكتب هندسي.':'The same presentation language major developers use to sell their projects — villa visualization, compound masterplans and video tours, by a design & visualization team, not an engineering office.',
+    'النموذج: فيلا النرجس — القاهرة الجديدة':'Model: Villa Al-Narjes — New Cairo',
+    'المشروع: كومباوند مصغّر — ٨ فيلات':'Project: a mini compound — 8 villas',
+    'التسليم: رندر واقعي + جولة فيديو':'Delivery: realistic render + video tour',
+    'رندرات واقعية خارجية وداخلية لنماذج وحداتك — واجهات وريسبشن وغرف — بإضاءة سينمائية تبيع أسلوب الحياة لا الجدران.':'Realistic exterior and interior renders of your unit models — facades, reception areas and rooms — with cinematic lighting that sells a lifestyle, not walls.',
+    'المخطط العام كمشهد حي: مناطق مسماة ومسارات ومساحات خضراء بنسبها الحقيقية — قصة بيع كاملة لإطلاق مشروعك.':'The masterplan as a living scene: named zones, paths and green areas in their true proportions — a complete sales story for your project launch.',
+    'فيلم قصير يطير فوق الكمبوند ويدخل الفيلا النموذجية — جاهز لمعارضك وحملاتك وصفحات مشروعك.':'A short film that flies over the compound and enters the model villa — ready for your exhibitions, campaigns and project pages.',
+    'رحلة الأصل الواحد:':'One asset, one journey:','مخطط 2D':'2D plan','رندر واقعي':'Realistic render','جولة فيديو':'Video tour','حملة إطلاق':'Launch campaign',
+    'اطلب بروشور الخدمة':'Request the service brochure','يصلك عبر واتساب — بلا أي التزام':'Sent via WhatsApp — no commitment at all',
+    'شاهد الجولة الكاملة':'Watch the full tour','نموذج الكومباوند المصغّر بدقة كاملة':'The mini-compound model in full detail',
+    'اطلب حزمة نماذج المخططات':'Request the plan-samples pack','نماذج بجودة الطباعة من مشاريعنا التوضيحية':'Print-quality samples from our illustrative projects',
+    'أطوّر مشروعًا وأحتاج تصوّرًا بصريًا يبيعه قبل البناء؟':'Developing a project and need visualization that sells it before construction?',
+    'ابدأ محادثة واتساب':'Start a WhatsApp chat',
+    'ملاحظة نطاق: هذه الخدمة تصوّر وتسويق بصري — ليست رسومات هندسية مرخّصة ولا بديلًا عن المكتب الهندسي للمطوّر.':'Scope note: this service is visualization and visual marketing — not licensed engineering drawings and no substitute for the developer\u2019s engineering office.',
+    'يقدّمها':'Presented by','المهندس يوسف حمدي':'Eng. Youssef Hamdi',
+    '— مهندس التصميم الداخلي بدار ڤيو: كل مشروع نسلّمه نحكيه منطقةً منطقة، بخاماته المسماة وأسباب اختيارها — كما ستراه لو كان بيتك.':'— DarView\u2019s interior design engineer: every project we deliver, we narrate zone by zone, with its named materials and why they were chosen — exactly as you would see it if it were your home.',
+    'تحدي المشروع:':'The project challenge:',
+    'فيلا ٣٥٠ م² يجب أن تجمع مجلسًا رسميًا للضيوف ومعيشة عائلية يومية وسفرة قريبة من المطبخ — دون أن تبتلع وظيفةٌ الأخرى، وبواجهات زجاجية واسعة تفرض حلول إضاءة وستائر مدروسة من أول يوم.':'A 350 m² villa that must combine a formal guest majlis, everyday family living and a dining area near the kitchen — without any function swallowing another, and with wide glass facades that demand studied lighting and curtain solutions from day one.',
+    'المعيشة الرئيسية — ارتفاع مزدوج وإطلالة كاملة على الحديقة':'Main living area — double height with a full garden view',
+    '١ · المعيشة والريسبشن':'1 · Living & reception',
+    'رخام بعروق متصلة يوحّد الفراغ بصريًا، وحائط تلفاز بتجليد خشبي وأدراج مخفية، وكنب زيتوني يربط الداخل بلون الحديقة.':'Book-matched marble veins unify the space visually, a TV wall with wood cladding and hidden drawers, and an olive sofa tying the interior to the garden\u2019s color.',
+    'رخام بعروق متصلة':'Book-matched marble','تجليد HPL خشبي':'Wood HPL cladding','كنب زيتوني مقاوم':'Durable olive sofa',
+    '٢ · السفرة والأسقف والستائر':'2 · Dining, ceilings & curtains',
+    'سفرة قريبة من المطبخ بحركة خدمة سهلة، وسقف جبسوم بورد بإضاءة مخفية ونجف نحاسي، وستائر ثلاث طبقات على الواجهات الزجاجية.':'Dining near the kitchen with easy service flow, a gypsum-board ceiling with concealed lighting and brass chandeliers, and three-layer curtains on the glass facades.',
+    'جبسوم بورد + إضاءة مخفية':'Gypsum board + concealed lighting','ستائر: بلاك أوت / خفيفة / ثقيلة':'Curtains: blackout / sheer / heavy','نجف نحاسي':'Brass chandeliers',
+    '٣ · غرفة النوم الرئيسية':'3 · Master bedroom',
+    'شرائح خشب طبيعي بعرض حائط السرير لإيقاع هادئ، وكومودينو رخام أبيض بعروق ذهبية يربط الغرفة بخامات الريسبشن دون تكرار.':'Natural wood slats across the bed wall for a calm rhythm, and white marble nightstands with gold veins linking the room to the reception materials without repetition.',
+    'شرائح خشب طبيعي':'Natural wood slats','رخام بعروق ذهبية':'Gold-veined marble','إضاءة ليد مخفية':'Concealed LED lighting',
+    'هذه القصة':'This story is an',
+    'من إنتاج دار ڤيو لعرض صيغة التوثيق وقدرات الإظهار — قصص مشروعات العملاء الحقيقية تُنشر بموافقتهم الكتابية فقط، وبنفس هذا القالب: منطقة منطقة، وخامة خامة.':'produced by DarView to show the documentation format and visualization capability — real client project stories are published only with their written consent, in this same template: zone by zone, material by material.',
+    'شقق':'Apartments',
+    'أحد مشاريع إدارلي Idarly، يملكها ويديرها المهندس عبدالمنعم درويش.':'A project of Idarly, owned and run by Eng. Abdelmoniem Darwish.',
+    'دار ڤيو — الصفحة الرئيسية':'DarView — home page','التنقل الرئيسي':'Main navigation',
+    'فيلا فاخرة عند الغسق — من تصميم وإظهار دار ڤيو':'A luxury villa at dusk — designed & visualized by DarView',
+    'غرفة معيشة قبل التشطيب: جدران على الطوب وأرضية خرسانية':'Living room before finishing: bare-brick walls and a concrete floor',
+    'الغرفة نفسها بعد التصميم: أسلوب مودرن دافئ بإضاءة مخفية وحائط تلفاز خشبي':'The same room after design: warm modern style with concealed lighting and a wood TV wall',
+    'حرّك المقبض لمقارنة قبل وبعد':'Move the handle to compare before and after',
+    'اختيار السوق':'Market selection',
+    'مخطط توزيع وفرش لفيلا — نموذج توضيحي':'Villa layout & furniture plan — illustrative demo',
+    'تصميم ثلاثي الأبعاد لغرفة معيشة — نموذج توضيحي':'3D living-room design — illustrative demo',
+    'غرفة نوم رئيسية بتصميم كامل — نموذج توضيحي':'Master bedroom with a complete design — illustrative demo',
+    'لوحة رسم تنفيذي داخلي بالأبعاد — نموذج توضيحي':'Dimensioned interior execution drawing sheet — illustrative demo',
+    'غرفة معيشة مودرن دافئة':'Warm modern living room','غرفة نوم نيوكلاسيك فخمة':'Luxurious neoclassic bedroom',
+    'منظر جوي لكومباوند فيلات مصغّر — نموذج توضيحي من إنتاج دار ڤيو':'Aerial view of a mini villa compound — illustrative demo produced by DarView',
+    'المهندس يوسف حمدي — مهندس التصميم الداخلي بدار ڤيو':'Eng. Youssef Hamdi — DarView interior design engineer',
+    'معيشة فيلا النرجس الرئيسية — نموذج توضيحي':'Villa Al-Narjes main living area — illustrative demo',
+    'تصفية الأساليب':'Style filter',
+    'غرفة معيشة بأسلوب مودرن دافئ: كنبة بيج وحائط تلفاز خشبي وإضاءة مخفية':'Warm modern living room: beige sofa, wood TV wall and concealed lighting',
+    'مطبخ وركن طعام بأسلوب مودرن بسيط: خزائن أخضر مريمي وبلوط فاتح وجزيرة بيضاء':'Simple modern kitchen & dining corner: sage-green cabinets, light oak and a white island',
+    'غرفة نوم رئيسية بأسلوب نيوكلاسيك: بيج وذهبي وإضاءة دافئة مخفية':'Neoclassic master bedroom: beige and gold with warm concealed lighting',
+    'مقهى تجاري: كاونتر خشبي دافئ ولمسات نحاسية وإضاءة معلّقة':'Commercial café: warm wood counter, brass touches and pendant lighting',
+    'بانوراما غرفة معيشة بأسلوب مودرن دافئ':'Warm modern living-room panorama',
+    'عرض مكبّر للصورة':'Enlarged image view','إغلاق':'Close','كلمنا واتساب':'Message us on WhatsApp',
+    'مثال: غرفة المعيشة':'e.g. Living room','اكتب أي مقاسات أساسية عندك أو وصفًا للوحدة':'Write any basic measurements you have, or a description of the unit','مثال: مصر':'e.g. Egypt',
+    /* قيم داخلية تظهر في النصوص المولّدة (طلب/محضر/إيصال) */
+    'مخطط المطوّر':'Developer\u2019s plan','قيد الاستكمال':'Awaiting completion','بيانات أساسية مكتملة':'Basic details complete','مراجعة قبل الإرسال':'Review before sending',
+    'الدرجة الثانية — التصميم (درجة مقترحة)':'Tier 2 — The Design (suggested tier)',
+    'سعر الفراغ الواحد يُحسم بمنطقه في محضر الفهم الفعلي قبل أي دفع.':'The single-space price is settled on its own logic in the actual understanding record before any payment.',
+    '٧–٩ أيام عمل':'7–9 business days','١٠–١٤ يوم عمل':'10–14 business days','١٥–١٩ يوم عمل':'15–19 business days'
   };
-  var PH = { singleSpace:'e.g. Living room', measurements:'Write any basic measurements you have, or a description of the unit', country:'e.g. Egypt' };
-  var PH_AR = {};
   var KEY = 'dv_demo_lang';
-  var btn = document.getElementById('langToggle');
+  var lang = 'ar';
+  try{ lang = localStorage.getItem(KEY) === 'en' ? 'en' : 'ar'; }catch(e){}
+  /* واجهة الترجمة لبقية الوحدات: النصوص المولّدة برمجيًا تُترجم عبرها بحسب اللغة الحالية */
+  window.DV_LANG = function(){ return lang; };
+  window.DV_T = function(ar, en){ return (lang === 'en' && en != null) ? en : ar; };
+  window.DV_TR = function(ar){
+    if(lang !== 'en' || ar == null) return ar;
+    var key = String(ar).trim();
+    return Object.prototype.hasOwnProperty.call(EN, key) ? EN[key] : ar;
+  };
+  window.DV_LOCALE = function(){ return lang === 'en' ? 'en-US' : null; };
 
-  function swap(dict){
+  var origText = new WeakMap(), origAttr = new WeakMap(), origTitle = null;
+  var ATTRS = ['alt','aria-label','placeholder','title'];
+  function swapToEn(){
+    if(document.title && origTitle === null) origTitle = document.title;
+    if(origTitle && EN[origTitle.trim()]) document.title = EN[origTitle.trim()];
+    if(!document.body) return;
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
       acceptNode: function(node){
         if(!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
@@ -144,43 +225,60 @@
     while((n = walker.nextNode())) nodes.push(n);
     nodes.forEach(function(node){
       var raw = node.nodeValue, key = raw.trim();
-      if(Object.prototype.hasOwnProperty.call(dict, key)){
-        node.nodeValue = raw.replace(key, dict[key]);
+      if(Object.prototype.hasOwnProperty.call(EN, key)){
+        if(!origText.has(node)) origText.set(node, raw);
+        node.nodeValue = raw.replace(key, EN[key]);
       }
     });
-  }
-  function reverse(){
-    var r = {};
-    Object.keys(EN).forEach(function(k){ r[EN[k]] = k; });
-    return r;
-  }
-  function apply(lang){
-    var html = document.documentElement;
-    if(lang === 'en'){
-      swap(EN);
-      Object.keys(PH).forEach(function(id){
-        var el = document.getElementById(id);
-        if(el){ if(!(id in PH_AR)) PH_AR[id] = el.getAttribute('placeholder') || ''; el.setAttribute('placeholder', PH[id]); }
+    Array.prototype.forEach.call(document.querySelectorAll('*'), function(el){
+      ATTRS.forEach(function(a){
+        var v = el.getAttribute && el.getAttribute(a);
+        if(v && Object.prototype.hasOwnProperty.call(EN, v.trim())){
+          var store = origAttr.get(el) || {};
+          if(!(a in store)){ store[a] = v; origAttr.set(el, store); }
+          el.setAttribute(a, EN[v.trim()]);
+        }
       });
-      html.setAttribute('lang', 'en'); html.setAttribute('dir', 'ltr');
-      if(btn) btn.textContent = 'العربية';
-    } else {
-      swap(reverse());
-      Object.keys(PH_AR).forEach(function(id){
-        var el = document.getElementById(id);
-        if(el) el.setAttribute('placeholder', PH_AR[id]);
-      });
-      html.setAttribute('lang', 'ar'); html.setAttribute('dir', 'rtl');
-      if(btn) btn.textContent = 'English';
-    }
-    try{ localStorage.setItem(KEY, lang); }catch(e){}
-  }
-  var saved = 'ar';
-  try{ saved = localStorage.getItem(KEY) || 'ar'; }catch(e){}
-  if(saved === 'en') apply('en');
-  if(btn){
-    btn.addEventListener('click', function(){
-      apply(document.documentElement.getAttribute('lang') === 'en' ? 'ar' : 'en');
     });
   }
+  function restoreAr(){
+    if(origTitle !== null) document.title = origTitle;
+    if(!document.body) return;
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    var nodes = [], n;
+    while((n = walker.nextNode())) nodes.push(n);
+    nodes.forEach(function(node){
+      if(origText.has(node)) node.nodeValue = origText.get(node);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('*'), function(el){
+      var store = origAttr.get(el);
+      if(store) Object.keys(store).forEach(function(a){ el.setAttribute(a, store[a]); });
+    });
+  }
+  function apply(next){
+    lang = next;
+    var html = document.documentElement;
+    if(lang === 'en'){
+      swapToEn();
+      html.setAttribute('lang', 'en'); html.setAttribute('dir', 'ltr');
+    } else {
+      restoreAr();
+      html.setAttribute('lang', 'ar'); html.setAttribute('dir', 'rtl');
+    }
+    var btn = document.getElementById('langToggle');
+    if(btn) btn.textContent = lang === 'en' ? 'Arabic' : 'English';
+    try{ localStorage.setItem(KEY, lang); }catch(e){}
+    try{ document.dispatchEvent(new CustomEvent('dv-lang', {detail: lang})); }catch(e){}
+  }
+  window.DV_APPLY_LANG = apply;
+  function init(){
+    var btn = document.getElementById('langToggle');
+    if(btn && !btn.__dvBound){
+      btn.__dvBound = true;
+      btn.addEventListener('click', function(){ apply(lang === 'en' ? 'ar' : 'en'); });
+    }
+    apply(lang);
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();

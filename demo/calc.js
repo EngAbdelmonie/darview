@@ -24,9 +24,11 @@
       switchBox = document.getElementById('calcMarketSwitch');
   if(!reqSel || !priceEl || !startBtn) return;
 
+  var T = function(ar,en){ return window.DV_T ? window.DV_T(ar,en) : ar; };
   var market = 'EG';
   try { var savedMarket = localStorage.getItem('dv_demo_market_v1'); if(savedMarket === 'SA' || savedMarket === 'EG') market = savedMarket; } catch(e){}
-  function locale(){ return market === 'SA' ? 'ar-SA' : 'ar-EG'; }
+  function locale(){ return (window.DV_LANG && window.DV_LANG() === 'en') ? 'en-US' : (market === 'SA' ? 'ar-SA' : 'ar-EG'); }
+  function cur(){ return T(prices[market].currency, prices[market].currencyEn); }
   /* جسر السوق المشترك (إعادة التصميم): بطاقات الدرجات في redesign.js تتبع سوق الحاسبة وتقوده أيضًا */
   function applyMarket(m, silent){
     if(m !== 'EG' && m !== 'SA') return;
@@ -54,31 +56,37 @@
     var tiers = prices[market].tiers;
     var t = tiers[reqSel.value] || tiers['تصميم شقة/فيلا'];
     if(!t) return;
-    tierEl.textContent = t.tier;
+    tierEl.textContent = T(t.tier, t.tierEn);
     /* سقف المساحة (السعودية): السعر ثابت حتى السقف، وما زاد يُحسب بسعر المتر — مصر بلا سقف إطلاقًا */
     var total = t.price, area = areaVal(), over = 0;
     if(t.cap && area > t.cap){ over = area - t.cap; total = t.price + over * t.perM; }
-    priceEl.textContent = fmtPrice(total) + ' ' + prices[market].currency + (market === 'SA' ? ' — شامل الضريبة' : '');
-    etaEl.textContent = t.eta;
-    if(t.note){ noteEl.textContent = 'تنبيه: ' + t.note; noteEl.hidden = false; }
+    priceEl.textContent = fmtPrice(total) + ' ' + cur() + (market === 'SA' ? T(' — شامل الضريبة',' — incl. tax') : '');
+    etaEl.textContent = T(t.eta, t.etaEn);
+    if(t.note){ noteEl.textContent = T('تنبيه: ','Note: ') + T(t.note, t.noteEn); noteEl.hidden = false; }
     else { noteEl.textContent = ''; noteEl.hidden = true; }
     if(capEl){
       if(t.cap){
         capEl.hidden = false;
         capEl.textContent = over > 0
-          ? 'حساب المساحة: السعر الثابت ' + fmtPrice(t.price) + ' ' + prices[market].currency + ' حتى ' + fmtPrice(t.cap) + ' م²، ومساحتك ' + fmtPrice(area) + ' م² — الزيادة ' + fmtPrice(over) + ' م² × ' + fmtPrice(t.perM) + ' ' + prices[market].currency + '/م² = ' + fmtPrice(over * t.perM) + ' ' + prices[market].currency + ' مضافة.'
-          : 'السعر الثابت لهذه الدرجة يسري لمساحة حتى ' + fmtPrice(t.cap) + ' م² — وما زاد عنها يُحسب بـ ' + fmtPrice(t.perM) + ' ' + prices[market].currency + ' للمتر.';
+          ? T('حساب المساحة: السعر الثابت ' + fmtPrice(t.price) + ' ' + cur() + ' حتى ' + fmtPrice(t.cap) + ' م²، ومساحتك ' + fmtPrice(area) + ' م² — الزيادة ' + fmtPrice(over) + ' م² × ' + fmtPrice(t.perM) + ' ' + cur() + '/م² = ' + fmtPrice(over * t.perM) + ' ' + cur() + ' مضافة.',
+              'Area calculation: the flat price is ' + fmtPrice(t.price) + ' ' + cur() + ' up to ' + fmtPrice(t.cap) + ' m², and your area is ' + fmtPrice(area) + ' m² — the extra ' + fmtPrice(over) + ' m² × ' + fmtPrice(t.perM) + ' ' + cur() + '/m² = ' + fmtPrice(over * t.perM) + ' ' + cur() + ' added.')
+          : T('السعر الثابت لهذه الدرجة يسري لمساحة حتى ' + fmtPrice(t.cap) + ' م² — وما زاد عنها يُحسب بـ ' + fmtPrice(t.perM) + ' ' + cur() + ' للمتر.',
+              'This tier\u2019s flat price covers an area up to ' + fmtPrice(t.cap) + ' m² — anything above is charged at ' + fmtPrice(t.perM) + ' ' + cur() + ' per m².');
       } else { capEl.textContent = ''; capEl.hidden = true; }
     }
     if(fixedEl){
       fixedEl.textContent = market === 'SA'
-        ? 'السعر شامل الضريبة، والدفع على ٣ مراحل مرتبطة بالاعتماد: ٥٠٪ عند البدء، و٣٠٪ عند اعتماد التصميم، و٢٠٪ عند تسليم الملفات — والسعر النهائي يُثبَّت في محضر فهم مكتوب بالريال قبل أي دفع.'
-        : 'سعر ثابت لوحدتك بهذه الدرجة مهما كانت المساحة ضمن النطاق المعتاد — والسعر النهائي يُثبَّت في محضر الفهم قبل أي دفع.';
+        ? T('السعر شامل الضريبة، والدفع على ٣ مراحل مرتبطة بالاعتماد: ٥٠٪ عند البدء، و٣٠٪ عند اعتماد التصميم، و٢٠٪ عند تسليم الملفات — والسعر النهائي يُثبَّت في محضر فهم مكتوب بالريال قبل أي دفع.',
+            'Price includes tax, paid in 3 approval-linked stages: 50% at start, 30% on design approval, and 20% on file delivery — the final price is fixed in a written understanding record in SAR before any payment.')
+        : T('سعر ثابت لوحدتك بهذه الدرجة مهما كانت المساحة ضمن النطاق المعتاد — والسعر النهائي يُثبَّت في محضر الفهم قبل أي دفع.',
+            'A flat price for your unit at this tier, whatever its area within the usual range — the final price is fixed in the understanding record before any payment.');
     }
     if(areaNoteEl){
       areaNoteEl.textContent = market === 'SA'
-        ? 'المساحة لا تغيّر السعر حتى سقف الدرجة الموضح في النتيجة — وما زاد عن السقف يُحسب بسعر المتر المعلن.'
-        : 'المساحة لتجهيز بيانات طلبك بس — سعر الدرجة عندنا ثابت للوحدة ولا يتغير بالمساحة.';
+        ? T('المساحة لا تغيّر السعر حتى سقف الدرجة الموضح في النتيجة — وما زاد عن السقف يُحسب بسعر المتر المعلن.',
+            'Area does not change the price up to the tier cap shown in the result — anything above the cap is charged at the announced per-m² rate.')
+        : T('المساحة لتجهيز بيانات طلبك بس — سعر الدرجة عندنا ثابت للوحدة ولا يتغير بالمساحة.',
+            'Area is only for preparing your order details — our tier price is flat per unit and never changes with area.');
     }
     /* تنبيه الدرجة الرابعة يظهر فقط حين تنطبق: فوق الدرجة الثالثة (العرض الكامل) وفي سوق مصر */
     tier4El.hidden = !(market === 'EG' && t.tier.indexOf('الدرجة الثالثة') === 0);
@@ -87,11 +95,11 @@
   /* آلية تبديل السوق — خاملة تمامًا الآن لأن prices.SA فارغة؛ تُبنى الأزرار فقط عند توفر أسعار معتمدة */
   if(prices.SA && switchBox){
     switchBox.hidden = false;
-    [['EG','مصر'],['SA','الخليج']].forEach(function(pair){
+    [['EG','مصر','Egypt'],['SA','الخليج','Gulf']].forEach(function(pair){
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'btn ghost calc-market-btn' + (pair[0] === market ? ' active' : '');
-      b.textContent = pair[1];
+      b.textContent = T(pair[1], pair[2]); b.setAttribute('data-label-ar', pair[1]); b.setAttribute('data-label-en', pair[2]);
       b.setAttribute('data-market', pair[0]);
       b.addEventListener('click', function(){ applyMarket(pair[0], false); });
       switchBox.appendChild(b);
@@ -142,5 +150,9 @@
     if(intake) intake.scrollIntoView({behavior:'smooth', block:'start'});
   });
 
+  document.addEventListener('dv-lang', function(){
+    if(switchBox) Array.prototype.forEach.call(switchBox.querySelectorAll('.calc-market-btn'), function(b){ b.textContent = T(b.getAttribute('data-label-ar'), b.getAttribute('data-label-en')); });
+    render();
+  });
   render();
 })();

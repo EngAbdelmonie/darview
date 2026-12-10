@@ -346,3 +346,13 @@ body{overflow-x:clip}
 .ht-lbl{font-size:.92rem;font-weight:700;color:#eef4ef;margin-top:.15rem}
 .step .step-eta{display:inline-block;margin-top:.55rem;font-size:.85rem;font-weight:800;color:var(--teal-dark);background:rgba(212,175,55,.18);border-radius:999px;padding:.15rem .7rem}
 @media(max-width:640px){.hero-triple{gap:.55rem}.ht-item{flex:1 1 0;padding:.6rem .55rem}.ht-num{font-size:1.02rem}.ht-lbl{font-size:.78rem}}
+/* EN mobile header (2026-12-10): brand visible, one row, no wrap */
+@media (max-width:720px){
+  html[dir="ltr"] .header-in{flex-wrap:nowrap;gap:.3rem}
+  html[dir="ltr"] .site-header .brand-en{display:inline;font-size:1.05rem}
+  html[dir="ltr"] .brand-ar{display:none}
+  html[dir="ltr"] .main-nav{gap:.05rem;flex-wrap:nowrap}
+  html[dir="ltr"] .main-nav a[href="#calc"]{display:none}
+  html[dir="ltr"] .header-cta{display:none}
+  html[dir="ltr"] .lang-toggle{padding:.35rem .55rem;font-size:.82rem}
+}

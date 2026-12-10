@@ -337,3 +337,12 @@ body{overflow-x:clip}
   .header-cta{padding:.45rem .65rem;font-size:.88rem}
   .lang-toggle{padding:.35rem .5rem;font-size:.8rem}
 }
+
+/* الحزمة العالمية الأولى 2026-12-10: رقم ثلاثي + خطوات بمدة */
+.hero-triple{display:flex;gap:1rem;flex-wrap:wrap;margin:1.4rem 0 .2rem;max-width:100%;box-sizing:border-box}
+.ht-item{min-width:0;box-sizing:border-box;background:rgba(6,40,38,.55);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:.8rem 1.1rem;backdrop-filter:blur(4px)}
+.ht-num{font-size:clamp(1.25rem,3.4vw,1.9rem);font-weight:900;color:var(--gold);line-height:1.25}
+.ht-num small{font-size:.62em;font-weight:800}
+.ht-lbl{font-size:.92rem;font-weight:700;color:#eef4ef;margin-top:.15rem}
+.step .step-eta{display:inline-block;margin-top:.55rem;font-size:.85rem;font-weight:800;color:var(--teal-dark);background:rgba(212,175,55,.18);border-radius:999px;padding:.15rem .7rem}
+@media(max-width:640px){.hero-triple{gap:.55rem}.ht-item{flex:1 1 0;padding:.6rem .55rem}.ht-num{font-size:1.02rem}.ht-lbl{font-size:.78rem}}

@@ -23,6 +23,11 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-tier-cur]'), function(c){
       c.textContent = data.currency + (market === 'SA' ? ' — شامل الضريبة' : '');
     });
+    var hp = document.querySelector('[data-hero-price]');
+    var hc = document.querySelector('[data-hero-cur]');
+    var t1 = data.tiers[TIER_REQ['1']];
+    if(hp && t1) hp.textContent = fmt(t1.price, market);
+    if(hc) hc.textContent = data.currency + (market === 'SA' ? ' شامل الضريبة' : '');
     var t4 = document.querySelector('[data-tier4-line]');
     if(t4){
       t4.textContent = market === 'EG'

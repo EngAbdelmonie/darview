@@ -6,6 +6,7 @@
 'use strict';
 var RELOAD_FLAG='dvUpdReloading', DONE_FLAG='dvUpdDone';
 var reg=null, updateReady=false, updating=false, reloading=false, banner=null;
+function T(ar,en){ return window.DV_T ? window.DV_T(ar,en) : ar; }
 
 function say(text){
   var t=document.createElement('div'); t.className='pwa-toast'; t.textContent=text; document.body.appendChild(t);
@@ -22,17 +23,17 @@ function guardedReload(){
 /* عند بدء التطبيق: لو رجعنا من تحديث ناجح، رحّب مرة واحدة ونظّف الأعلام */
 try{
   if(sessionStorage.getItem(DONE_FLAG)){ sessionStorage.removeItem(DONE_FLAG); sessionStorage.removeItem(RELOAD_FLAG);
-    setTimeout(function(){ say('تم التحديث لأحدث نسخة ✓'); },900);
+    setTimeout(function(){ say(T('تم التحديث لأحدث نسخة ✓','Updated to the latest version ✓')); },900);
   } else { sessionStorage.removeItem(RELOAD_FLAG); }
 }catch(e){}
 
 function showBanner(){
   if(banner||document.getElementById('dvUpdBanner')) return;
-  banner=document.createElement('div'); banner.id='dvUpdBanner'; banner.className='pwa-upd-banner'; banner.setAttribute('dir','rtl');
-  var msg=document.createElement('span'); msg.className='pwa-upd-msg'; msg.textContent='✨ فيه نسخة جديدة جاهزة';
-  var go=document.createElement('button'); go.type='button'; go.className='pwa-upd-go'; go.textContent='🔄 حدّث الآن';
+  banner=document.createElement('div'); banner.id='dvUpdBanner'; banner.className='pwa-upd-banner'; banner.setAttribute('dir', T('rtl','ltr'));
+  var msg=document.createElement('span'); msg.className='pwa-upd-msg'; msg.textContent=T('✨ فيه نسخة جديدة جاهزة','✨ A new version is ready');
+  var go=document.createElement('button'); go.type='button'; go.className='pwa-upd-go'; go.textContent=T('🔄 حدّث الآن','🔄 Update now');
   go.addEventListener('click',function(){ window.darviewDoUpdate(); });
-  var x=document.createElement('button'); x.type='button'; x.className='pwa-upd-x'; x.setAttribute('aria-label','إغلاق'); x.textContent='✕';
+  var x=document.createElement('button'); x.type='button'; x.className='pwa-upd-x'; x.setAttribute('aria-label',T('إغلاق','Close')); x.textContent='✕';
   x.addEventListener('click',function(){ window.darviewUpdHideBanner(); });
   banner.appendChild(msg); banner.appendChild(go); banner.appendChild(x);
   document.body.appendChild(banner);
@@ -56,8 +57,8 @@ function applyWorker(w){
     tries++;
     if(reloading){ clearInterval(iv); return; }
     if(w.state==='activated'||w.state==='activating'){ clearInterval(iv); guardedReload(); }
-    else if(w.state==='redundant'){ clearInterval(iv); updating=false; say('التحديث ما كمّلش — جرّب تاني'); }
-    else if(tries>15){ clearInterval(iv); updating=false; say('التحديث بياخد وقت — جرّب تاني كمان شوية'); }
+    else if(w.state==='redundant'){ clearInterval(iv); updating=false; say(T('التحديث ما كمّلش — جرّب تاني','The update did not complete — try again')); }
+    else if(tries>15){ clearInterval(iv); updating=false; say(T('التحديث بياخد وقت — جرّب تاني كمان شوية','The update is taking a while — try again shortly')); }
   },700);
 }
 
@@ -78,7 +79,7 @@ window.darviewDoUpdate=function(){
   if(updateReady){ updating=true; guardedReload(); return; }
   if(updating) return;
   updating=true;
-  say('🔄 بندوّر على تحديث…');
+  say(T('🔄 بندوّر على تحديث…','🔄 Checking for updates…'));
   navigator.serviceWorker.getRegistration().then(function(r){
     if(!r){ updating=false; location.reload(); return; }
     reg=r;
@@ -94,9 +95,9 @@ window.darviewDoUpdate=function(){
         if(applied) return;
         if(r.waiting){ applied=true; applyWorker(r.waiting); return; }
         if(r.installing){ watchNew(r.installing); return; }
-        if(!foundNew){ updating=false; say('أنت على أحدث نسخة ✓'); }
+        if(!foundNew){ updating=false; say(T('أنت على أحدث نسخة ✓','You are on the latest version ✓')); }
       },800);
-    }).catch(function(){ updating=false; say('أنت على أحدث نسخة ✓'); });
+    }).catch(function(){ updating=false; say(T('أنت على أحدث نسخة ✓','You are on the latest version ✓')); });
   }).catch(function(){ updating=false; location.reload(); });
 };
 

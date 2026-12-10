@@ -6,11 +6,12 @@
   var prices = window.DV_DATA && window.DV_DATA.prices;
   if(!prices || !prices.EG) return;
   var TIER_REQ = { '1':'مخطط هندسي (توزيع وفرش)', '2':'تصميم شقة/فيلا', '3':'تشطيبات' };
+  var T = function(ar,en){ return window.DV_T ? window.DV_T(ar,en) : ar; };
   var market = 'EG';
   try { var saved = localStorage.getItem('dv_market_v1'); if(saved === 'SA' || saved === 'EG') market = saved; } catch(e){}
 
   function fmt(n, m){
-    return new Intl.NumberFormat(m === 'SA' ? 'ar-SA' : 'ar-EG').format(n);
+    return new Intl.NumberFormat((window.DV_LANG && window.DV_LANG() === 'en') ? 'en-US' : (m === 'SA' ? 'ar-SA' : 'ar-EG')).format(n);
   }
   function render(){
     var data = prices[market];
@@ -21,18 +22,18 @@
       if(amt && t) amt.textContent = fmt(t.price, market);
     });
     Array.prototype.forEach.call(document.querySelectorAll('[data-tier-cur]'), function(c){
-      c.textContent = data.currency + (market === 'SA' ? ' — شامل الضريبة' : '');
+      c.textContent = T(data.currency, data.currencyEn) + (market === 'SA' ? T(' — شامل الضريبة',' — incl. tax') : '');
     });
     var hp = document.querySelector('[data-hero-price]');
     var hc = document.querySelector('[data-hero-cur]');
     var t1 = data.tiers[TIER_REQ['1']];
     if(hp && t1) hp.textContent = fmt(t1.price, market);
-    if(hc) hc.textContent = data.currency + (market === 'SA' ? ' شامل الضريبة' : '');
+    if(hc) hc.textContent = T(data.currency, data.currencyEn) + (market === 'SA' ? T(' شامل الضريبة',' incl. tax') : '');
     var t4 = document.querySelector('[data-tier4-line]');
     if(t4){
       t4.textContent = market === 'EG'
-        ? 'ترقية فوق العرض الكامل (لمصر) — يُحدَّد سعرها في محضر الفهم'
-        : 'غير متاحة في الخليج حاليًا — متاحة لمصر ترقيةً فوق العرض الكامل';
+        ? T('ترقية فوق العرض الكامل (لمصر) — يُحدَّد سعرها في محضر الفهم','An upgrade above the Full Presentation (Egypt) — priced in the understanding record')
+        : T('غير متاحة في الخليج حاليًا — متاحة لمصر ترقيةً فوق العرض الكامل','Not currently available in the Gulf — available in Egypt as an upgrade above the Full Presentation');
     }
     Array.prototype.forEach.call(document.querySelectorAll('#tiersMarketSwitch button'), function(b){
       b.classList.toggle('on', b.getAttribute('data-market') === market);
@@ -61,6 +62,7 @@
   } else {
     render();
   }
+  document.addEventListener('dv-lang', render);
 })();
 
 /* تنقّل الجوال المدمج: زر «المزيد» يفتح/يغلق اللوحة المنسدلة */

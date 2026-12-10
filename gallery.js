@@ -2,6 +2,7 @@
    كل الصور هنا «نماذج توضيحية» مولّدة لعرض الأسلوب — موسومة كذلك في الصفحة نفسها. */
 (function () {
   'use strict';
+  var T = function (ar, en) { return window.DV_T ? window.DV_T(ar, en) : ar; };
 
   /* ١) منزلق قبل/بعد */
   var wrap = document.getElementById('baWrap');
@@ -78,7 +79,7 @@
     pano.addEventListener('touchmove', function (e) { move(e.touches[0].clientX); }, { passive: true });
     pano.addEventListener('touchend', up);
     x = -Math.round(maxShift() / 2); apply();
-    if (note) note.textContent = 'معاينة بانورامية — اسحب يمينًا ويسارًا للتجول داخل الفراغ.';
+    if (note) note.textContent = T('معاينة بانورامية — اسحب يمينًا ويسارًا للتجول داخل الفراغ.', 'Panorama preview — drag left and right to tour the space.');
   }
   function loadPannellum() {
     var css = document.createElement('link');
@@ -96,17 +97,22 @@
           autoLoad: false,
           showZoomCtrl: true,
           showFullscreenCtrl: false,
-          strings: { loadButtonLabel: 'ابدأ الجولة ٣٦٠°', loadingLabel: 'جارٍ التحميل…' }
+          strings: { loadButtonLabel: T('ابدأ الجولة ٣٦٠°','Start the 360° tour'), loadingLabel: T('جارٍ التحميل…','Loading…') }
         });
-        if (note) note.textContent = 'جولة ٣٦٠° تفاعلية — اضغط «ابدأ الجولة» ثم اسحب للتجول، وقرّب بعجلة الفأرة أو إصبعيك.';
+        if (note) note.textContent = T('جولة ٣٦٠° تفاعلية — اضغط «ابدأ الجولة» ثم اسحب للتجول، وقرّب بعجلة الفأرة أو إصبعيك.', 'Interactive 360° tour — press “Start the tour”, then drag to look around and zoom with your mouse wheel or two fingers.');
       } catch (e) { dragPan(); }
     };
     s.onerror = function () { dragPan(); };
     document.head.appendChild(s);
   }
+  document.addEventListener('dv-lang', function () {
+    if (!note) return;
+    if (pano && pano.classList.contains('drag-mode')) note.textContent = T('معاينة بانورامية — اسحب يمينًا ويسارًا للتجول داخل الفراغ.', 'Panorama preview — drag left and right to tour the space.');
+    else note.textContent = T('اسحب يمينًا ويسارًا للتجول داخل الفراغ.', 'Drag left and right to tour the space.');
+  });
   if (pano && panoImg) {
     if (panoImg.complete && panoImg.naturalWidth) loadPannellum();
     else panoImg.addEventListener('load', loadPannellum);
-    panoImg.addEventListener('error', function () { if (note) note.textContent = 'تعذّر تحميل البانوراما حاليًا.'; });
+    panoImg.addEventListener('error', function () { if (note) note.textContent = T('تعذّر تحميل البانوراما حاليًا.', 'The panorama could not be loaded right now.'); });
   }
 })();

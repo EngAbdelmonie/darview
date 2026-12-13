@@ -45,6 +45,7 @@
     try { localStorage.setItem('dv_demo_market_v1', m); } catch(e){}
     render();
     if(!fromCalc && typeof window.DV_setMarket === 'function') window.DV_setMarket(m);
+    if(!fromCalc){ try { document.dispatchEvent(new CustomEvent('dv-market', {detail: m})); } catch(e){} }
   }
   Array.prototype.forEach.call(document.querySelectorAll('#tiersMarketSwitch button'), function(b){
     b.addEventListener('click', function(){ setMarket(b.getAttribute('data-market'), false); });

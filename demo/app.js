@@ -20,6 +20,80 @@ const TIERS = (window.DV_DATA && window.DV_DATA.prices && window.DV_DATA.prices.
   'تشطيبات': {tier:'الدرجة الثالثة — العرض الكامل', price:24900, eta:'١٠–١٤ يوم عمل'},
   'فيديو عرض لوحدة قائمة': {tier:'الدرجة الثالثة — العرض الكامل', price:24900, eta:'١٠–١٤ يوم عمل'}
 };
+
+/* ===== تدفق السوق (بند ٩ — إغلاق فجوة الطلب بالريال): النموذج والمحضر والطلب المولّد
+   يتبعون السوق المختار (مصر/الخليج) من مصدر الأسعار الواحد DV_DATA — لا أسعار جديدة هنا.
+   الخليج (SA): ريال شامل الضريبة، سعر ثابت حتى سقف المساحة + سعر متر فوقه،
+   دفع مرحلي ٥٠/٣٠/٢٠ بمبالغ محسوبة، والدرجة الرابعة غير متاحة في الخليج إطلاقًا.
+   يُثبَّت السوق في الطلب لحظة الإرسال (order.market) فلا يتغير سعر طلب قائم بتبديل السوق بعده. */
+function currentMarket(){
+  try{ if(typeof window.DV_getMarket === 'function'){ const m = window.DV_getMarket(); if(m === 'SA' || m === 'EG') return m; } }catch(e){}
+  try{ const s = localStorage.getItem('dv_demo_market_v1'); if(s === 'SA' || s === 'EG') return s; }catch(e){}
+  return 'EG';
+}
+function marketPrices(m){ return (window.DV_DATA && window.DV_DATA.prices && window.DV_DATA.prices[m]) || null; }
+function fmtM(n, m){
+  const loc = (window.DV_LANG && window.DV_LANG() === 'en') ? 'en-US' : (m === 'SA' ? 'ar-SA' : 'ar-EG');
+  return Number(n).toLocaleString(loc);
+}
+function quoteFor(reqType, area, m){
+  const mp = marketPrices(m);
+  const tiers = mp ? mp.tiers : TIERS;
+  const t = tiers[reqType] || tiers['تصميم شقة/فيلا'];
+  if(!t) return null;
+  const a = parseFloat(area); const areaNum = isNaN(a) ? 0 : a;
+  let over = 0, overAmt = 0;
+  if(t.cap && areaNum > t.cap){ over = areaNum - t.cap; overAmt = over * t.perM; }
+  const total = t.price + overAmt;
+  const s1 = Math.round(total * 0.5), s2 = Math.round(total * 0.3);
+  return { market: m, tier: t, area: areaNum, over: over, overAmt: overAmt, total: total,
+           stages: [s1, s2, total - s1 - s2],
+           currency: mp ? mp.currency : 'جنيه', currencyEn: mp ? mp.currencyEn : 'EGP' };
+}
+/* سطور السوق والسعر والمراحل — تُستخدم حرفيًا في معاينة النموذج ونص الطلب ومحضر الفهم */
+function priceLines(q){
+  const t = q.tier, cur = q.currency, curEn = q.currencyEn, m = q.market;
+  const ar = [], en = [];
+  if(m === 'SA'){
+    ar.push('السوق: الخليج — العملة: ريال (شامل الضريبة)');
+    en.push('Market: Gulf — Currency: SAR (incl. tax)');
+    ar.push('الدرجة المقترحة: ' + t.tier);
+    en.push('Suggested tier: ' + (t.tierEn || TR(t.tier)));
+    ar.push('سعر الدرجة: ' + fmtM(t.price, m) + ' ' + cur + ' شامل الضريبة حتى ' + fmtM(t.cap, m) + ' م² (+' + fmtM(t.perM, m) + ' ' + cur + '/م² فوق السقف)');
+    en.push('Tier price: ' + fmtM(t.price, m) + ' ' + curEn + ' incl. tax up to ' + fmtM(t.cap, m) + ' m² (+' + fmtM(t.perM, m) + ' ' + curEn + '/m² above the cap)');
+    if(q.over > 0){
+      ar.push('حساب المساحة: مساحتك ' + fmtM(q.area, m) + ' م² — الزيادة ' + fmtM(q.over, m) + ' م² × ' + fmtM(t.perM, m) + ' ' + cur + '/م² = ' + fmtM(q.overAmt, m) + ' ' + cur + ' مضافة.');
+      en.push('Area calculation: your area is ' + fmtM(q.area, m) + ' m² — the extra ' + fmtM(q.over, m) + ' m² × ' + fmtM(t.perM, m) + ' ' + curEn + '/m² = ' + fmtM(q.overAmt, m) + ' ' + curEn + ' added.');
+    }
+    ar.push('الإجمالي: ' + fmtM(q.total, m) + ' ' + cur + ' شامل الضريبة');
+    en.push('Total: ' + fmtM(q.total, m) + ' ' + curEn + ' incl. tax');
+  } else {
+    ar.push('السوق: مصر — العملة: جنيه');
+    en.push('Market: Egypt — Currency: EGP');
+    ar.push('الدرجة المقترحة: ' + t.tier);
+    en.push('Suggested tier: ' + (t.tierEn || TR(t.tier)));
+    ar.push('سعر الدرجة (مصر): ' + fmtM(t.price, m) + ' ' + cur + ' (ثابت للوحدة)');
+    en.push('Tier price (Egypt): ' + fmtM(t.price, m) + ' ' + curEn + ' (flat per unit)');
+    ar.push('الإجمالي: ' + fmtM(q.total, m) + ' ' + cur);
+    en.push('Total: ' + fmtM(q.total, m) + ' ' + curEn);
+  }
+  ar.push('مراحل الدفع ٥٠/٣٠/٢٠: ٥٠٪ عند البدء = ' + fmtM(q.stages[0], m) + ' ' + cur + '، ٣٠٪ عند اعتماد التصميم = ' + fmtM(q.stages[1], m) + ' ' + cur + '، ٢٠٪ عند تسليم الملفات = ' + fmtM(q.stages[2], m) + ' ' + cur);
+  en.push('Payment stages 50/30/20: 50% at start = ' + fmtM(q.stages[0], m) + ' ' + curEn + ', 30% on design approval = ' + fmtM(q.stages[1], m) + ' ' + curEn + ', 20% on file delivery = ' + fmtM(q.stages[2], m) + ' ' + curEn);
+  if(m === 'SA'){
+    ar.push('الدرجة الرابعة — التفصيلية: غير متاحة في الخليج حاليًا.');
+    en.push('Tier 4 — The Detailed: not currently available in the Gulf.');
+  } else {
+    ar.push('الدرجة الرابعة — التفصيلية (لمصر فقط): متاحة ترقيةً فوق العرض الكامل، ويُحدَّد سعرها وموعدها في محضر الفهم المعتمد قبل أي دفع.');
+    en.push('Tier 4 — The Detailed (Egypt only): available as an upgrade above the Full Presentation; its price and date are set in the approved understanding record before any payment.');
+  }
+  return T(ar.join('\n'), en.join('\n'));
+}
+function marketLine(m){
+  return m === 'SA'
+    ? T('السوق: الخليج — بالريال شامل الضريبة', 'Market: Gulf — in SAR incl. tax')
+    : T('السوق: مصر — بالجنيه', 'Market: Egypt — in EGP');
+}
+
 const $ = id => document.getElementById(id);
 const T = (ar,en) => window.DV_T ? window.DV_T(ar,en) : ar;
 const TR = v => window.DV_TR ? window.DV_TR(v) : v;
@@ -39,6 +113,7 @@ function collect(){
     inputKinds: checkedVals('inputKind'), measurements: $('measurements').value.trim(),
     style: $('style').value, colors: $('colors').value.trim(),
     budget: radioVal('budget'), purpose: radioVal('purpose'),
+    market: currentMarket(),
     clientName: $('clientName').value.trim(), country: $('country').value.trim(),
     targetDate: $('targetDate').value, contactMethod: $('contactMethod').value, contactValue: $('contactValue').value.trim()
   };
@@ -62,6 +137,7 @@ function restoreDraft(){
   try{
     const d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); if(!d) return;
     window.__dvRestoredStep = d._step || 1;
+    if(d.market === 'SA' || d.market === 'EG'){ try{ localStorage.setItem('dv_demo_market_v1', d.market); }catch(e){} }
     const set=(id,v)=>{ if(v) $(id).value=v; };
     set('singleSpace',d.singleSpace); set('unitType',d.unitType); set('area',d.area); set('rooms',d.rooms); set('baths',d.baths);
     set('city',d.city); set('district',d.district); set('floor',d.floor); set('unitState',d.unitState);
@@ -115,6 +191,9 @@ function orderText(o){
   L.push(T(`رقم الطلب: ${o.orderId}`, `Order number: ${o.orderId}`));
   L.push(T(`التاريخ: ${new Date(o.createdAt).toLocaleString('ar-EG')}`, `Date: ${new Date(o.createdAt).toLocaleString('en-GB')}`));
   L.push(T(`الحالة: ${o.status}`, `Status: ${TR(o.status)}`));
+  const om = o.market || d.market || currentMarket();
+  if(d.reqType){ const q = quoteFor(d.reqType, d.area, om); if(q) L.push(priceLines(q)); }
+  else L.push(marketLine(om));
   L.push(T('— بيانات الطلب —','— Order details —'));
   L.push(T(`نوع الطلب: ${d.reqType || '—'}${d.singleSpace ? ' — الفراغ: ' + d.singleSpace : ''}`,
            `Request type: ${TR(d.reqType) || '—'}${d.singleSpace ? ' — Space: ' + d.singleSpace : ''}`));
@@ -181,10 +260,10 @@ function renderResult(order){
   const box = $('submit-result'); if(!box || !order) return;
   const missing = order.missing || [];
   if(missing.length){
-    box.textContent = T(`تم استلام طلبك برقم: ${order.orderId}\nحالة الطلب: قيد الاستكمال — البيانات الأساسية الناقصة (قائمة واحدة):\n${missing.map((m,i)=>`${i+1}. ${m}`).join('\n')}\nلا يبدأ زمن التسليم المعلن قبل اكتمال البيانات الأساسية، وبنكمل الناقص معاك في مكالمة التوضيح.\nأرسل الطلب الآن بإحدى الوسائل بالأسفل عشان يوصّلنا فورًا، أو أكمل الناقص وعدّل الإرسال.`,
+    box.textContent = marketLine(order.market || currentMarket()) + '\n' + T(`تم استلام طلبك برقم: ${order.orderId}\nحالة الطلب: قيد الاستكمال — البيانات الأساسية الناقصة (قائمة واحدة):\n${missing.map((m,i)=>`${i+1}. ${m}`).join('\n')}\nلا يبدأ زمن التسليم المعلن قبل اكتمال البيانات الأساسية، وبنكمل الناقص معاك في مكالمة التوضيح.\nأرسل الطلب الآن بإحدى الوسائل بالأسفل عشان يوصّلنا فورًا، أو أكمل الناقص وعدّل الإرسال.`,
       `Your order was received with number: ${order.orderId}\nOrder status: awaiting completion — missing basic details (one list):\n${missing.map((m,i)=>`${i+1}. ${m}`).join('\n')}\nThe announced delivery time does not start before the basic details are complete, and we will complete what is missing with you on the clarification call.\nSend the order now by one of the means below so it reaches us instantly, or complete the missing details and resend.`);
   } else {
-    box.textContent = T(`تم استلام طلبك برقم: ${order.orderId}\nحالة الطلب: بيانات أساسية مكتملة.\nالخطوة التالية: أرسل الطلب بإحدى الوسائل بالأسفل، وبعدها مكالمة توضيح ومحضر فهم تُحدد فيه الدرجة وسعرها وموعدك كتابيًا قبل أي دفع.`,
+    box.textContent = marketLine(order.market || currentMarket()) + '\n' + T(`تم استلام طلبك برقم: ${order.orderId}\nحالة الطلب: بيانات أساسية مكتملة.\nالخطوة التالية: أرسل الطلب بإحدى الوسائل بالأسفل، وبعدها مكالمة توضيح ومحضر فهم تُحدد فيه الدرجة وسعرها وموعدك كتابيًا قبل أي دفع.`,
       `Your order was received with number: ${order.orderId}\nOrder status: basic details complete.\nNext step: send the order by one of the means below, then a clarification call and an understanding record fixing the tier, its price and your date in writing before any payment.`);
   }
 }
@@ -200,7 +279,9 @@ $('submitBtn').addEventListener('click', ()=>{
       orderId: newOrderId(), createdAt: new Date().toISOString(),
       status: missing.length ? 'قيد الاستكمال' : 'بيانات أساسية مكتملة',
       missing, data, files: fileMeta($('files')), refFiles: fileMeta($('refFiles')),
-      reqType: data.reqType
+      reqType: data.reqType, market: data.market,
+      quote: data.reqType ? (()=>{ const q = quoteFor(data.reqType, data.area, data.market);
+        return q ? {total: q.total, stages: q.stages, currency: q.currency, currencyEn: q.currencyEn} : null; })() : null
     };
     currentOrder = order; saveOrder(order);
     const box = $('submit-result'); box.hidden = false;
@@ -216,22 +297,18 @@ $('submitBtn').addEventListener('click', ()=>{
 
 function fmt(n){ return n.toLocaleString(LOC()); }
 function showCheckout(order){
-  const t = TIERS[order.reqType] || TIERS['تصميم شقة/فيلا'];
-  $('summary-box').textContent = T(
-`محضر فهم (يُعتمد نهائيًا بعد مكالمة التوضيح):
-رقم الطلب: ${order.orderId}
-الدرجة المقترحة: ${t.tier}
-سعر الدرجة (مصر): ${fmt(t.price)} جنيه
-موعد التسليم: ${t.eta} من اكتمال البيانات الأساسية واستلام الدفع المقدم${t.note ? '\nتنبيه: ' + t.note : ''}
-الدرجة الرابعة — التفصيلية (لمصر فقط): متاحة ترقيةً فوق العرض الكامل، ويُحدَّد سعرها وموعدها في محضر الفهم المعتمد قبل أي دفع.
-الدفع مقدم قبل بدء الإنتاج، ويُحرَّر باعتماد كل مرحلة وفق سياسة الاسترداد المرحلية. لا يوجد دفع أونلاين داخل هذه الصفحة — أي دفع يكون فقط وفق محضر الفهم المكتوب المتفق عليه معك.`,
-`Understanding record (finalized after the clarification call):
-Order number: ${order.orderId}
-Suggested tier: ${t.tierEn || TR(t.tier)}
-Tier price (Egypt): ${fmt(t.price)} EGP
-Delivery time: ${t.etaEn || TR(t.eta)} from completion of the basic details and receipt of the advance payment${t.note ? '\nNote: ' + (t.noteEn || TR(t.note)) : ''}
-Tier 4 — The Detailed (Egypt only): available as an upgrade above the Full Presentation; its price and date are set in the approved understanding record before any payment.
-Payment is in advance before production starts, released on approval of each stage under the Staged Refund Policy. There is no online payment on this page — any payment is made only under the written understanding record agreed with you.`);
+  const m = order.market || currentMarket();
+  const q = quoteFor(order.reqType, order.data && order.data.area, m);
+  const t = q ? q.tier : (TIERS[order.reqType] || TIERS['تصميم شقة/فيلا']);
+  $('summary-box').textContent =
+    T('محضر فهم (يُعتمد نهائيًا بعد مكالمة التوضيح):', 'Understanding record (finalized after the clarification call):') + '\n' +
+    T('رقم الطلب: ' + order.orderId, 'Order number: ' + order.orderId) + '\n' +
+    (q ? priceLines(q) + '\n' : '') +
+    T('موعد التسليم: ' + t.eta + ' من اكتمال البيانات الأساسية واستلام الدفع المقدم',
+      'Delivery time: ' + (t.etaEn || TR(t.eta)) + ' from completion of the basic details and receipt of the advance payment') +
+    (t.note ? '\n' + T('تنبيه: ' + t.note, 'Note: ' + (t.noteEn || TR(t.note))) : '') + '\n' +
+    T('الدفع مقدم قبل بدء الإنتاج، ويُحرَّر باعتماد كل مرحلة وفق سياسة الاسترداد المرحلية. لا يوجد دفع أونلاين داخل هذه الصفحة — أي دفع يكون فقط وفق محضر الفهم المكتوب المتفق عليه معك.',
+      'Payment is in advance before production starts, released on approval of each stage under the Staged Refund Policy. There is no online payment on this page — any payment is made only under the written understanding record agreed with you.');
   $('checkout').hidden = false;
 }
 /* التسلسل الملزم: لا زر تأكيد قبل الإقرار غير المفعّل مسبقًا + ختم زمني */
@@ -257,6 +334,7 @@ function renderReceipt(){
 `تأكيد استلام طلب — دار ڤيو (لم يتم أي دفع داخل هذه الصفحة ولم تُطلب أي بيانات بطاقات):
 رقم الطلب: ${currentOrder.orderId}
 الحالة: تم تأكيد الإقرار واستلام الطلب
+${marketLine(currentOrder.market || currentMarket())}${currentOrder.quote ? '\nالإجمالي: ' + fmtM(currentOrder.quote.total, currentOrder.market || 'EG') + ' ' + currentOrder.quote.currency : ''}
 زمن إقرار القراءة المسجل: ${new Date(ackTimestamp).toLocaleString('ar-EG')}
 الخطوة التالية: مكالمة توضيح ثم محضر فهم مكتوب بالدرجة والسعر والموعد قبل أي دفع.
 يُرسل مع التأكيد في التشغيل الفعلي: نسخة PDF من اتفاق الخدمة وسياسة الاسترداد المرحلية.
@@ -264,6 +342,7 @@ function renderReceipt(){
 `Order receipt confirmation — DarView (no payment was made on this page and no card details were requested):
 Order number: ${currentOrder.orderId}
 Status: acknowledgement confirmed and order received
+${marketLine(currentOrder.market || currentMarket())}${currentOrder.quote ? '\nTotal: ' + fmtM(currentOrder.quote.total, currentOrder.market || 'EG') + ' ' + currentOrder.quote.currencyEn : ''}
 Recorded acknowledgement time: ${new Date(ackTimestamp).toLocaleString('en-GB')}
 Next step: a clarification call, then a written understanding record with the tier, price and date before any payment.
 Sent with the confirmation in live operation: a PDF copy of the Service Agreement and the Staged Refund Policy.
@@ -287,4 +366,42 @@ document.addEventListener('dv-lang', ()=>{
   renderAck();
   if(!$('receipt').hidden) renderReceipt();
   const cb = $('copyBtn'); if(cb) cb.textContent = T('انسخ نص الطلب','Copy the order text');
+  renderFormMarket();
 });
+
+/* ===== مبدّل سوق النموذج + معاينة السعر الحية (بند ٩) =====
+   اختيار الخليج هنا يزامن الدرجات والحاسبة (dv-market) ويجعل معاينة النموذج
+   والمراجعة والمحضر والطلب المولّد بالريال؛ واختيار السوق من الدرجات/الحاسبة ينعكس هنا. */
+function renderFormMarket(){
+  const m = currentMarket();
+  document.querySelectorAll('#formMarketSwitch button').forEach(b=>{
+    const on = b.getAttribute('data-market') === m;
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  const box = $('formPricePreview'); if(!box) return;
+  const d = collect();
+  if(d.reqType){
+    const q = quoteFor(d.reqType, d.area, m);
+    box.textContent = q ? priceLines(q) : marketLine(m);
+  } else {
+    box.textContent = m === 'SA'
+      ? T('سوقك: الخليج — الأسعار بالريال شاملة الضريبة، والدفع على مراحل ٥٠/٣٠/٢٠. اختر نوع الطلب والمساحة ليظهر سعرك هنا قبل الإرسال. الدرجة الرابعة غير متاحة في الخليج حاليًا.',
+          'Your market: Gulf — prices in SAR incl. tax, paid in 50/30/20 stages. Pick the request type and area to see your price here before sending. Tier 4 is not currently available in the Gulf.')
+      : T('سوقك: مصر — الأسعار بالجنيه، والدفع على مراحل ٥٠/٣٠/٢٠. اختر نوع الطلب ليظهر سعرك هنا قبل الإرسال.',
+          'Your market: Egypt — prices in EGP, paid in 50/30/20 stages. Pick the request type to see your price here before sending.');
+  }
+}
+document.querySelectorAll('#formMarketSwitch button').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    const m = b.getAttribute('data-market');
+    if(m !== 'EG' && m !== 'SA') return;
+    try{ localStorage.setItem('dv_demo_market_v1', m); }catch(e){}
+    if(typeof window.DV_setMarket === 'function') window.DV_setMarket(m);
+    try{ document.dispatchEvent(new CustomEvent('dv-market', {detail: m})); }catch(e){}
+    renderFormMarket(); saveDraft();
+  });
+});
+document.addEventListener('dv-market', renderFormMarket);
+document.addEventListener('input', renderFormMarket);
+document.addEventListener('change', renderFormMarket);
+renderFormMarket();

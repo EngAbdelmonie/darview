@@ -67,7 +67,7 @@
       data: collect(),
       files: fileMeta(document.getElementById('files')),
       refFiles: fileMeta(document.getElementById('refFiles')),
-      missing: []
+      missing: [], market: collect().market
     };
     /* نفس نص الطلب الكامل في app.js بعد حذف سطور الترويسة (رقم/تاريخ/حالة) */
     box.textContent = orderText(temp).split('\n').slice(4).join('\n');
@@ -104,6 +104,7 @@
     stepEl.addEventListener('change', wipe);
   });
   show(current, false);
+  document.addEventListener('dv-market', function(){ if(current === 5) buildReview(); });
   document.addEventListener('dv-lang', function(){
     show(current, false);
     if(typeof CONFIG !== 'undefined' && CONFIG.WHATSAPP){

@@ -108,7 +108,7 @@
   document.addEventListener('dv-lang', function () {
     if (!note) return;
     if (pano && pano.classList.contains('drag-mode')) note.textContent = T('معاينة بانورامية — اسحب يمينًا ويسارًا للتجول داخل الفراغ.', 'Panorama preview — drag left and right to tour the space.');
-    else note.textContent = T('اسحب يمينًا ويسارًا للتجول داخل الفراغ.', 'Drag left and right to tour the space.');
+    else note.textContent = T('جولة ٣٦٠° تفاعلية — اضغط «ابدأ الجولة» ثم اسحب للتجول، وقرّب بعجلة الفأرة أو إصبعيك.', 'Interactive 360° tour — press “Start the tour”, then drag to look around and zoom with your mouse wheel or two fingers.');
   });
   if (pano && panoImg) {
     if (panoImg.complete && panoImg.naturalWidth) loadPannellum();

@@ -70,7 +70,7 @@
     'ابدأ طلبك بهذه البيانات':'Start your order with these details',
     'مش عارف ذوقك؟ اكتشفه في دقيقة':'Not sure of your style? Discover it in a minute',
     'خمسة أسئلة بالصور — اختر الأقرب لقلبك، وهنقولك أسلوبك ونجهّز طلبك بيه.':'Five questions with pictures \u2014 pick what appeals to you most, and we\u2019ll name your style and prepare your order with it.',
-    'أسلوبك الأقرب:':'Your closest style:','ابدأ طلبك بهذا الذوق':'Start your order with this style','أعد الاختبار':'Retake the quiz','الصور نماذج توضيحية لعرض الأساليب':'Images are illustrative demos of the styles','السابق':'Back',
+    'نتيجة اختبار الذوق':'Your style quiz result','أسلوبك الأقرب:':'Your closest style:','ابدأ طلبك بهذا الذوق':'Start your order with this style','أعد الاختبار':'Retake the quiz','الصور نماذج توضيحية لعرض الأساليب':'Images are illustrative demos of the styles','السابق':'Back',
     'أساليب بنشتغل بيها':'Styles we work with',
     'كل ما يلي نماذج توضيحية مولّدة لعرض الأساليب الممكنة — ليست مشاريع عملاء، وستُستبدل بمشاريع حقيقية بإذن كتابي من أصحابها تباعًا':'Everything below is AI-generated illustrative demos of possible styles \u2014 not client projects; they will be replaced by real projects with their owners\u2019 written permission over time',
     'الكل':'All','فلل':'Villas','تجاري':'Commercial','نموذج توضيحي':'Illustrative demo',
@@ -186,7 +186,7 @@
     'غرفة نوم رئيسية بأسلوب نيوكلاسيك: بيج وذهبي وإضاءة دافئة مخفية':'Neoclassic master bedroom: beige and gold with warm concealed lighting',
     'مقهى تجاري: كاونتر خشبي دافئ ولمسات نحاسية وإضاءة معلّقة':'Commercial café: warm wood counter, brass touches and pendant lighting',
     'بانوراما غرفة معيشة بأسلوب مودرن دافئ':'Warm modern living-room panorama',
-    'عرض مكبّر للصورة':'Enlarged image view','إغلاق':'Close','كلمنا واتساب':'Message us on WhatsApp',
+    'عرض مكبّر للصورة':'Enlarged image view','إغلاق':'Close','كلمنا واتساب':'Message us on WhatsApp','تخطَّ إلى المحتوى':'Skip to content',
     'مثال: غرفة المعيشة':'e.g. Living room','اكتب أي مقاسات أساسية عندك أو وصفًا للوحدة':'Write any basic measurements you have, or a description of the unit','مثال: مصر':'e.g. Egypt',
     /* قيم داخلية تظهر في النصوص المولّدة (طلب/محضر/إيصال) */
     'مخطط المطوّر':'Developer\u2019s plan','قيد الاستكمال':'Awaiting completion','بيانات أساسية مكتملة':'Basic details complete','مراجعة قبل الإرسال':'Review before sending',

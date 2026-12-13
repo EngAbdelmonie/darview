@@ -382,3 +382,10 @@ img,video,iframe{max-width:100%}
 @media (max-width:400px){
   .main-nav a[href="#calc"]{display:none}
 }
+
+/* بند ٩: معاينة سعر النموذج حسب السوق */
+.form-price-preview{margin:.8rem 0;max-width:100%;overflow-wrap:anywhere}
+#formMarketSwitch{flex-wrap:wrap;max-width:100%}
+
+/* بانوراما ٣٦٠: تثبيت ارتفاع العارض واتجاهه */
+#pano{height:420px;max-height:60vh;direction:ltr}

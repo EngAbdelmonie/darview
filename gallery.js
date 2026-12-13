@@ -44,7 +44,7 @@
   function closeLb() {
     if (!lb) return;
     lb.hidden = true;
-    lbImg.src = '';
+    lbImg.removeAttribute('src');
     document.body.style.overflow = '';
   }
   cards.forEach(function (card) {

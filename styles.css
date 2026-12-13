@@ -4,6 +4,8 @@
   --line:#e5d9c8; --gold:#d9a441; --danger:#b3352c; --ok:#20714a;
 }
 *{box-sizing:border-box}
+.skip-link{position:absolute;inset-inline-start:1rem;top:-4rem;z-index:1000;background:var(--teal-dark);color:#fff;padding:.5rem 1rem;border-radius:0 0 10px 10px;text-decoration:none;transition:top .2s}
+.skip-link:focus{top:0}
 body{margin:0;font-family:"Cairo","Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;background:var(--sand);color:var(--ink);line-height:1.8}
 /* ===== ترويسة ثابتة (المرحلة ٠) ===== */
 .site-header{position:sticky;top:0;z-index:900;background:var(--teal-dark);color:#fff;box-shadow:0 2px 12px rgba(21,84,80,.28)}
@@ -128,8 +130,8 @@ html.motion-on .rv-in{opacity:1;transform:none}
 @media (max-width:700px){
   .mobile-bar{position:fixed;bottom:0;right:0;left:0;z-index:940;background:var(--paper);border-top:2px solid var(--gold);padding:.5rem .8rem calc(.5rem + env(safe-area-inset-bottom));display:flex;gap:.6rem;box-shadow:0 -3px 14px rgba(90,60,20,.12)}
   .mobile-bar .btn{flex:1;text-align:center;margin:0}
-  body.has-mobile-bar{padding-bottom:66px}
-  body.has-mobile-bar .wa-float{bottom:5.4rem}
+  body{padding-bottom:66px}
+  .wa-float{bottom:5.4rem}
 }
 
 /* ===== المرحلة ٣: قبل/بعد + معرض + جولة ===== */
@@ -298,7 +300,7 @@ body{overflow-x:clip}
 .story-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .story-cap{position:absolute;bottom:0;inset-inline:0;background:linear-gradient(to top,rgba(8,51,47,.88),transparent);color:#fff;padding:2.2rem 1.3rem .9rem;font-weight:700}
 .zone{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1rem 1.2rem;margin-bottom:.9rem}
-.zone h4{font-weight:900;color:var(--teal-ink);font-size:1.05rem;margin:.1rem 0 .3rem}
+.zone h3{font-weight:900;color:var(--teal-ink);font-size:1.05rem;margin:.1rem 0 .3rem}
 .zone p{color:var(--muted);font-size:.94rem;margin:0}
 .spec-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.55rem}
 .spec-chips span{background:var(--sand);border:1px solid var(--line);border-radius:999px;padding:.12rem .75rem;font-size:.83rem;font-weight:700;color:var(--teal-deep)}

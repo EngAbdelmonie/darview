@@ -186,7 +186,7 @@
     'غرفة نوم رئيسية بأسلوب نيوكلاسيك: بيج وذهبي وإضاءة دافئة مخفية':'Neoclassic master bedroom: beige and gold with warm concealed lighting',
     'مقهى تجاري: كاونتر خشبي دافئ ولمسات نحاسية وإضاءة معلّقة':'Commercial café: warm wood counter, brass touches and pendant lighting',
     'بانوراما غرفة معيشة بأسلوب مودرن دافئ':'Warm modern living-room panorama',
-    'عرض مكبّر للصورة':'Enlarged image view','إغلاق':'Close','كلمنا واتساب':'Message us on WhatsApp',
+    'عرض مكبّر للصورة':'Enlarged image view','إغلاق':'Close','كلمنا واتساب':'Message us on WhatsApp','تخطَّ إلى المحتوى':'Skip to content',
     'مثال: غرفة المعيشة':'e.g. Living room','اكتب أي مقاسات أساسية عندك أو وصفًا للوحدة':'Write any basic measurements you have, or a description of the unit','مثال: مصر':'e.g. Egypt',
     /* قيم داخلية تظهر في النصوص المولّدة (طلب/محضر/إيصال) */
     'مخطط المطوّر':'Developer\u2019s plan','قيد الاستكمال':'Awaiting completion','بيانات أساسية مكتملة':'Basic details complete','مراجعة قبل الإرسال':'Review before sending',

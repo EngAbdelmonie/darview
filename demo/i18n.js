@@ -123,6 +123,7 @@
     'أقر بأنني قرأت اتفاق الخدمة وسياسة الاسترداد المرحلية وسياسة حماية بيانات العملاء وأوافق عليها.':'I acknowledge that I have read and agree to the Service Agreement, the Staged Refund Policy and the Client Data Protection Policy.',
     'أكّد استلام الطلب':'Confirm order receipt',
     'تواصل الأعمال: عبر نموذج البيانات في هذه الصفحة':'Business contact: via the details form on this page',
+    'تابعنا:':'Follow us:','فيسبوك':'Facebook','إنستجرام @darview.design':'Instagram @darview.design',
     'دار ڤيو — خدمة تصميم داخلي وإظهار معماري رقمي. تُستقبل الطلبات عبر نموذج البيانات في هذه الصفحة، ولا يتم أي دفع إلا بمحضر فهم مكتوب متفق عليه.':'DarView \u2014 a digital interior-design and architectural-visualization service. Orders are received via the details form on this page, and no payment is made except under an agreed written understanding record.',
     /* إكمال ٢٠٢٦-١٢-١٠ — قانون المالك: الإنجليزية كاملة بلا أي كلمة عربية */
     'دار ڤيو |':'','المزيد ▾':'More ▾','١':'1','٢':'2','٣':'3',

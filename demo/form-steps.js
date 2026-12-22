@@ -108,7 +108,7 @@
   document.addEventListener('dv-lang', function(){
     show(current, false);
     if(typeof CONFIG !== 'undefined' && CONFIG.WHATSAPP){
-      var l = 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent(T('عندي وحدة وعايز أعرف خطوات التصميم','I have a unit and want to know the design steps'));
+      var l = 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent(T('أنا جاي من صفحة دار ڤيو، عندي وحدة وعايز أعرف خطوات التصميم','I came from the DarView website, I have a unit and want to know the design steps'));
       var fl2 = document.getElementById('waFloat'), wb2 = document.getElementById('waBarBtn');
       if(fl2) fl2.href = l; if(wb2) wb2.href = l;
     }
@@ -116,7 +116,7 @@
 
   /* زر واتساب العائم + شريط إجراء الهاتف — لا يظهران إطلاقًا قبل ضبط رقم الاستقبال في CONFIG (app.js) */
   if(typeof CONFIG !== 'undefined' && CONFIG.WHATSAPP){
-    var waLink = function(){ return 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent(T('عندي وحدة وعايز أعرف خطوات التصميم','I have a unit and want to know the design steps')); };
+    var waLink = function(){ return 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent(T('أنا جاي من صفحة دار ڤيو، عندي وحدة وعايز أعرف خطوات التصميم','I came from the DarView website, I have a unit and want to know the design steps')); };
     var link = waLink();
     var fl = document.getElementById('waFloat'),
         bar = document.getElementById('mobileBar'),

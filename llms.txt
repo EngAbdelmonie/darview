@@ -10,3 +10,4 @@
 - [خريطة الموقع](https://engabdelmonie.github.io/darview/sitemap.xml): قائمة صفحات الموقع المفهرسة.
 - [فيسبوك](https://www.facebook.com/profile.php?id=61597187699897): صفحة دار ڤيو على فيسبوك.
 - [إنستجرام](https://www.instagram.com/darview.design/): حساب دار ڤيو على إنستجرام.
+- [يوتيوب](https://www.youtube.com/@darview.design): قناة دار ڤيو على يوتيوب.

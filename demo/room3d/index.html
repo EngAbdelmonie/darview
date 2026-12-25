@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>دار ڤيو — غرفة تفاعلية ثلاثية الأبعاد | نموذج توضيحي</title>
+<meta name="description" content="غرفة معيشة تفاعلية ثلاثية الأبعاد من دار ڤيو: جرّب إضاءة النهار والليل وحرّك الكاميرا بإصبعك. نموذج توضيحي، المقاسات تقريبية وليست تنفيذية.">
+<link rel="canonical" href="https://engabdelmonie.github.io/darview/demo/room3d/">
+<link rel="alternate" hreflang="ar" href="https://engabdelmonie.github.io/darview/demo/room3d/">
+<link rel="alternate" hreflang="en" href="https://engabdelmonie.github.io/darview/demo/room3d/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="غرفة تفاعلية ثلاثية الأبعاد — دار ڤيو | نموذج توضيحي">
+<meta property="og:description" content="جرّب إضاءة النهار والليل وحرّك الكاميرا بإصبعك داخل غرفة معيشة ثلاثية الأبعاد. نموذج توضيحي، المقاسات تقريبية وليست تنفيذية.">
+<meta property="og:url" content="https://engabdelmonie.github.io/darview/demo/room3d/">
+<meta property="og:image" content="https://engabdelmonie.github.io/darview/icons/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../icons/icon-192.png">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;overflow:hidden;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:#0e1a2b}
+  #scene{position:fixed;inset:0;touch-action:none}
+  .bar{position:fixed;top:0;right:0;left:0;display:flex;align-items:center;gap:8px;padding:10px 12px;z-index:5;pointer-events:none}
+  .brand{background:rgba(10,25,47,.82);color:#fff;border-radius:14px;padding:8px 14px;font-weight:700;font-size:15px}
+  .brand small{display:block;font-weight:400;font-size:11px;color:#bcd3f2}
+  .badge{background:#f2b33d;color:#231600;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700}
+  .controls{position:fixed;bottom:0;right:0;left:0;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px;z-index:5}
+  .row{display:flex;gap:8px}
+  button{pointer-events:auto;border:0;border-radius:999px;padding:12px 22px;font-size:15px;font-weight:700;cursor:pointer;background:#fff;color:#0a1930;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+  button.active{background:#f2b33d;color:#231600}
+  .hint{color:#e8f0fb;background:rgba(10,25,47,.65);border-radius:999px;padding:5px 14px;font-size:12px;text-align:center}
+
+  .actions{position:fixed;top:64px;right:12px;left:12px;display:flex;justify-content:space-between;gap:8px;z-index:6}
+  .actions a{background:rgba(10,25,47,.85);color:#fff;text-decoration:none;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700}
+  .actions a.wa{background:#1faa55}
+</style>
+</head>
+<body>
+<div id="scene"></div>
+<div class="bar">
+  <div class="brand">دار ڤيو DarView<small>غرفة معيشة تفاعلية ثلاثية الأبعاد</small></div>
+  <div class="badge">نموذج توضيحي</div>
+</div>
+<div class="actions"><a href="../">رجوع للديمو</a><a href="en/">English</a><a class="wa" href="https://wa.me/201156307605?text=%D8%A3%D9%86%D8%A7%20%D8%AC%D8%A7%D9%8A%20%D9%85%D9%86%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%BA%D8%B1%D9%81%D8%A9%20%D8%AF%D8%A7%D8%B1%20%DA%A4%D9%8A%D9%88%20%D8%AB%D9%84%D8%A7%D8%AB%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A3%D8%A8%D8%B9%D8%A7%D8%AF%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AF%D9%8A%D9%85%D9%88%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%88%D8%AD%D8%AF%D8%AA%D9%8A" target="_blank" rel="noopener">واتساب دار ڤيو</a></div>
+<div class="controls">
+  <div class="row">
+    <button id="btnDay" class="active">☀ نهار</button>
+    <button id="btnNight">☾ ليل</button>
+    <button id="btnReset">إعادة العرض</button>
+  </div>
+  <div class="hint">اسحب بإصبعك للتدوير · قرّب بإصبعين للتكبير · نموذج توضيحي، المقاسات تقريبية وليست تنفيذية</div>
+</div>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+
+const container = document.getElementById('scene');
+const renderer = new THREE.WebGLRenderer({antialias:true, preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+container.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xbfd9ee);
+const camera = new THREE.PerspectiveCamera(55, innerWidth/innerHeight, 0.1, 100);
+
+// --- procedural textures (original, drawn in code) ---
+function woodTexture(){
+  const c=document.createElement('canvas'); c.width=c.height=512;
+  const g=c.getContext('2d');
+  g.fillStyle='#b07a45'; g.fillRect(0,0,512,512);
+  for(let i=0;i<8;i++){
+    g.fillStyle=['#a9713f','#bb844e','#a26836','#c08a52'][i%4];
+    g.fillRect(0,i*64,512,62);
+    g.strokeStyle='rgba(90,55,25,.35)';
+    for(let j=0;j<7;j++){ g.beginPath(); const y=i*64+8+j*8;
+      g.moveTo(0,y); g.bezierCurveTo(150,y+3,350,y-3,512,y+2); g.stroke(); }
+    g.fillStyle='rgba(70,40,18,.8)'; g.fillRect((i*197)%512,i*64,3,62);
+  }
+  const t=new THREE.CanvasTexture(c);
+  t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(2,2);
+  t.colorSpace=THREE.SRGBColorSpace; return t;
+}
+function rugTexture(){
+  const c=document.createElement('canvas'); c.width=512; c.height=384;
+  const g=c.getContext('2d');
+  g.fillStyle='#274b73'; g.fillRect(0,0,512,384);
+  g.strokeStyle='#d9b36a'; g.lineWidth=10; g.strokeRect(24,24,464,336);
+  g.lineWidth=4; g.strokeRect(52,52,408,280);
+  g.fillStyle='rgba(217,179,106,.55)';
+  for(let x=96;x<512;x+=72) for(let y=92;y<384;y+=72){
+    g.beginPath(); g.moveTo(x,y-18); g.lineTo(x+18,y); g.lineTo(x,y+18); g.lineTo(x-18,y); g.fill();
+  }
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; return t;
+}
+function artTexture(){
+  const c=document.createElement('canvas'); c.width=384; c.height=256;
+  const g=c.getContext('2d');
+  const grad=g.createLinearGradient(0,0,0,256);
+  grad.addColorStop(0,'#f6c177'); grad.addColorStop(.6,'#d97b5f'); grad.addColorStop(1,'#5b4a7a');
+  g.fillStyle=grad; g.fillRect(0,0,384,256);
+  g.fillStyle='#fff3d6'; g.beginPath(); g.arc(192,120,42,0,7); g.fill();
+  g.fillStyle='rgba(43,32,74,.85)';
+  g.beginPath(); g.moveTo(0,256); g.lineTo(110,150); g.lineTo(210,256); g.fill();
+  g.beginPath(); g.moveTo(150,256); g.lineTo(280,140); g.lineTo(384,256); g.fill();
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; return t;
+}
+
+const M = {
+  wall: new THREE.MeshStandardMaterial({color:0xf3ead9, roughness:.95}),
+  wallAccent: new THREE.MeshStandardMaterial({color:0x2e4a6b, roughness:.9}),
+  floor: new THREE.MeshStandardMaterial({map:woodTexture(), roughness:.7}),
+  sofa: new THREE.MeshStandardMaterial({color:0x7a9e7e, roughness:.95}),
+  sofaDark: new THREE.MeshStandardMaterial({color:0x64856a, roughness:.95}),
+  cushion: new THREE.MeshStandardMaterial({color:0xf2b33d, roughness:.95}),
+  cushion2: new THREE.MeshStandardMaterial({color:0xe8e0cf, roughness:.95}),
+  woodDark: new THREE.MeshStandardMaterial({color:0x6b4423, roughness:.6}),
+  white: new THREE.MeshStandardMaterial({color:0xf7f7f5, roughness:.8}),
+  black: new THREE.MeshStandardMaterial({color:0x14181d, roughness:.4}),
+  brass: new THREE.MeshStandardMaterial({color:0xc9a24b, roughness:.35, metalness:.7}),
+  leaf: new THREE.MeshStandardMaterial({color:0x3e7d44, roughness:.9}),
+  curtain: new THREE.MeshStandardMaterial({color:0xe6dcc8, roughness:1, side:THREE.DoubleSide}),
+};
+function box(w,h,d,mat,x,y,z,ry=0){
+  const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+  m.position.set(x,y,z); m.rotation.y=ry;
+  m.castShadow=true; m.receiveShadow=true; scene.add(m); return m;
+}
+function cyl(rt,rb,h,mat,x,y,z,seg=24){
+  const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),mat);
+  m.position.set(x,y,z); m.castShadow=true; m.receiveShadow=true; scene.add(m); return m;
+}
+
+// --- room shell: 6 x 3 x 5 (illustrative proportions only) ---
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(6,5),M.floor);
+floor.rotation.x=-Math.PI/2; floor.receiveShadow=true; scene.add(floor);
+box(6,3,0.12,M.wallAccent,0,1.5,-2.56);           // back accent wall
+box(0.12,3,5,M.wall,-3.06,1.5,0);                  // left wall (window wall base)
+box(0.12,3,5,M.wall,3.06,1.5,0);                   // right wall
+box(6,0.12,5,M.white,0,3.06,0);                    // ceiling
+
+// window on left wall: frame + glowing pane + curtains
+const paneMat=new THREE.MeshStandardMaterial({color:0xcfe8ff, emissive:0x9fd0ff, emissiveIntensity:.9});
+const pane=new THREE.Mesh(new THREE.PlaneGeometry(2.6,1.7),paneMat);
+pane.position.set(-2.98,1.75,-0.4); pane.rotation.y=Math.PI/2; scene.add(pane);
+box(0.06,1.82,0.08,M.white,-2.97,1.75,-1.74); box(0.06,1.82,0.08,M.white,-2.97,1.75,0.94);
+box(0.06,0.08,2.76,M.white,-2.97,2.64,-0.4);  box(0.06,0.08,2.76,M.white,-2.97,0.86,-0.4);
+box(0.05,1.7,0.05,M.white,-2.97,1.75,-0.4);   box(0.05,0.05,2.6,M.white,-2.97,1.75,-0.4);
+for(const z of [-1.95,1.15]){
+  const cur=new THREE.Mesh(new THREE.PlaneGeometry(0.55,2.5,24,1),M.curtain);
+  const pos=cur.geometry.attributes.position;
+  for(let i=0;i<pos.count;i++) pos.setZ(i, Math.sin(pos.getX(i)*22)*0.045);
+  cur.geometry.computeVertexNormals();
+  cur.position.set(-2.88,1.55,z); cur.rotation.y=Math.PI/2;
+  cur.castShadow=true; scene.add(cur);
+}
+cyl(0.02,0.02,3.6,M.brass,-2.88,2.85,-0.4).rotation.x=Math.PI/2;
+
+// rug
+const rug=new THREE.Mesh(new THREE.PlaneGeometry(3.4,2.5),
+  new THREE.MeshStandardMaterial({map:rugTexture(),roughness:1}));
+rug.rotation.x=-Math.PI/2; rug.position.set(0,0.012,0.15); rug.receiveShadow=true; scene.add(rug);
+
+// sofa (facing camera / +z), cushions
+const sofa=new THREE.Group(); scene.add(sofa);
+function sbox(w,h,d,mat,x,y,z){ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+  m.position.set(x,y,z); m.castShadow=m.receiveShadow=true; sofa.add(m); return m; }
+sbox(2.6,0.45,1.0,M.sofa,0,0.42,-1.35);
+sbox(2.6,0.75,0.24,M.sofa,0,0.95,-1.78);
+sbox(0.28,0.68,1.0,M.sofaDark,-1.32,0.72,-1.35);
+sbox(0.28,0.68,1.0,M.sofaDark, 1.32,0.72,-1.35);
+sbox(1.18,0.18,0.88,M.sofaDark,-0.62,0.72,-1.3);
+sbox(1.18,0.18,0.88,M.sofaDark, 0.62,0.72,-1.3);
+sbox(0.44,0.44,0.14,M.cushion,-0.95,0.98,-1.6).rotation.z=0.12;
+sbox(0.44,0.44,0.14,M.cushion2,0.95,0.98,-1.6).rotation.z=-0.12;
+sbox(0.4,0.4,0.14,M.cushion2,0,0.95,-1.62);
+for(const [x,z] of [[-1.2,-1.75],[1.2,-1.75],[-1.2,-0.95],[1.2,-0.95]])
+  cyl(0.03,0.03,0.2,M.woodDark,x,0.1,z);
+
+// coffee table + book + vase
+box(1.3,0.07,0.65,M.woodDark,0,0.42,-0.15);
+for(const [x,z] of [[-0.58,-0.4],[0.58,-0.4],[-0.58,0.1],[0.58,0.1]])
+  cyl(0.025,0.025,0.4,M.black,x,0.2,z);
+box(0.34,0.045,0.25,new THREE.MeshStandardMaterial({color:0x9c3d34,roughness:.8}),-0.3,0.48,-0.15,0.3);
+cyl(0.07,0.1,0.26,M.brass,0.35,0.59,-0.15);
+for(let i=0;i<5;i++){
+  const s=cyl(0.008,0.008,0.42,M.leaf,0.35,0.9,-0.15);
+  s.rotation.z=(i-2)*0.22; s.rotation.x=(i%2?0.15:-0.15);
+  const f=new THREE.Mesh(new THREE.SphereGeometry(0.05,12,12),
+    new THREE.MeshStandardMaterial({color:0xe8e0cf,roughness:.9}));
+  f.position.set(0.35+(i-2)*0.09,1.12,-0.15+(i%2?0.06:-0.06)); f.castShadow=true; scene.add(f);
+}
+
+// TV console on right wall + screen
+box(0.45,0.5,2.2,M.woodDark,2.72,0.35,-0.4);
+const tvMat=new THREE.MeshStandardMaterial({color:0x0b1220, emissive:0x1d3a5f, emissiveIntensity:.55, roughness:.25});
+const tv=new THREE.Mesh(new THREE.BoxGeometry(0.06,1.05,1.85),tvMat);
+tv.position.set(2.95,1.55,-0.4); tv.castShadow=true; scene.add(tv);
+
+// wall art on accent wall
+const art=new THREE.Mesh(new THREE.PlaneGeometry(1.5,1.0),
+  new THREE.MeshStandardMaterial({map:artTexture(),roughness:.85}));
+art.position.set(0,1.95,-2.49); scene.add(art);
+box(1.62,1.12,0.04,M.woodDark,0,1.95,-2.52);
+
+// floor lamp (corner) + pendant
+cyl(0.16,0.19,0.04,M.black,-2.45,0.02,1.7);
+cyl(0.02,0.02,1.5,M.black,-2.45,0.79,1.7);
+const shadeMat=new THREE.MeshStandardMaterial({color:0xf5e6c8, emissive:0xffc978, emissiveIntensity:0, roughness:.9, side:THREE.DoubleSide});
+const shade=new THREE.Mesh(new THREE.CylinderGeometry(0.19,0.25,0.34,24,1,true),shadeMat);
+shade.position.set(-2.45,1.66,1.7); scene.add(shade);
+cyl(0.012,0.012,0.55,M.black,0,2.75,-0.4);
+const pendantMat=new THREE.MeshStandardMaterial({color:0x2e4a6b, emissive:0xffd9a0, emissiveIntensity:0, roughness:.5, side:THREE.DoubleSide});
+const pendant=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.3,0.3,24,1,true),pendantMat);
+pendant.position.set(0,2.38,-0.4); scene.add(pendant);
+
+// plant in corner
+cyl(0.24,0.19,0.42,new THREE.MeshStandardMaterial({color:0xb56545,roughness:.9}),2.45,0.21,-2.0);
+cyl(0.03,0.045,0.7,M.woodDark,2.45,0.75,-2.0);
+for(let i=0;i<9;i++){
+  const leaf=new THREE.Mesh(new THREE.SphereGeometry(0.19,10,8),M.leaf);
+  const a=i/9*Math.PI*2;
+  leaf.scale.set(1,0.45,0.55);
+  leaf.position.set(2.45+Math.cos(a)*0.19,1.2+((i*37)%32)/100,-2.0+Math.sin(a)*0.19);
+  leaf.rotation.y=-a; leaf.castShadow=true; scene.add(leaf);
+}
+// side table + books near sofa
+cyl(0.3,0.3,0.05,M.woodDark,1.95,0.58,-1.45);
+cyl(0.03,0.03,0.56,M.black,1.95,0.29,-1.45);
+box(0.3,0.05,0.22,new THREE.MeshStandardMaterial({color:0x2e4a6b,roughness:.8}),1.95,0.63,-1.45,0.2);
+box(0.26,0.045,0.2,new THREE.MeshStandardMaterial({color:0xd9b36a,roughness:.8}),1.95,0.68,-1.45,-0.15);
+
+// --- lights & day/night ---
+const ambient=new THREE.AmbientLight(0xffffff,0.75); scene.add(ambient);
+const sun=new THREE.DirectionalLight(0xfff2dd,2.4);
+sun.position.set(-6,5,2); sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);
+sun.shadow.camera.left=-6; sun.shadow.camera.right=6;
+sun.shadow.camera.top=6; sun.shadow.camera.bottom=-6;
+scene.add(sun);
+const lampLight=new THREE.PointLight(0xffc978,0,7,1.6); lampLight.position.set(-2.45,1.66,1.7); scene.add(lampLight);
+const pendantLight=new THREE.PointLight(0xffd9a0,0,9,1.5); pendantLight.position.set(0,2.3,-0.4); scene.add(pendantLight);
+const moon=new THREE.DirectionalLight(0x8fb4e8,0); moon.position.set(-6,6,-3); scene.add(moon);
+
+const btnDay=document.getElementById('btnDay'), btnNight=document.getElementById('btnNight');
+let mode='day';
+function setMode(m){
+  mode=m;
+  btnDay.classList.toggle('active',m==='day');
+  btnNight.classList.toggle('active',m==='night');
+  if(m==='day'){
+    scene.background.set(0xbfd9ee); ambient.intensity=0.75; ambient.color.set(0xffffff);
+    sun.intensity=2.4; moon.intensity=0;
+    lampLight.intensity=0; pendantLight.intensity=0;
+    shadeMat.emissiveIntensity=0; pendantMat.emissiveIntensity=0;
+    paneMat.emissive.set(0x9fd0ff); paneMat.emissiveIntensity=.9; paneMat.color.set(0xcfe8ff);
+    tvMat.emissiveIntensity=.55;
+  }else{
+    scene.background.set(0x0a1424); ambient.intensity=0.14; ambient.color.set(0x9db8dd);
+    sun.intensity=0; moon.intensity=0.5;
+    lampLight.intensity=14; pendantLight.intensity=20;
+    shadeMat.emissiveIntensity=1.6; pendantMat.emissiveIntensity=1.2;
+    paneMat.emissive.set(0x1c3a66); paneMat.emissiveIntensity=.7; paneMat.color.set(0x12263f);
+    tvMat.emissiveIntensity=1.1;
+  }
+}
+btnDay.onclick=()=>setMode('day');
+btnNight.onclick=()=>setMode('night');
+
+// --- touch / mouse orbit camera ---
+let theta=0.5, phi=1.25, radius=4.6;
+const target=new THREE.Vector3(0,1.0,-0.5);
+function applyCam(){
+  phi=Math.max(0.35,Math.min(1.45,phi));
+  theta=Math.max(-0.7,Math.min(0.7,theta));
+  radius=Math.max(3.2,Math.min(9,radius));
+  camera.position.set(
+    target.x+radius*Math.sin(phi)*Math.sin(theta),
+    target.y+radius*Math.cos(phi),
+    target.z+radius*Math.sin(phi)*Math.cos(theta));
+  camera.lookAt(target);
+}
+document.getElementById('btnReset').onclick=()=>{theta=0.5;phi=1.25;radius=4.6;applyCam();};
+const pointers=new Map(); let lastPinch=0;
+const el=renderer.domElement;
+el.addEventListener('pointerdown',e=>{pointers.set(e.pointerId,{x:e.clientX,y:e.clientY}); el.setPointerCapture(e.pointerId);});
+el.addEventListener('pointermove',e=>{
+  if(!pointers.has(e.pointerId)) return;
+  const prev=pointers.get(e.pointerId);
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pointers.size===1){
+    theta-=(e.clientX-prev.x)*0.006;
+    phi-=(e.clientY-prev.y)*0.005;
+  }else if(pointers.size===2){
+    const pts=[...pointers.values()];
+    const d=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+    if(lastPinch) radius*=lastPinch/d;
+    lastPinch=d;
+  }
+  applyCam();
+});
+const endPointer=e=>{pointers.delete(e.pointerId); if(pointers.size<2) lastPinch=0;};
+el.addEventListener('pointerup',endPointer);
+el.addEventListener('pointercancel',endPointer);
+el.addEventListener('wheel',e=>{e.preventDefault(); radius*=e.deltaY>0?1.08:0.92; applyCam();},{passive:false});
+
+addEventListener('resize',()=>{
+  camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight);
+});
+
+const params=new URLSearchParams(location.search);
+if(params.get('mode')==='night') setMode('night');
+if(params.get('theta')) theta=parseFloat(params.get('theta'));
+applyCam();
+renderer.setAnimationLoop(()=>renderer.render(scene,camera));
+window.__room3dReady=true;
+</script>
+</body>
+</html>

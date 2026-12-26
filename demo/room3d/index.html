@@ -29,18 +29,22 @@
   button.active{background:#f2b33d;color:#231600}
   .hint{color:#e8f0fb;background:rgba(10,25,47,.65);border-radius:999px;padding:5px 14px;font-size:12px;text-align:center}
 
-  .actions{position:fixed;top:64px;right:12px;left:12px;display:flex;justify-content:space-between;gap:8px;z-index:6}
-  .actions a{background:rgba(10,25,47,.85);color:#fff;text-decoration:none;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700}
+  .actions{position:fixed;top:64px;right:12px;left:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;z-index:6}
+  @media (max-width:480px){.actions a,.actions button{padding:8px 10px;font-size:12px}}
+  .actions a,.actions button{display:inline-flex;align-items:center;min-height:44px;background:rgba(10,25,47,.85);color:#fff;text-decoration:none;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;border:0;cursor:pointer;font-family:inherit}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .controls button{min-height:44px}
   .actions a.wa{background:#1faa55}
 </style>
 </head>
 <body>
+<h1 class="sr-only">غرفة معيشة تفاعلية ثلاثية الأبعاد — نموذج توضيحي من دار ڤيو، المقاسات تقريبية وليست تنفيذية</h1>
 <div id="scene"></div>
 <div class="bar">
   <div class="brand">دار ڤيو DarView<small>غرفة معيشة تفاعلية ثلاثية الأبعاد</small></div>
   <div class="badge">نموذج توضيحي</div>
 </div>
-<div class="actions"><a href="../">رجوع للديمو</a><a href="en/">English</a><a class="wa" href="https://wa.me/201156307605?text=%D8%A3%D9%86%D8%A7%20%D8%AC%D8%A7%D9%8A%20%D9%85%D9%86%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%BA%D8%B1%D9%81%D8%A9%20%D8%AF%D8%A7%D8%B1%20%DA%A4%D9%8A%D9%88%20%D8%AB%D9%84%D8%A7%D8%AB%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A3%D8%A8%D8%B9%D8%A7%D8%AF%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AF%D9%8A%D9%85%D9%88%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%88%D8%AD%D8%AF%D8%AA%D9%8A" target="_blank" rel="noopener">واتساب دار ڤيو</a></div>
+<div class="actions"><span style="display:flex;gap:8px"><button type="button" onclick="history.back()" aria-label="رجوع">‹ رجوع</button><button type="button" onclick="history.forward()" aria-label="تقديم">تقديم ›</button></span><a href="../">رجوع للديمو</a><a href="en/">English</a><a class="wa" href="https://wa.me/201156307605?text=%D8%A3%D9%86%D8%A7%20%D8%AC%D8%A7%D9%8A%20%D9%85%D9%86%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%BA%D8%B1%D9%81%D8%A9%20%D8%AF%D8%A7%D8%B1%20%DA%A4%D9%8A%D9%88%20%D8%AB%D9%84%D8%A7%D8%AB%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A3%D8%A8%D8%B9%D8%A7%D8%AF%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AF%D9%8A%D9%85%D9%88%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%88%D8%AD%D8%AF%D8%AA%D9%8A" target="_blank" rel="noopener">واتساب دار ڤيو</a></div>
 <div class="controls">
   <div class="row">
     <button id="btnDay" class="active">☀ نهار</button>

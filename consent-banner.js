@@ -7,11 +7,17 @@
   var GA_MEASUREMENT_ID = "G-QKCS24SZ2D";
   if (!GA_MEASUREMENT_ID) return;
   var KEY = "cookie-consent-analytics";
-  var lang = (document.documentElement.lang || "ar").toLowerCase().indexOf("en") === 0 ? "en" : "ar";
-  var T = {
-    ar: { msg: "نستخدم كوكيز تحليلية لفهم زيارات موقعنا وتحسينه. توافق؟", ok: "أوافق", no: "أرفض", priv: "سياسة الخصوصية", href: "/darview/legal/data-protection.html" },
-    en: { msg: "We use analytics cookies to understand visits to our site and improve it. Do you agree?", ok: "Accept", no: "Reject", priv: "Privacy Policy", href: "/darview/legal/data-protection.html" }
-  }[lang];
+  var STR = {
+    ar: { msg: "نستخدم كوكيز تحليلية لفهم زيارات موقعنا وتحسينه. توافق؟", ok: "أوافق", no: "أرفض", priv: "سياسة الخصوصية", href: "/darview/legal/data-protection.html", settings: "إعدادات الكوكيز" },
+    en: { msg: "We use analytics cookies to understand visits to our site and improve it. Do you agree?", ok: "Accept", no: "Reject", priv: "Privacy Policy", href: "/darview/legal/data-protection.html", settings: "Cookie settings" }
+  };
+  function curLang() {
+    if (window.DV_LANG) return window.DV_LANG();
+    var saved = null;
+    try { saved = localStorage.getItem("dv_lang"); } catch (e) {}
+    if (saved === "en" || saved === "ar") return saved;
+    return (document.documentElement.lang || "ar").toLowerCase().indexOf("en") === 0 ? "en" : "ar";
+  }
   function loadGA() {
     if (window.__gaLoaded) return; window.__gaLoaded = true;
     var s = document.createElement("script");
@@ -24,12 +30,13 @@
     gtag("config", GA_MEASUREMENT_ID, { anonymize_ip: true, allow_google_signals: false, allow_ad_personalization_signals: false });
   }
   function banner() {
+    var lang = curLang(), T = STR[lang];
     var old = document.getElementById("cookie-banner"); if (old) old.remove();
     var d = document.createElement("div");
     d.id = "cookie-banner";
     d.setAttribute("role", "dialog"); d.setAttribute("aria-label", T.msg);
     d.dir = lang === "ar" ? "rtl" : "ltr";
-    d.style.cssText = "position:fixed;inset-inline:12px;bottom:12px;z-index:99999;background:#123524;color:#fff;padding:14px 16px;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.35);font:15px/1.6 system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between";
+    d.style.cssText = "position:relative;z-index:10;max-width:1020px;margin:12px auto 0;background:#123524;color:#fff;padding:10px 14px;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.35);font:14px/1.5 system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between";
     var p = document.createElement("span"); p.textContent = T.msg + " ";
     var a = document.createElement("a"); a.href = T.href; a.textContent = T.priv; a.style.color = "#ffd54d";
     p.appendChild(a);
@@ -37,7 +44,7 @@
     [["ok", T.ok], ["no", T.no]].forEach(function (pair) {
       var b = document.createElement("button");
       b.textContent = pair[1];
-      b.style.cssText = "padding:9px 22px;border-radius:10px;border:2px solid #ffd54d;background:#ffd54d;color:#123524;font-weight:700;cursor:pointer;font-size:15px";
+      b.style.cssText = "min-height:44px;padding:10px 22px;border-radius:10px;border:2px solid #ffd54d;background:#ffd54d;color:#123524;font-weight:700;cursor:pointer;font-size:15px";
       b.onclick = function () {
         try { localStorage.setItem(KEY, pair[0] === "ok" ? "granted" : "denied"); } catch (e) {}
         d.remove();
@@ -56,19 +63,28 @@
       box.appendChild(b);
     });
     d.appendChild(p); d.appendChild(box);
-    document.body.appendChild(d);
+    /* داخل تدفق الصفحة بعد الترويسة: يدفع المحتوى ولا يحجب أي زر إجراء */
+    var anchor = document.querySelector("main") || document.body.firstChild;
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(d, anchor);
+    else document.body.appendChild(d);
   }
 
   function settingsLink() {
     var a = document.createElement("a");
-    a.href = "#"; a.textContent = lang === "ar" ? "إعدادات الكوكيز" : "Cookie settings";
-    a.style.cssText = "display:inline-block;margin:10px;font:14px system-ui,sans-serif";
+    a.href = "#"; a.id = "cookie-settings-link";
+    a.textContent = STR[curLang()].settings;
+    a.style.cssText = "display:inline-flex;align-items:center;min-height:44px;margin:6px 10px;padding:10px 8px;font:14px system-ui,sans-serif";
     a.onclick = function () { banner(); return false; };
     (document.querySelector("footer") || document.body).appendChild(a);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", settingsLink);
   else settingsLink();
   window.openCookieSettings = function () { banner(); return false; };
+  document.addEventListener("dv-lang", function () {
+    var a = document.getElementById("cookie-settings-link");
+    if (a) a.textContent = STR[curLang()].settings;
+    if (document.getElementById("cookie-banner")) banner();
+  });
   var saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) {}
   if (saved === "granted") loadGA();

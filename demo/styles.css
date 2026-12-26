@@ -387,3 +387,13 @@ img,video,iframe{max-width:100%}
 
 /* بانوراما ٣٦٠: تثبيت ارتفاع العارض واتجاهه */
 #pano{height:420px;max-height:60vh;direction:ltr}
+
+/* ===== إصلاح أولويات QC-2026-1742 (2026-12-26): أهداف لمس ≥44px ===== */
+.main-nav a,.nav-drop a{display:inline-flex;align-items:center;min-height:44px}
+.site-header .brand{display:inline-flex;align-items:center;min-height:44px}
+.btn,button.chip,summary{min-height:44px}
+.btn{display:inline-flex;align-items:center;justify-content:center}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:.2rem .35rem}
+.legal-links a,.send-actions a{min-height:44px}
+input[type=text],input[type=number],input[type=date],select,textarea{min-height:44px}
+.lb-close{width:44px;height:44px}

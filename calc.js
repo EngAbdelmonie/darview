@@ -70,8 +70,8 @@
         capEl.textContent = over > 0
           ? T('حساب المساحة: السعر الثابت ' + fmtPrice(t.price) + ' ' + cur() + ' حتى ' + fmtPrice(t.cap) + ' م²، ومساحتك ' + fmtPrice(area) + ' م² — الزيادة ' + fmtPrice(over) + ' م² × ' + fmtPrice(t.perM) + ' ' + cur() + '/م² = ' + fmtPrice(over * t.perM) + ' ' + cur() + ' مضافة.',
               'Area calculation: the flat price is ' + fmtPrice(t.price) + ' ' + cur() + ' up to ' + fmtPrice(t.cap) + ' m², and your area is ' + fmtPrice(area) + ' m² — the extra ' + fmtPrice(over) + ' m² × ' + fmtPrice(t.perM) + ' ' + cur() + '/m² = ' + fmtPrice(over * t.perM) + ' ' + cur() + ' added.')
-          : T('السعر الثابت لهذه الدرجة يسري لمساحة حتى ' + fmtPrice(t.cap) + ' م² — وما زاد عنها يُحسب بـ ' + fmtPrice(t.perM) + ' ' + cur() + ' للمتر.',
-              'This tier\u2019s flat price covers an area up to ' + fmtPrice(t.cap) + ' m² — anything above is charged at ' + fmtPrice(t.perM) + ' ' + cur() + ' per m².');
+          : T('مساحتك ' + fmtPrice(area) + ' م² داخل السقف: السعر الثابت لهذه الدرجة يسري لمساحة حتى ' + fmtPrice(t.cap) + ' م²، فلا زيادة على السعر — وما زاد عن السقف يُحسب بـ ' + fmtPrice(t.perM) + ' ' + cur() + ' للمتر.',
+              'Your area of ' + fmtPrice(area) + ' m² is within the cap: this tier\u2019s flat price covers an area up to ' + fmtPrice(t.cap) + ' m², so nothing is added — anything above the cap is charged at ' + fmtPrice(t.perM) + ' ' + cur() + ' per m².');
       } else { capEl.textContent = ''; capEl.hidden = true; }
     }
     if(fixedEl){

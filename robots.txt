@@ -1,5 +1,6 @@
 User-agent: *
-Allow: /
+Allow: /darview/demo/room3d/
 Disallow: /darview/demo/
+Allow: /
 
 Sitemap: https://engabdelmonie.github.io/darview/sitemap.xml

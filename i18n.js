@@ -11,7 +11,7 @@
     'تصميم داخلي وإظهار معماري — مصر والخليج والعالم':'Interior design & architectural visualization — Egypt, the Gulf & worldwide',
     'تصميم داخلي ومعماري ثلاثي الأبعاد | دار ڤيو DarView':'Interior & Architectural 3D Design | DarView',
     'من مشاريعنا أيضًا:':'More of our projects:','بوابة كل المشاريع':'All-projects gateway','المهندس الرقمي من فوّضني':'Smart Engineering by Fawwidni','راكدلي — سوق الخردة والرواكد':'Rakidly — scrap & surplus marketplace','يوتيوب @darview.design':'YouTube @darview.design',
-    'بيتك… كما تخيّلته':'Your home… exactly as you imagined it','بالضبط':'exactly',
+    'بيتك… كما تخيّلته':'Your home… exactly as you imagined it','بالضبط':'',
     'شوف وحدتك مخططًا وصورًا واقعية وفيديو جولة قبل ما تصرف عليها — بسعر معلن ثابت ومحضر فهم مكتوب قبل أي دفع، وبمراجعة فنية على طبقتين قبل ما يوصلك أي ملف.':'See your unit as a plan, realistic images and a video tour before you spend on it — at a fixed announced price, a written understanding record before any payment, and a two-layer technical review before any file reaches you.',
     'أيام عمل فقط… ويصلك مخطط التوزيع والفرش الأول':'business days only… and your first layout & furniture plan arrives',
     'احسب سعرك فورًا':'Calculate your price now',

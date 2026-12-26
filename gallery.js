@@ -93,7 +93,7 @@
         pano.innerHTML = '';
         window.pannellum.viewer('pano', {
           type: 'equirectangular',
-          panorama: 'images/demo/pano-living.jpg',
+          panorama: (window.DV_BASE||'')+'images/demo/pano-living.jpg',
           autoLoad: false,
           showZoomCtrl: true,
           showFullscreenCtrl: false,

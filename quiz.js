@@ -7,20 +7,20 @@
   var T = function (ar, en) { return window.DV_T ? window.DV_T(ar, en) : ar; };
   var QUESTIONS = [
     { q: 'أي غرفة معيشة أقرب لقلبك؟', qEn: 'Which living room appeals to you most?', opts: [
-      { img: 'images/demo/living-after.webp', alt: 'غرفة معيشة مودرن دافئة', altEn: 'Warm modern living room', label: 'مودرن دافئ ومريح', labelEn: 'Warm, comfortable modern', style: 'مودرن', tag: 'مودرن دافئ', tagEn: 'Warm modern' },
-      { img: 'images/demo/villa-neoclassic.webp', alt: 'غرفة نوم نيوكلاسيك فخمة', altEn: 'Luxurious neoclassic bedroom', label: 'فخامة كلاسيكية حديثة', labelEn: 'Modern classic luxury', style: 'نيوكلاسيك', tag: 'نيوكلاسيك فاخر', tagEn: 'Luxurious neoclassic' } ] },
+      { img: (window.DV_BASE||'')+'images/demo/living-after.webp', alt: 'غرفة معيشة مودرن دافئة', altEn: 'Warm modern living room', label: 'مودرن دافئ ومريح', labelEn: 'Warm, comfortable modern', style: 'مودرن', tag: 'مودرن دافئ', tagEn: 'Warm modern' },
+      { img: (window.DV_BASE||'')+'images/demo/villa-neoclassic.webp', alt: 'غرفة نوم نيوكلاسيك فخمة', altEn: 'Luxurious neoclassic bedroom', label: 'فخامة كلاسيكية حديثة', labelEn: 'Modern classic luxury', style: 'نيوكلاسيك', tag: 'نيوكلاسيك فاخر', tagEn: 'Luxurious neoclassic' } ] },
     { q: 'أي لوحة ألوان تريح عينك أكثر؟', qEn: 'Which color palette rests your eyes most?', opts: [
-      { img: 'images/quiz/scandi.webp', alt: 'فراغ فاتح بألوان منعشة', altEn: 'Bright space with refreshing colors', label: 'فاتحة ومنعشة', labelEn: 'Light and refreshing', tag: 'ألوان فاتحة منعشة', tagEn: 'light, refreshing colors' },
-      { img: 'images/quiz/moody.webp', alt: 'فراغ داكن فاخر', altEn: 'Dark, luxurious space', label: 'داكنة ودرامية', labelEn: 'Dark and dramatic', tag: 'ألوان داكنة درامية', tagEn: 'dark, dramatic colors' } ] },
+      { img: (window.DV_BASE||'')+'images/quiz/scandi.webp', alt: 'فراغ فاتح بألوان منعشة', altEn: 'Bright space with refreshing colors', label: 'فاتحة ومنعشة', labelEn: 'Light and refreshing', tag: 'ألوان فاتحة منعشة', tagEn: 'light, refreshing colors' },
+      { img: (window.DV_BASE||'')+'images/quiz/moody.webp', alt: 'فراغ داكن فاخر', altEn: 'Dark, luxurious space', label: 'داكنة ودرامية', labelEn: 'Dark and dramatic', tag: 'ألوان داكنة درامية', tagEn: 'dark, dramatic colors' } ] },
     { q: 'تحب الفراغ يكون إحساسه إيه؟', qEn: 'How should the space feel?', opts: [
-      { img: 'images/quiz/minimal.webp', alt: 'فراغ بسيط ومرتب', altEn: 'Simple, tidy space', label: 'بسيط ومرتب بلا زحمة', labelEn: 'Simple and tidy, uncluttered', tag: 'بساطة مرتبة', tagEn: 'tidy simplicity' },
-      { img: 'images/quiz/cozy.webp', alt: 'فراغ دافئ غني بالتفاصيل', altEn: 'Warm space rich in detail', label: 'دافئ وغني بالتفاصيل', labelEn: 'Warm and rich in detail', tag: 'دفء وغنى بالتفاصيل', tagEn: 'warmth and rich detail' } ] },
+      { img: (window.DV_BASE||'')+'images/quiz/minimal.webp', alt: 'فراغ بسيط ومرتب', altEn: 'Simple, tidy space', label: 'بسيط ومرتب بلا زحمة', labelEn: 'Simple and tidy, uncluttered', tag: 'بساطة مرتبة', tagEn: 'tidy simplicity' },
+      { img: (window.DV_BASE||'')+'images/quiz/cozy.webp', alt: 'فراغ دافئ غني بالتفاصيل', altEn: 'Warm space rich in detail', label: 'دافئ وغني بالتفاصيل', labelEn: 'Warm and rich in detail', tag: 'دفء وغنى بالتفاصيل', tagEn: 'warmth and rich detail' } ] },
     { q: 'أي خامات تجذبك أكثر؟', qEn: 'Which materials attract you most?', opts: [
-      { img: 'images/demo/apartment-modern.webp', alt: 'مطبخ بخامات خشبية فاتحة', altEn: 'Kitchen with light wood materials', label: 'خشب طبيعي فاتح', labelEn: 'Light natural wood', tag: 'خامات خشبية طبيعية', tagEn: 'natural wood materials' },
-      { img: 'images/quiz/moody.webp', alt: 'فراغ برخام ولمسات معدنية', altEn: 'Space with marble and metal touches', label: 'رخام ولمسات معدنية', labelEn: 'Marble and metal touches', tag: 'رخام ولمسات معدنية', tagEn: 'marble and metal touches' } ] },
+      { img: (window.DV_BASE||'')+'images/demo/apartment-modern.webp', alt: 'مطبخ بخامات خشبية فاتحة', altEn: 'Kitchen with light wood materials', label: 'خشب طبيعي فاتح', labelEn: 'Light natural wood', tag: 'خامات خشبية طبيعية', tagEn: 'natural wood materials' },
+      { img: (window.DV_BASE||'')+'images/quiz/moody.webp', alt: 'فراغ برخام ولمسات معدنية', altEn: 'Space with marble and metal touches', label: 'رخام ولمسات معدنية', labelEn: 'Marble and metal touches', tag: 'رخام ولمسات معدنية', tagEn: 'marble and metal touches' } ] },
     { q: 'إضاءتك المفضلة؟', qEn: 'Your preferred lighting?', opts: [
-      { img: 'images/quiz/scandi.webp', alt: 'فراغ بإضاءة طبيعية نهارية', altEn: 'Space with natural daylight', label: 'طبيعية نهارية واسعة', labelEn: 'Wide natural daylight', tag: 'إضاءة طبيعية', tagEn: 'natural lighting' },
-      { img: 'images/demo/living-after.webp', alt: 'فراغ بإضاءة مخفية دافئة', altEn: 'Space with warm concealed lighting', label: 'مخفية دافئة ومسائية', labelEn: 'Warm concealed evening light', tag: 'إضاءة مخفية دافئة', tagEn: 'warm concealed lighting' } ] }
+      { img: (window.DV_BASE||'')+'images/quiz/scandi.webp', alt: 'فراغ بإضاءة طبيعية نهارية', altEn: 'Space with natural daylight', label: 'طبيعية نهارية واسعة', labelEn: 'Wide natural daylight', tag: 'إضاءة طبيعية', tagEn: 'natural lighting' },
+      { img: (window.DV_BASE||'')+'images/demo/living-after.webp', alt: 'فراغ بإضاءة مخفية دافئة', altEn: 'Space with warm concealed lighting', label: 'مخفية دافئة ومسائية', labelEn: 'Warm concealed evening light', tag: 'إضاءة مخفية دافئة', tagEn: 'warm concealed lighting' } ] }
   ];
   var box = document.getElementById('quizBox');
   var result = document.getElementById('quizResult');
@@ -89,6 +89,8 @@
     }
     var intake = document.getElementById('intake');
     if (intake) intake.scrollIntoView({ behavior: 'smooth' });
+    else { try { localStorage.setItem('dv_prefill', JSON.stringify({ style: picks[0].style || '' })); } catch (e) {}
+      location.href = '../order/'; }
   });
   document.addEventListener('dv-lang', function () {
     if (!result.hidden && answers.length === QUESTIONS.length) {

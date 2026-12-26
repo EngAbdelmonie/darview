@@ -148,6 +148,8 @@
     if(typeof saveDraft === 'function') saveDraft();
     var intake = document.getElementById('intake');
     if(intake) intake.scrollIntoView({behavior:'smooth', block:'start'});
+    else { try{ localStorage.setItem('dv_prefill', JSON.stringify({reqType:reqSel.value, unitType:unitSel?unitSel.value:'', area:numEl?numEl.value:''})); }catch(e){}
+      location.href = '../order/'; }
   });
 
   document.addEventListener('dv-lang', function(){

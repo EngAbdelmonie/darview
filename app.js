@@ -153,6 +153,11 @@ function restoreDraft(){
 document.addEventListener('input', saveDraft);
 document.addEventListener('change', saveDraft);
 restoreDraft();
+try{ const pf=JSON.parse(localStorage.getItem('dv_prefill')||'null');
+  if(pf){ if(pf.unitType) $('unitType').value=pf.unitType; if(pf.area) $('area').value=pf.area;
+    if(pf.style) $('style').value=pf.style;
+    if(pf.reqType){ const r=document.querySelector(`input[name="reqType"][value="${CSS.escape(pf.reqType)}"]`); if(r) r.checked=true; }
+    localStorage.removeItem('dv_prefill'); saveDraft(); } }catch(e){}
 /* الموعد المستهدف لا يكون في الماضي */
 try{ $('targetDate').min = new Date().toISOString().split('T')[0]; }catch(e){}
 

@@ -5,6 +5,7 @@
 (function(){
 'use strict';
 var RELOAD_FLAG='dvUpdReloading', DONE_FLAG='dvUpdDone';
+var SW_URL=new URL('sw.js',(document.currentScript&&document.currentScript.src)||location.href).href;
 var reg=null, updateReady=false, updating=false, reloading=false, banner=null;
 function T(ar,en){ return window.DV_T ? window.DV_T(ar,en) : ar; }
 
@@ -69,7 +70,7 @@ if('serviceWorker' in navigator){
     else if(hadController) updateReady=true;
   });
   window.addEventListener('load',function(){
-    navigator.serviceWorker.register('./sw.js').then(function(r){ reg=r; passiveCheck(); }).catch(function(){});
+    navigator.serviceWorker.register(SW_URL).then(function(r){ reg=r; passiveCheck(); }).catch(function(){});
   });
 }
 

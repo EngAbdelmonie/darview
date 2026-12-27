@@ -22,7 +22,7 @@
 <meta name="twitter:image" content="https://engabdelmonie.github.io/darview/pricing/icons/og.jpg">
 <meta name="twitter:image:alt" content="دار ڤيو DarView — تصميم داخلي وإظهار معماري ثلاثي الأبعاد">
 <title>الدرجات والأسعار والحاسبة | دار ڤيو DarView</title>
-<meta name="description" content="درجات دار ڤيو وأسعارها المعلنة بسوقك وحاسبة السعر الفورية.">
+<meta name="description" content="درجات دار ڤيو وأسعارها المعلنة بسوقك وحاسبة السعر الفورية وحاسبة الميزانية الشاملة وظرف الأثاث والخامات.">
 <link rel="stylesheet" href="../styles.css">
 <style>
 /* قواعد الترويسة الإنجليزية مضمّنة هنا عمدًا: وثيقة التنقل تصل طازجة دائمًا (network-first) فلا تنتظر تحديث كاش ملف الأنماط */
@@ -164,6 +164,30 @@ html[dir="ltr"] .lang-toggle{padding:.4rem .8rem}
     </div>
   </div>
 </section>
+<section class="calc" id="budgetCalc">
+  <style>
+    #budgetCalc .b-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(127,127,127,.25);min-height:44px;align-items:center}
+    #budgetCalc .b-strong{font-size:1.08em}
+    #budgetCalc input,#budgetCalc select{min-height:44px;width:100%}
+    #budgetCalc .b-cats{margin-top:8px}
+  </style>
+  <h2 id="bTitle"></h2>
+  <p class="warn" id="bNote"></p>
+  <div class="calc-grid">
+    <div class="calc-inputs">
+      <label><span id="bBudgetLabel"></span>
+        <input type="number" id="bBudget" min="0" step="100" value="100000" inputmode="numeric"></label>
+      <label><span id="bTierLabel"></span>
+        <select id="bTier"><option value="0"></option><option value="1" selected></option><option value="2"></option></select></label>
+      <label><span id="bReserveLabel"></span>
+        <input type="number" id="bReserve" min="0" max="50" step="1" value="15" inputmode="numeric"></label>
+    </div>
+    <div class="calc-out summary-box">
+      <div id="bOut"></div>
+      <a class="btn primary big" id="bWa" href="https://wa.me/201156307605" target="_blank" rel="noopener"></a>
+    </div>
+  </div>
+</section>
 </main>
 
 <!-- ٨) تذييل قانوني -->
@@ -206,6 +230,7 @@ html[dir="ltr"] .lang-toggle{padding:.4rem .8rem}
 <script src="../i18n.js" defer></script>
 <script src="../data.js" defer></script>
 <script src="../calc.js" defer></script>
+<script src="../budget.js" defer></script>
 <script src="../redesign.js" defer></script>
 <script src="../pwa.js" defer></script>
 <script src="../motion.js" defer></script>

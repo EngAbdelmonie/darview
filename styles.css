@@ -426,3 +426,16 @@ html[dir="ltr"] .hub-arrow{transform:scaleX(-1)}
 .sales-faq details{border:1px solid rgba(31,111,107,.25);border-radius:14px;padding:.9rem 1rem}
 .sales-faq summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 @media(max-width:820px){.sales-grid{grid-template-columns:1fr}.sales-card.featured{transform:none;order:-1}}
+
+/* ===== مالك 2026-12-27: الصفحة مالية الشاشة مش في النص ===== */
+.header-in,html[dir="ltr"] .header-in,main,footer,.showcase,.work,.tour,.quiz,.guarantees,.hub,.sales{width:100%;max-width:none;margin-inline:0;padding-inline:clamp(1rem,4vw,3.5rem)}
+main{padding-top:0;padding-bottom:3rem}
+main>section{width:100%}
+.hero-cine-in{width:100%;max-width:none;margin-inline:0;padding-inline:clamp(1rem,4vw,3.5rem)}
+.dev-sec{padding-inline:clamp(1rem,4vw,3.5rem)}
+.sales-faq{width:100%;max-width:none}
+.hero-sub,.sales-lead{max-width:75ch}
+section p,section li{max-width:90ch}
+input[type=text],input[type=number],input[type=date],select{max-width:720px}
+textarea{max-width:960px}
+@media(max-width:640px){.header-in,main,footer,.showcase,.work,.tour,.quiz,.guarantees,.hub,.sales,.hero-cine-in{padding-inline:1rem}main>section{border-radius:14px}}

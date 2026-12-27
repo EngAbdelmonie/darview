@@ -2,6 +2,7 @@
    كل الصور هنا «نماذج توضيحية» مولّدة لعرض الأسلوب — موسومة كذلك في الصفحة نفسها. */
 (function () {
   'use strict';
+  var BASE = window.DV_BASE || (document.currentScript ? document.currentScript.src.replace(/gallery\.js.*$/, '') : '');
   var T = function (ar, en) { return window.DV_T ? window.DV_T(ar, en) : ar; };
 
   /* ١) منزلق قبل/بعد */
@@ -84,16 +85,16 @@
   function loadPannellum() {
     var css = document.createElement('link');
     css.rel = 'stylesheet';
-    css.href = 'vendor/pannellum/pannellum.css';
+    css.href = BASE+'vendor/pannellum/pannellum.css';
     document.head.appendChild(css);
     var s = document.createElement('script');
-    s.src = 'vendor/pannellum/pannellum.js';
+    s.src = BASE+'vendor/pannellum/pannellum.js';
     s.onload = function () {
       try {
         pano.innerHTML = '';
         window.pannellum.viewer('pano', {
           type: 'equirectangular',
-          panorama: (window.DV_BASE||'')+'images/demo/pano-living.jpg',
+          panorama: BASE+'images/demo/pano-living.jpg',
           autoLoad: false,
           showZoomCtrl: true,
           showFullscreenCtrl: false,

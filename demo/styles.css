@@ -397,3 +397,16 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:.2rem .3
 .legal-links a,.send-actions a{min-height:44px}
 input[type=text],input[type=number],input[type=date],select,textarea{min-height:44px}
 .lb-close{width:44px;height:44px}
+
+/* ===== مالك 2026-12-27: الصفحة مالية الشاشة مش في النص ===== */
+.header-in,html[dir="ltr"] .header-in,main,footer,.showcase,.work,.tour,.quiz,.guarantees,.hub,.sales{width:100%;max-width:none;margin-inline:0;padding-inline:clamp(1rem,4vw,3.5rem)}
+main{padding-top:0;padding-bottom:3rem}
+main>section{width:100%}
+.hero-cine-in{width:100%;max-width:none;margin-inline:0;padding-inline:clamp(1rem,4vw,3.5rem)}
+.dev-sec{padding-inline:clamp(1rem,4vw,3.5rem)}
+.sales-faq{width:100%;max-width:none}
+.hero-sub,.sales-lead{max-width:75ch}
+section p,section li{max-width:90ch}
+input[type=text],input[type=number],input[type=date],select{max-width:720px}
+textarea{max-width:960px}
+@media(max-width:640px){.header-in,main,footer,.showcase,.work,.tour,.quiz,.guarantees,.hub,.sales,.hero-cine-in{padding-inline:1rem}main>section{border-radius:14px}}

@@ -36,7 +36,7 @@
     d.id = "cookie-banner";
     d.setAttribute("role", "dialog"); d.setAttribute("aria-label", T.msg);
     d.dir = lang === "ar" ? "rtl" : "ltr";
-    d.style.cssText = "position:relative;z-index:10;max-width:1020px;margin:12px auto 0;background:#123524;color:#fff;padding:10px 14px;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.35);font:14px/1.5 system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between";
+    d.style.cssText = "position:relative;z-index:10;width:calc(100% - clamp(2rem,8vw,7rem));max-width:none;margin:12px auto 0;box-sizing:border-box;background:#123524;color:#fff;padding:10px 14px;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.35);font:14px/1.5 system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between";
     var p = document.createElement("span"); p.textContent = T.msg + " ";
     var a = document.createElement("a"); a.href = T.href; a.textContent = T.priv; a.style.color = "#ffd54d";
     p.appendChild(a);

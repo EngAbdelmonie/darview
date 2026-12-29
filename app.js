@@ -265,11 +265,11 @@ function renderResult(order){
   const box = $('submit-result'); if(!box || !order) return;
   const missing = order.missing || [];
   if(missing.length){
-    box.textContent = marketLine(order.market || currentMarket()) + '\n' + T(`تم استلام طلبك برقم: ${order.orderId}\nحالة الطلب: قيد الاستكمال — البيانات الأساسية الناقصة (قائمة واحدة):\n${missing.map((m,i)=>`${i+1}. ${m}`).join('\n')}\nلا يبدأ زمن التسليم المعلن قبل اكتمال البيانات الأساسية، وبنكمل الناقص معاك في مكالمة التوضيح.\nأرسل الطلب الآن بإحدى الوسائل بالأسفل عشان يوصّلنا فورًا، أو أكمل الناقص وعدّل الإرسال.`,
-      `Your order was received with number: ${order.orderId}\nOrder status: awaiting completion — missing basic details (one list):\n${missing.map((m,i)=>`${i+1}. ${m}`).join('\n')}\nThe announced delivery time does not start before the basic details are complete, and we will complete what is missing with you on the clarification call.\nSend the order now by one of the means below so it reaches us instantly, or complete the missing details and resend.`);
+    box.textContent = marketLine(order.market || currentMarket()) + '\n' + T(`جهّزنا طلبك برقم: ${order.orderId}\nحالة الطلب: قيد الاستكمال — البيانات الأساسية الناقصة (قائمة واحدة):\n${missing.map((m,i)=>`${i+1}. ${m}`).join('\n')}\nلا يبدأ زمن التسليم المعلن قبل اكتمال البيانات الأساسية، وبنكمل الناقص معاك في مكالمة التوضيح.\nطلبك لسه ما وصلناش — ابعته الآن بإحدى الوسائل بالأسفل عشان يوصّلنا فورًا، أو أكمل الناقص وعدّل الإرسال.`,
+      `Your order is prepared with number: ${order.orderId}\nOrder status: awaiting completion — missing basic details (one list):\n${missing.map((m,i)=>`${i+1}. ${m}`).join('\n')}\nThe announced delivery time does not start before the basic details are complete, and we will complete what is missing with you on the clarification call.\nYour order has not reached us yet — send it now by one of the means below so it reaches us instantly, or complete the missing details and resend.`);
   } else {
-    box.textContent = marketLine(order.market || currentMarket()) + '\n' + T(`تم استلام طلبك برقم: ${order.orderId}\nحالة الطلب: بيانات أساسية مكتملة.\nالخطوة التالية: أرسل الطلب بإحدى الوسائل بالأسفل، وبعدها مكالمة توضيح ومحضر فهم تُحدد فيه الدرجة وسعرها وموعدك كتابيًا قبل أي دفع.`,
-      `Your order was received with number: ${order.orderId}\nOrder status: basic details complete.\nNext step: send the order by one of the means below, then a clarification call and an understanding record fixing the tier, its price and your date in writing before any payment.`);
+    box.textContent = marketLine(order.market || currentMarket()) + '\n' + T(`جهّزنا طلبك برقم: ${order.orderId}\nحالة الطلب: بيانات أساسية مكتملة.\nطلبك لسه ما وصلناش — الخطوة التالية: ابعت الطلب بإحدى الوسائل بالأسفل، وبعدها مكالمة توضيح ومحضر فهم تُحدد فيه الدرجة وسعرها وموعدك كتابيًا قبل أي دفع.`,
+      `Your order is prepared with number: ${order.orderId}\nOrder status: basic details complete.\nYour order has not reached us yet — next step: send the order by one of the means below, then a clarification call and an understanding record fixing the tier, its price and your date in writing before any payment.`);
   }
 }
 $('submitBtn').addEventListener('click', ()=>{
@@ -336,21 +336,21 @@ function renderReceipt(){
   if(!currentOrder || !ackTimestamp) return;
   const box = $('receipt');
   box.textContent = T(
-`تأكيد استلام طلب — دار ڤيو (لم يتم أي دفع داخل هذه الصفحة ولم تُطلب أي بيانات بطاقات):
+`تأكيد إقرارك على جهازك — دار ڤيو (لم يتم أي دفع داخل هذه الصفحة ولم تُطلب أي بيانات بطاقات):
 رقم الطلب: ${currentOrder.orderId}
-الحالة: تم تأكيد الإقرار واستلام الطلب
+الحالة: سُجّل إقرارك على جهازك، وطلبك لسه ما وصلناش — ابعته واتساب أو بريد من أزرار الإرسال عشان نستلمه فعلًا
 ${marketLine(currentOrder.market || currentMarket())}${currentOrder.quote ? '\nالإجمالي: ' + fmtM(currentOrder.quote.total, currentOrder.market || 'EG') + ' ' + currentOrder.quote.currency : ''}
 زمن إقرار القراءة المسجل: ${new Date(ackTimestamp).toLocaleString('ar-EG')}
 الخطوة التالية: مكالمة توضيح ثم محضر فهم مكتوب بالدرجة والسعر والموعد قبل أي دفع.
-يُرسل مع التأكيد في التشغيل الفعلي: نسخة PDF من اتفاق الخدمة وسياسة الاسترداد المرحلية.
+اتفاق الخدمة وسياسة الاسترداد المرحلية روابطهما ظاهرة فوق في هذه الصفحة وتقدر تفتحهما وتحفظهما بنفسك.
 ملخص الاسترداد المرحلي يُطبع أيضًا على غلاف ملف التسليم.`,
-`Order receipt confirmation — DarView (no payment was made on this page and no card details were requested):
+`Your acknowledgement confirmation on your device — DarView (no payment was made on this page and no card details were requested):
 Order number: ${currentOrder.orderId}
-Status: acknowledgement confirmed and order received
+Status: your acknowledgement is recorded on your device, and your order has not reached us yet — send it by WhatsApp or email from the send buttons so we actually receive it
 ${marketLine(currentOrder.market || currentMarket())}${currentOrder.quote ? '\nTotal: ' + fmtM(currentOrder.quote.total, currentOrder.market || 'EG') + ' ' + currentOrder.quote.currencyEn : ''}
 Recorded acknowledgement time: ${new Date(ackTimestamp).toLocaleString('en-GB')}
 Next step: a clarification call, then a written understanding record with the tier, price and date before any payment.
-Sent with the confirmation in live operation: a PDF copy of the Service Agreement and the Staged Refund Policy.
+The Service Agreement and Staged Refund Policy links are shown above on this page for you to open and save yourself.
 The staged-refund summary is also printed on the delivery file cover.`);
 }
 $('payBtn').addEventListener('click', ()=>{

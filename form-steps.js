@@ -89,6 +89,7 @@
     }
   }
   if(nextBtn) nextBtn.addEventListener('click', function(){
+    if(current >= 5) return;
     if(validate(current)){
       show(current + 1, true);
       steps[current - 1].scrollIntoView({behavior: 'smooth', block: 'start'});
